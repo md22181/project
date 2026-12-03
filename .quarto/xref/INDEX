@@ -1,0 +1,74 @@
+{
+  "index.qmd": {
+    "index.html": "3f7c8421"
+  },
+  "instructions/expectations.qmd": {
+    "expectations.html": "292c4cf9"
+  },
+  "instructions/github-usage.qmd": {
+    "github-usage.html": "02c59ff3"
+  },
+  "instructions/llm-usage.qmd": {
+    "llm-usage.html": "12046dab"
+  },
+  "instructions/overview.qmd": {
+    "overview.html": "89630bae"
+  },
+  "instructions/quarto-tips.qmd": {
+    "quarto-tips.html": "93640b9d"
+  },
+  "instructions/topic-selection.qmd": {
+    "topic-selection.html": "e96599d8"
+  },
+  "instructions/website-structure.qmd": {
+    "website-structure.html": "a1690e0c"
+  },
+  "report/report.qmd": {
+    "report.html": "d9bd81c2"
+  },
+  "technical-details/data-cleaning/instructions.qmd": {
+    "instructions.html": "653585a1"
+  },
+  "technical-details/data-collection/closing.qmd": {
+    "closing.html": "2c540c4e"
+  },
+  "technical-details/data-collection/instructions.qmd": {
+    "instructions.html": "5209c58c"
+  },
+  "technical-details/data-collection/methods.qmd": {
+    "methods.html": "b364d86e"
+  },
+  "technical-details/data-collection/overview.qmd": {
+    "overview.html": "f195871b"
+  },
+  "technical-details/eda/instructions.qmd": {
+    "instructions.html": "79de348b"
+  },
+  "technical-details/llm-usage-log.qmd": {
+    "llm-usage-log.html": "4df3d248"
+  },
+  "technical-details/progress-log.qmd": {
+    "progress-log.html": "ca0c6c5c"
+  },
+  "technical-details/supervised-learning/instructions.qmd": {
+    "instructions.html": "00e4d127"
+  },
+  "technical-details/unsupervised-learning/instructions.qmd": {
+    "instructions.html": "1085c999"
+  },
+  "technical-details/data-cleaning/main.ipynb": {
+    "main.html": "8411e8f7"
+  },
+  "technical-details/data-collection/main.ipynb": {
+    "main.html": "8ba19cc5"
+  },
+  "technical-details/eda/main.ipynb": {
+    "main.html": "e7c85fab"
+  },
+  "technical-details/supervised-learning/main.ipynb": {
+    "main.html": "15806ad3"
+  },
+  "technical-details/unsupervised-learning/main.ipynb": {
+    "main.html": "81487cc1"
+  }
+}
