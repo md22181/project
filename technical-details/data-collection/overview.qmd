@@ -1,15 +1,45 @@
 # Overview
 
-**TODO:** Replace the template text below with this project's own content.
+## Goals
 
+**TODO:** In two or three sentences, say what this page does: collect power plant, population, land and sunshine data for every county with a CAISO or MISO plant, so we can compare where solar was built in each grid.
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+## Research questions this data supports
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
+**TODO:** List the research questions from the landing page, and next to each, the data that answers it (for example, EIA capacity for "where was solar built", PVWatts for sunshine).
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
+**TODO:** Name the three model targets the assignment requires, and the source each comes from:
 
+- Regression: solar capacity in a county (EIA)
+- Binary classification: whether a county is still adding solar (EIA)
+- Multiclass classification: which technology leads a county's new capacity (EIA)
 
+## Data sources
 
+**TODO:** Fill in this table.
+
+| Source | What it provides | How it was collected | Raw file |
+|---|---|---|---|
+| EIA generator inventory [@eia_generator_capacity] | | API | |
+| Census intercensal population [@census_population_2010s] | | CSV download | |
+| Census population estimates [@census_population_2020s] | | CSV download | |
+| Census Gazetteer [@census_gazetteer_2020] | | Download | |
+| NLR (NREL) PVWatts V8 [@nlr_pvwatts_v8] | | API | |
+
+## Study design: snapshots and windows
+
+**TODO:** Explain the three EIA snapshots (2013-01, 2020-07, 2026-09) and the two windows: CAISO from 2013-01 to 2020-07, MISO from 2020-07 to 2026-09. Explain that model inputs come from the start of each window and the targets from the end, so the features don't contain the answer.
+
+**TODO:** Explain why each window fits its grid's solar buildout, using these figures:
+
+- CAISO baseline, 2013-01: the earliest month with balancing authority codes in the EIA data (July 2010 returned no rows when filtered by grid). It still captures CAISO's boom: about 88% of CAISO's July 2020 solar MW came online after January 2013.
+- MISO baseline, 2020-07: the start of MISO's buildout. MISO had about 1,500 MW of solar in July 2020 and about 24,900 MW by September 2026.
+- End of the MISO window, 2026-09: the most recent month available when the data was pulled.
+- The windows are similar in length (about 7.5 and 6.2 years), so compare MW added per year, not raw totals.
+- Population lines up with each baseline: Census estimates are for July 1, so July 2012 is used for CAISO and July 2020 for MISO.
+
+**TODO:** Note the alternatives considered: one window for both grids (2020 to 2026) would miss most of CAISO's growth, and an earlier start was not possible because EIA has no grid codes before 2013.
+
+## Ethical considerations and terms of use
+
+**TODO:** Note that all sources are public government data with no personal information, that API keys are kept in a `.env` file that isn't committed, and that requests were paced to respect the PVWatts rate limit.
