@@ -14,8 +14,8 @@ LLM tools were used in the following way for the tasks below
 
 * Generating BibTeX citations for data sources
 * proof reading for spelling, grammar, tone, and passive vs active languague
-* Drafting EDA text from my own notes and figures (fuel mix section)
-* Finding and verifying supporting sources for claims in the EDA (CAISO duck curve and battery storage, MISO interconnection queue size)
+* Drafting EDA text from my own notes and figures (fuel mix section and summary)
+* Finding supporting sources for claims in the EDA (CAISO duck curve and battery storage, MISO interconnection queue size)
 
 
 ## Code: 
@@ -24,3 +24,4 @@ LLM tools were used in the following way for the tasks below
 * API documentation review and explination
 * creating and improving the look of the EDA charts including styling, color-scheme, etc...
 * Wanted to add map boundries to the solar county growth charts. LLM's were used for mapping help including suggesting geopandas and the Census county boundary file, and how to outline each ISO and add state borders
+* commenting on the code.
