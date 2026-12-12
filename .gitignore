@@ -1,3 +1,5 @@
 .env
 data/raw-data/
 data/processed-data/
+.DS_Store
+

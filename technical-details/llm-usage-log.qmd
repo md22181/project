@@ -13,12 +13,14 @@ LLM tools were used in the following way for the tasks below
 ## Writing: 
 
 * Generating BibTeX citations for data sources
+* proof reading for spelling, grammar, tone, and passive vs active languague
 
 
 ## Code: 
 
-* Adding a pause (`time.sleep(4)`) between PVWatts API requests so the NREL pull stays under the API limit of 1,000 requests per hour, suggested by Claude [@anthropic_claude]
-* Explaining how the NREL PVWatts V8 API works, including its request parameters [@anthropic_claude]
-* Debugging the PVWatts request loop: my code was failing because looping directly over the DataFrame (`for row in locations:`) returns its column names instead of its rows. Claude explained that I needed to use `locations.itertuples()` to return one row at a time, so I chould check the lattitude and longitude for each county. [@anthropic_claude]
+* General code debugging
+* API documentation review and explination
+
+
 
 

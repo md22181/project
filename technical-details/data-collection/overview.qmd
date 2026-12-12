@@ -1,5 +1,8 @@
 # Overview
 
+**TODO:** Replace the template text below with this project's own content.
+
+
 In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
 
 - **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
