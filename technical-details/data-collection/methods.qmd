@@ -2,37 +2,25 @@
 
 ## EIA generator inventory (API)
 
-### Why this source
-
-**TODO:** Explain why the EIA inventory (Forms EIA-860 and EIA-860M) is the right source: every operable generator in the US, with its county, grid (balancing authority), technology, capacity and online date.
-
 ### How it was collected
 
 **TODO:** Explain the API request: the endpoint, the CAISO (CISO) and MISO filter, the fields requested, and paging through results 5,000 rows at a time.
 
-**TODO:** Explain why 2013-01 is the earliest snapshot: EIA only started recording balancing authority codes in 2013. Mention that July 2010 returned no rows when filtered by grid.
+The EIA data was collected through the EIA's API. Anyone can request an API key at no cost. We filtered to the three time periods we wanted to collect (2013, 2020, 2026) and on the two ISO's we wanted to collect, CAISO and MISO. We used the requests python package and paginated over 5,000 rows.
 
-### What was collected
-
-**TODO:** Describe the result: about 20,000 rows, one per generator per snapshot, and the key columns.
+We pulled the EIA 860 report which is an annual report (with monthly updates) that tracks most of the generators in the United Sates. This is a deatiled report which captures everyhting froma a plants capacity, technology, county, and state, but even more detailed information such as its power factor, its cost to build, more details about the technology type like the type of solar panel or whether its tracks or not, and much more. This a federal requirement for any generators over 1 MW in size, so for the purposes of our analysis this is the nest data that we can get. 
 
 ## Census population and county files (download)
-
-### Why these sources
-
-**TODO:** Explain why population and land area matter (population density as a rough measure of open land), and why the Gazetteer is needed (land area, county centers, and the GEOID used to join everything).
 
 ### How they were collected
 
 **TODO:** Explain which files were downloaded and why by hand: the 2010–2020 intercensal estimates are not available through the Census API. Explain why intercensal estimates were chosen for 2012 (revised to match the 2020 Census).
 
+
+
 **TODO:** Note which population year goes with each snapshot: July 2012 for 2013-01, July 2020 for 2020-07, and July 2025 for 2026-09.
 
 ## NLR (NREL) PVWatts V8 (API)
-
-### Why this source
-
-**TODO:** Explain why modeled solar output is a better sunshine measure than raw sunlight: it reflects how much electricity a solar farm would actually produce at that location.
 
 ### How it was collected
 
@@ -40,7 +28,7 @@
 
 **TODO:** Explain which counties were pulled (every county in the states with CAISO or MISO plants, 1,551 in total) and why (it keeps the collection step free of county-name matching, which happens in cleaning).
 
-**TODO:** Explain the rate limit (1,000 requests per hour) and the 4-second pause between requests, and that the key is sent in a request header so it never appears in URLs or error messages.
+**TODO:** One sentence: the API key is sent in a request header, so it never appears in URLs or error messages (the rate limit and pause are covered in the Overview).
 
 ### What was collected
 

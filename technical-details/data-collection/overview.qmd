@@ -2,44 +2,38 @@
 
 ## Goals
 
-**TODO:** In two or three sentences, say what this page does: collect power plant, population, land and sunshine data for every county with a CAISO or MISO plant, so we can compare where solar was built in each grid.
+The data collection page is meant to ensure that you, the reader, are able to recreate our dataset and results. In this section we will be pulling EIA plant data in order to get a county-level view of generation capacity by technology. We will pull NREL's PVWatts data set which gives us a capacity factor for a standard solar plant in a given county. Capacity factor measures how many MWh a site generates compared to its maximum output (capacity x hours in the year). For solar sites, this ends up measuring how much sunshine the county gets. Lastly, we pull Census data for population and land area by county so we can create population density as a proxy for the amount of open space a county has.
 
 ## Research questions this data supports
 
-**TODO:** List the research questions from the landing page, and next to each, the data that answers it (for example, EIA capacity for "where was solar built", PVWatts for sunshine).
+1. Where has utility-scale solar been built in CAISO and MISO, and how do sunshine and land differ between counties with and without it?
+2. What types of counties host power plants, and do MISO’s solar counties look like CAISO’s?
+3. How much solar capacity is a county likely to have, given its characteristics?
+4. Which counties are still growing their solar?
+5. Which technology leads a county’s new capacity: solar, wind, storage or gas?
+6. Where the model misses, do state renewable mandates or coal retirements explain it?
 
-**TODO:** Name the three model targets the assignment requires, and the source each comes from:
-
-- Regression: solar capacity in a county (EIA)
-- Binary classification: whether a county is still adding solar (EIA)
+- Regression: the solar capacity (MW) a county added during its window (EIA)
+- Binary classification: whether a county added any solar during its window (EIA)
 - Multiclass classification: which technology leads a county's new capacity (EIA)
 
 ## Data sources
 
-**TODO:** Fill in this table.
-
 | Source | What it provides | How it was collected | Raw file |
 |---|---|---|---|
-| EIA generator inventory [@eia_generator_capacity] | | API | |
-| Census intercensal population [@census_population_2010s] | | CSV download | |
-| Census population estimates [@census_population_2020s] | | CSV download | |
-| Census Gazetteer [@census_gazetteer_2020] | | Download | |
-| NLR (NREL) PVWatts V8 [@nlr_pvwatts_v8] | | API | |
+| EIA generator inventory [@eia_generator_capacity] | Plant-level data including capacity, technology, county, and more | API | data/raw-data/eia_data.csv |
+| Census intercensal population [@census_population_2010s] | Population data for each county, 2010-2020 estimates | CSV download | data/raw-data/cc-est2020int-agesex-all.csv |
+| Census population estimates [@census_population_2020s] | Population data for each county, 2020-2025 estimates | CSV download | data/raw-data/co-est2025-alldata.csv |
+| Census Gazetteer [@census_gazetteer_2020] | County codes used for merging the data, plus land area and county centers | Download | data/raw-data/2020_Gaz_counties_national.txt |
+| NLR (NREL) PVWatts V8 [@nlr_pvwatts_v8] | Capacity factor for a standard solar plant in each county | API | data/raw-data/pvwatts_es_gen.csv |
 
 ## Study design: snapshots and windows
 
-**TODO:** Explain the three EIA snapshots (2013-01, 2020-07, 2026-09) and the two windows: CAISO from 2013-01 to 2020-07, MISO from 2020-07 to 2026-09. Explain that model inputs come from the start of each window and the targets from the end, so the features don't contain the answer.
+We pulled three snapshots from the EIA so that we have baselines for when the solar buildout began in each ISO, and so that we have a following snapshot from which we can pull the added MW of solar capacity. We picked January 2013, July 2020, and September 2026 because CAISO's solar buildout began in earnest in 2013 (88% of the solar CAISO had in 2020 came online after January 2013) and MISO's began in 2020 (MISO's solar grew from about 1,500 MW in 2020 to about 24,900 MW in 2026). This gives us two windows: CAISO from 2013 to 2020 and MISO from 2020 to 2026. By 2020 CAISO had undergone most of its solar buildout, while MISO is still in the middle of its buildout heading into the close of 2026. The other advantage of splitting the snapshots like this is that it allows us to predict solar growth from the features at the baseline: model inputs come from the start of each window and the targets from the end, so the inputs never contain the answer. We'll see that these years capture what we intend more clearly in the EDA.
 
-**TODO:** Explain why each window fits its grid's solar buildout, using these figures:
+We would have liked to go a bit further than 2013, but the EIA did not capture the balancing authority code that far back. As stated above, we need both windows because the timeline for the solar buildout differs between the two ISOs: one window for both grids (2020 to 2026) would miss most of CAISO's growth.
 
-- CAISO baseline, 2013-01: the earliest month with balancing authority codes in the EIA data (July 2010 returned no rows when filtered by grid). It still captures CAISO's boom: about 88% of CAISO's July 2020 solar MW came online after January 2013.
-- MISO baseline, 2020-07: the start of MISO's buildout. MISO had about 1,500 MW of solar in July 2020 and about 24,900 MW by September 2026.
-- End of the MISO window, 2026-09: the most recent month available when the data was pulled.
-- The windows are similar in length (about 7.5 and 6.2 years), so compare MW added per year, not raw totals.
-- Population lines up with each baseline: Census estimates are for July 1, so July 2012 is used for CAISO and July 2020 for MISO.
-
-**TODO:** Note the alternatives considered: one window for both grids (2020 to 2026) would miss most of CAISO's growth, and an earlier start was not possible because EIA has no grid codes before 2013.
 
 ## Ethical considerations and terms of use
 
-**TODO:** Note that all sources are public government data with no personal information, that API keys are kept in a `.env` file that isn't committed, and that requests were paced to respect the PVWatts rate limit.
+All sources are public government data with no personal information. All that is needed to recreate this data is API keys for the EIA and the National Laboratory of the Rockies (the Census files are direct downloads). The API keys are kept in a `.env` file that is not committed to the repository, and the PVWatts requests were paced (a 4-second pause between requests) to respect its rate limit of 1,000 requests per hour. 
