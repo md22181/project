@@ -2,3 +2,8 @@
 data/raw-data/
 data/processed-data/
 caiso_load_forecast.csv
+.DS_Store
+
+
+/.quarto/
+**/*.quarto_ipynb
