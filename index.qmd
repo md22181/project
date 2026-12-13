@@ -64,7 +64,7 @@ This project takes on all three. We describe each county that hosts a utility-sc
 
 ### Marco Da Santos Manziano
 
-[Text]
+Marco Da Santos Manziano is an MS student in data science and analytics at Georgetown University and a Commercial Analyst at Zelestra, a renewable energy company. Marco's work covers the market analysis, compliance, and data systems behind the company's commercial power operations, with a core focus on power markets. This includes analyzing day-ahead and real-time pricing, basis, and capacity markets across MISO, ERCOT, and PJM. 
 
 ### Michael Taglia
 
