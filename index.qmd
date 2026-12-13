@@ -5,47 +5,67 @@ title: "Landing page"
 # Utility-Scale Solar Across CAISO and MISO Counties
 
 ## Overview
-[Text]
 
-[Graphic]
+California's grid (CAISO) spent a decade building utility-scale solar at a rapid pace. MISO, the much larger grid that runs from Minnesota to Louisiana, is now in the middle of its own buildout. This project maps where utility-scale solar has been built in CAISO and MISO counties, asks whether MISO is following California's pattern, and looks at where solar is likely to keep growing.
+
+![New utility-scale solar by county: CAISO from 2013 to 2020 (left) and MISO from 2020 to 2026 (right). Circle size shows megawatts added.](assets/cell-5-output-1.png)
 
 ## Introduction
-[Text]
+
+Each row of our data is one county that hosts at least one utility-scale power plant (1 MW or larger). We describe each county by its sunshine, land, population density and the plants it already has. Then we use those traits to compare the two grids, predict how much solar a county should have, and study the counties that get more or less solar than predicted.
+
 ### Motivation
-[Text]
+
+Solar's success in California has started to work against it. By 2019, CAISO solar was losing about 37% of its energy value because so much of it produces power at the same hours, while solar in MISO still earned a small premium [@millstein2021value]. That gap is one reason the next wave of solar may land in the Midwest and South. Knowing which counties fit the pattern, and which ones break it, can help planners and researchers see where growth is headed and what drives it.
+
 ### Research Questions
-[Text]
+
+1. Where has utility-scale solar been built in CAISO and MISO, and how do sunshine and land differ between counties with and without it?
+2. What types of counties host power plants, and do MISO's solar counties look like CAISO's?
+3. How much solar capacity is a county likely to have, given its characteristics?
+4. Which counties are still growing their solar?
+5. Which technology leads a county's new capacity: solar, wind, storage or gas?
+6. Where the model misses, do state renewable mandates or coal retirements explain it?
+
 ### Key Topics and Methods
-[Text]
+
+- - **Data:** power plant records from the U.S. Energy Information Administration (EIA Form 860), county land area and population from the U.S. Census, an estimated solar capacity factor^[Capacity factor is a plant's annual generation divided by what it would produce running at full capacity every hour of the year (capacity × 8,760 hours). A higher value means a sunnier location.] for each county from NREL's PVWatts as our measure of sunshine, and state renewable mandate data from Berkeley Lab and NCSL.
+- **Exploratory analysis:** county maps of solar per square mile and comparisons of sunshine vs. solar built in each grid.
+- **Unsupervised learning:** PCA, t-SNE, K-means, DBSCAN and hierarchical clustering to group counties into types and compare the two grids.
+- **Supervised learning:** regression to predict solar capacity, binary classification to flag counties still growing their solar, and multiclass classification to predict which technology leads new capacity. Each uses a baseline, a simple model and a random forest.
+- **Explaining the misses:** a map of actual minus predicted solar, checked against state mandates and coal retirements.
+
 ### Audience and Call to Action
-[Text]
+
+This project is written for researchers and students interested in energy, policy and applied data science. It offers a county-level, side-by-side look at two U.S. grids, along with reproducible code for collecting and modeling public energy data.
+
+Start with the [Report](report/report.qmd) for the main findings, or explore the technical details, from [data collection](technical-details/data-collection/main.ipynb) through [supervised learning](technical-details/supervised-learning/main.ipynb), to see how each result was built.
+
 
 ## Literature review
+
 Where utility-scale solar gets built depends on more than sunshine. In California's grid (CAISO), rapid growth has started to work against solar. By 2019, CAISO solar was losing about 37% of its energy value, while solar in MISO still earned a small premium [@millstein2021value]. That gap suggests MISO, the grid that runs from Minnesota to Louisiana, may be next.
+
 ### What predicts where solar is built
+
 Siting studies point to the grid and the land around it. In a national study of projects built from 2017 to 2023, closeness to transmission lines, substations and existing projects mattered most, and solar was also tied to population density and road access [@wu2026siting]. Land use matters too. In California, about 28% of large solar projects sat on cropland or pasture, and those rated environmentally incompatible were mostly far from existing transmission [@hernandez2015landcover].
+
 ### What holds solar back or pushes it forward
+
 Good land does not guarantee a project. More than 800 local solar ordinances were in place in 2022, and their setbacks could cut usable solar resource by up to 38% [@lopez2023ordinances]. State mandates are the policy most often credited with pushing renewables forward, but their effect on solar is unclear. A causal study of state renewable portfolio standards (RPS) from 1990 to 2019 found large gains in wind capacity and no significant effect on solar [@deschenes2023rps]. Coal retirements are another possible driver. Modeling shows that wind and solar built near every U.S. coal plant could replace its power and jobs, though at a higher cost than building in the best-resource areas [@vanatta2022coal].
+
 ### Gaps and how this project fills them
+
 These studies leave three gaps. None we found compares CAISO and MISO counties side by side. Research on mandates works at the state level, so it cannot show which counties gain solar. Whether counties near retiring coal plants actually get more solar is largely untested.
 This project takes on all three. We describe each county that hosts a utility-scale plant by its sunshine, land, population density and existing plants, then ask whether MISO's solar counties look like CAISO's. A random forest predicts each county's solar capacity, and the counties where it misses become a test of whether state mandates or coal retirements explain the difference. Local ordinances, which our data leave out, are a limit on these findings.
+
 
 ## About the Authors
 
 ### Marco Da Santos Manziano
+
 [Text]
 
 ### Michael Taglia
-[Text]
 
-## Additional Ideas for things to include 
-
-- **Audience**: Who is this for? Data professionals, businesses, researchers, or curious readers.
-- **Headline**: A captivating title introducing the data science theme (e.g., "Unlocking Insights Through Data Stories").
-- **Introduction**: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).
-- **Questions You Are Addressing**: What do you hope to learn?
-- **Motivation**: Explain why this topic matters, highlighting the importance of data in solving real-world problems.
-- **Key Topics**: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).
-- **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
-- **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
-- **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+Michael Taglia is a part-time MS student in data science and analytics at Georgetown University. He has a bachelor's in economics from Virginia Tech. He is looking to pursue a career in financial analytics. In his free time, he enjoys playing and watching sports, learning about new technologies, and spending time with his family.
