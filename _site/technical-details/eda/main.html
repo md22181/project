@@ -152,10 +152,6 @@ div.csl-indent {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -210,13 +206,7 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
-  <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  </ul></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#overview-of-methods" id="toc-overview-of-methods" class="nav-link" data-scroll-target="#overview-of-methods">Overview of methods</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
   <ul class="collapse">
   <li><a href="#setup-and-loading-the-data" id="toc-setup-and-loading-the-data" class="nav-link" data-scroll-target="#setup-and-loading-the-data">Setup and loading the data</a></li>
@@ -267,108 +257,17 @@ div.csl-indent {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>EDA (Exploratory Data Analysis)</strong> tab in your portfolio serves as a crucial foundation for your project. It provides a thorough overview of the dataset, highlights patterns, identifies potential issues, and prepares the data for further analysis. Follow these instructions to document your EDA effectively:</p>
-<p>The goal of EDA is to gain a deeper understanding of the dataset and its relevance to your project’s objectives. It involves summarizing key data characteristics, identifying patterns, anomalies, and preparing for future analysis phases.</p>
-<p>Here are suggestions for things to include on this page</p>
-<p><strong>Univariate Analysis</strong>:</p>
-<ul>
-<li><strong>Numerical Variables</strong>:
-<ul>
-<li>Provide summary statistics (mean, median, standard deviation).</li>
-<li>Visualize distributions using histograms or density plots.</li>
-</ul></li>
-<li><strong>Categorical Variables</strong>:
-<ul>
-<li>Present frequency counts and visualize distributions using bar charts or pie charts.</li>
-</ul></li>
-<li><strong>Key Insights</strong>:
-<ul>
-<li>Highlight any notable trends or patterns observed.</li>
-</ul></li>
-</ul>
-<p><strong>Bivariate and Multivariate Analysis</strong>:</p>
-<ul>
-<li><strong>Correlation Analysis</strong>:
-<ul>
-<li>Analyze relationships between numerical variables using a correlation matrix.</li>
-<li>Visualize with heatmaps or pair plots and discuss any strong correlations.</li>
-</ul></li>
-<li><strong>Crosstabulations</strong>:
-<ul>
-<li>For categorical variables, use crosstabs to explore relationships and visualize them with grouped bar plots.</li>
-</ul></li>
-<li><strong>Feature Pairings</strong>:
-<ul>
-<li>Analyze relationships between key variables, particularly those related to your target.</li>
-<li>Visualize with scatter plots, box plots, or violin plots.</li>
-</ul></li>
-</ul>
-<p><strong>Data Distribution and Normalization</strong>:</p>
-<ul>
-<li><strong>Skewness and Kurtosis</strong>:</li>
-<li>Analyze and discuss the distribution of variables.</li>
-<li>Apply transformations (e.g., log transformation) if needed for skewed data.</li>
-<li><strong>Normalization</strong>:</li>
-<li>Apply normalization or scaling techniques (e.g., min-max scaling, z-score).</li>
-<li>Document and visualize the impact of normalization.</li>
-</ul>
-<p><strong>Statistical Insights</strong>:</p>
-<ul>
-<li>Conduct basic statistical tests (e.g., T-tests, ANOVA, chi-square) to explore relationships between variables.</li>
-<li>Summarize the statistical results and their implications for your analysis.</li>
-</ul>
-<p><strong>Data Visualization and Storytelling</strong>:</p>
-<ul>
-<li><strong>Visual Summary</strong>:</li>
-<li>Present key insights using charts and visualizations (e.g., Matplotlib, Seaborn, Plotly).</li>
-<li>Ensure all visualizations are well-labeled and easy to interpret.</li>
-<li><strong>Interactive Visualizations (Optional)</strong>:</li>
-<li>Include interactive elements (e.g., Plotly, Bokeh) to allow users to explore the data further.</li>
-</ul>
-<p><strong>Conclusions and Next Steps</strong>:</p>
-<ul>
-<li><strong>Summary of EDA Findings</strong>:</li>
-<li>Highlight the main takeaways from the EDA process (key trends, patterns, data quality issues).</li>
-<li><strong>Implications for Modeling</strong>:</li>
-<li>Discuss how your EDA informs the next steps in your project (e.g., feature selection, data transformations).</li>
-<li>Outline any further data cleaning or preparation required before moving into modeling.</li>
-</ul>
-</section>
-</section>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>Through the EDA we will explore the cleaned county tables to get a sense of where solar was built in CAISO and MISO over time, and where the new solar plants since each baseline went. Lastly, we’ll look at how counties with and without solar differ, to help inform our supervised and unsupervised models later.</p>
-<p>The dataset we will be using (<code>data/processed-data/county_period.csv</code>) tracks a county across three “snapshot periods” using attributes such as solar capacity in MW, other technologies’ capacity in MW, and population density.</p>
-<p>The other dataset we will use is <code>data/processed-data/model_table.csv</code>. This dataset holds just the baseline year for each ISO, alongside the targets for our supervised learning models.</p>
-</section>
-<section id="overview-of-methods" class="level1">
-<h1>Overview of methods</h1>
-<p><strong>TODO:</strong> Briefly explain the methods used on this page: summary statistics and histograms, log transformations for skewed variables, maps, scatter and box plots, a correlation matrix, and the statistical tests in section 6 (what each test checks).</p>
+<p>Through the EDA, we will explore the cleaned county tables to understand where solar was built in CAISO and MISO over time. We will also see where new solar plants have been built since each baseline. Lastly, we will compare counties with and without solar to help inform our supervised and unsupervised models later.</p>
+<p>The dataset we will use (<code>data/processed-data/county_period.csv</code>) tracks each county across three snapshot periods. It includes solar capacity (MW), capacity for other technologies (MW), and population density.</p>
+<p>The other dataset we will use is <code>data/processed-data/model_table.csv</code>. It contains only the baseline year for each ISO and the targets for our supervised learning models.</p>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
 <section id="setup-and-loading-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="setup-and-loading-the-data">Setup and loading the data</h2>
-<div id="cell-3" class="cell" data-execution_count="43">
+<div id="cell-2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -459,9 +358,9 @@ Name: count, dtype: int64
 </section>
 <section id="fuel-mix-by-grid-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="fuel-mix-by-grid-over-time">1. Fuel Mix by Grid over Time</h2>
-<p>We’ll start by looking at how the fuel mix has changed by grid over time. This will allow us to get a first look at the premise that CAISO has already undergone the major solar shift that is now occurring in MISO. In the chart titles, “CISO” is EIA’s code for CAISO.</p>
-<p>These charts show installed capacity (MW), not the electricity each grid actually produced. Solar only produces during daylight, so its share of generation is lower than its share of capacity.</p>
-<div id="cell-5" class="cell" data-execution_count="44">
+<p>We’ll start by looking at how the fuel mix has changed across grids over time. This gives us a first look at the premise that CAISO has already undergone the major solar shift now occurring in MISO. In the chart titles, EIA uses “CISO” for CAISO.</p>
+<p>These charts show installed capacity (MW), not electricity produced. As a result, solar’s share of generation is lower than its share of capacity because solar only produces during daylight.</p>
+<div id="cell-4" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># one color per fuel, in the order the slices go around each pie (checked for colorblind safety)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fuel_colors <span class="op">=</span> {</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"coal"</span>: <span class="st">"#262626"</span>,     <span class="co"># black</span></span>
@@ -482,7 +381,7 @@ Name: count, dtype: int64
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (grid, period) <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, mix.index):</span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    ax.pie(mix.loc[(grid, period)], colors<span class="op">=</span>fuel_colors.values(), startangle<span class="op">=</span><span class="dv">90</span>, counterclock<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>           autopct<span class="op">=</span><span class="kw">lambda</span> pct: <span class="ss">f"</span><span class="sc">{</span>pct<span class="sc">:.0f}</span><span class="ss">%"</span> <span class="cf">if</span> pct <span class="op">&gt;=</span> <span class="dv">4</span> <span class="cf">else</span> <span class="st">""</span>, pctdistance<span class="op">=</span><span class="fl">1.18</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>           autopct<span class="op">=</span><span class="kw">lambda</span> pct: <span class="ss">f"</span><span class="sc">{</span>pct<span class="sc">:.0f}</span><span class="ss">%"</span> <span class="cf">if</span> pct <span class="op">&gt;=</span> <span class="dv">2</span> <span class="cf">else</span> <span class="st">""</span>, pctdistance<span class="op">=</span><span class="fl">1.18</span>,</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>           wedgeprops<span class="op">=</span>{<span class="st">"edgecolor"</span>: <span class="st">"white"</span>, <span class="st">"linewidth"</span>: <span class="dv">2</span>})</span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>grid<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>period<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
@@ -510,16 +409,16 @@ MISO                     2013-01  38.7  40.2      7.1    0.0   6.4    2.3      0
                          2026-09  21.9  38.3      6.0   11.5  15.5    2.3      0.5    4.0</code></pre>
 </div>
 </div>
-<p>These pie charts show us each grid’s fuel mix as a percentage of its total capacity at each period. In absolute terms, CAISO grew from 63 GW in 2013 to 94 GW in 2026, while MISO stayed around 200 GW (202 GW in 2013, 196 GW in 2020 and 217 GW in 2026).</p>
-<p>In CAISO we see solar grow from 2% of the total capacity in 2013 to 19% in 2020 and 25% in 2026. These charts show us the story of solar buildout in CAISO. First, solar was rapidly built between 2013 and 2020, and then storage followed between 2020 and 2026, when batteries grew from under 1% to 17% of capacity. Why did the storage buildout come after the solar buildout? As solar grows, net load (demand minus wind and solar generation) drops in the middle of the day and then rises steeply as solar output falls off in the evening, a shape known as the “duck curve”<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>. Batteries can store some of the excess solar generation during the day and release it as net load spikes in the evening, helping “smooth” out the duck curve<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>.</p>
-<p>In MISO, solar was still under 1% of the total capacity in 2020, and it grew to 11% by 2026 (25 GW). As solar has grown its share of capacity, coal plants have been steadily retiring: coal’s share of capacity fell from 32% in 2020 to 22% in 2026 (about 62 GW to 48 GW). The solar buildout is far from over, though. As of November 2026, MISO’s interconnection queue held 44 GW of solar out of about 125 GW of proposed projects<span class="citation" data-cites="howland_miso_queue_2026"><sup><a href="#ref-howland_miso_queue_2026" role="doc-biblioref">2</a></sup></span>, nearly double the solar MISO has today.</p>
-<p>MISO is going through the same change CAISO has already faced, though in a very different era. Will we see solar buildout in similar counties? Will MISO face the same evening shortfall that pushed CAISO to build storage?</p>
+<p>The Pie Charts above show each grid’s fuel mix as a percentage of total capacity for each period. Over that period, CAISO grew from 63 GW to 94 GW. MISO stayed around 200 GW throughout, growing slightly to 217 GW in 2026.</p>
+<p>In CAISO, solar grew from 2% of total capacity in 2013 to 19% in 2020 and 25% in 2026. These charts show the story of solar buildout in CAISO. First, solar was rapidly built between 2013 and 2020. Then storage followed between 2020 and 2026. Batteries grew from under 1% to 17% of capacity. Why did storage build out after solar? As solar grows, net load (demand minus wind and solar generation) drops in the middle of the day and then rises steeply as solar output falls off in the evening, a shape known as the “duck curve”<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>. Batteries can store excess solar generation during the day and release it during evening net-load spikes, helping “smooth” the duck curve<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>.</p>
+<p>In MISO, solar was still under 1% of total capacity in 2020 and grew to 11% by 2026 (25 GW). As solar has grown its share of capacity, coal plants have been steadily retiring. Coal’s share of capacity fell from 32% in 2020 to 22% in 2026, from about 62 GW to 48 GW. The solar buildout is far from over, though. As of November 2026, MISO’s interconnection queue held 44 GW of solar out of about 125 GW of proposed projects<span class="citation" data-cites="howland_miso_queue_2026"><sup><a href="#ref-howland_miso_queue_2026" role="doc-biblioref">2</a></sup></span>, nearly double the solar MISO has today.</p>
+<p>MISO is going through the same change CAISO has already faced, though in a very different era. Will we see solar buildout in similar counties? Will MISO face the same evening shortfall? Did that shortfall push CAISO to build storage?</p>
 </section>
 <section id="where-solar-was-built" class="level2">
 <h2 class="anchored" data-anchor-id="where-solar-was-built">2. Where solar was built</h2>
-<p>From here on, we use <code>model_table</code>: one row per county per window, This shows us our baseline years for CAISO (2013) and MISO(2020) as well as any new solar that was added since.</p>
-<p>To see where new solar was built, we map each county’s new solar MW in its window. The county shapes come from the Census Bureau’s cartographic boundary file<span class="citation" data-cites="census_cartographic_2020"><sup><a href="#ref-census_cartographic_2020" role="doc-biblioref">3</a></sup></span>.</p>
-<div id="cell-8" class="cell" data-execution_count="45">
+<p>From here on, we’ll use our model_table dataset: one row per county per window.</p>
+<p>To see where new solar was built, we’ll map each county’s added Solar MW using county shapes from the Census Bureau’s cartographic boundary file.<span class="citation" data-cites="census_cartographic_2020"><sup><a href="#ref-census_cartographic_2020" role="doc-biblioref">3</a></sup></span>.</p>
+<div id="cell-7" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># how much new solar each grid added in its window, and in how many counties</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[<span class="st">"solar_added_mw"</span>].describe())</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[<span class="st">"added_solar"</span>].<span class="bu">sum</span>())</span>
@@ -561,7 +460,7 @@ MISO                        186   80.077419    11.7
 283  26025                     MISO           596.0  42.242990  -85.012385</code></pre>
 </div>
 </div>
-<div id="cell-9" class="cell" data-execution_count="46">
+<div id="cell-8" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># each grid's window, used in the titles</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> {<span class="st">"CISO"</span>: <span class="st">"2013 to 2020"</span>, <span class="st">"MISO"</span>: <span class="st">"2020 to 2026"</span>}</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -602,16 +501,16 @@ MISO                        186   80.077419    11.7
 </div>
 </div>
 </div>
-<p>The dark outline on each map shows the counties in our data, not the official ISO border. The gaps inside MISO are counties that had no power plant at the baseline, so they are not in <code>model_table</code>.</p>
-<p>These maps show a few key details. First, the solar buildout in CAISO has been concentrated in the southern part of the state, with most of the new solar going to the southern desert and southern Central Valley counties. Second, in MISO the buildout is concentrated in Illinois, Indiana, Wisconsin, and Michigan, which together got most of the grid’s new solar, with some solar buildout in MISO South, Iowa, and Minnesota.</p>
-<p>The bubble sizes also show a difference in scale. CAISO’s buildout came from fewer, bigger additions: the 33 CAISO counties that added solar averaged 339 MW each, while MISO’s buildout was spread across 186 counties averaging 80 MW each (see the summary table above). A few very large counties pull these averages up, so the medians are much lower (22 MW in CAISO and 12 MW in MISO).</p>
+<p>The outlines show county, not official ISO, boundaries. They show only EIA counties, meaning they had generation.</p>
+<p>The maps show a few key things. First, the new buildout in CAISO was concentrated in the southern part of the state. Second, in MISO, the buildout is concentrated in Illinois, Indiana, Wisconsin, and Michigan, with some buildout also occurring in other parts of MISO, such as Louisiana.</p>
+<p>The bubble size shows the scale. Based on the map, CAISO’s buildout came from fewer, larger additions. MISO’s buildout is much more spread out.</p>
 </section>
 <section id="univariate-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="univariate-analysis">3. Univariate analysis</h2>
-<p>For our modeling purposes we will be looking at the baseline statistics for each ISO, so January 2013 for CAISO and July 2020 for MISO. The dataset also includes our three targets, measured at the end of each window: the solar MW added (<code>solar_added_mw</code>), whether the county added any solar (<code>added_solar</code>), and the technology that added the most MW (<code>lead_tech</code>).</p>
+<p>For modeling, we will use baseline statistics for each ISO: January 2013 for CAISO and July 2020 for MISO. The dataset also includes our three targets, measured at the end of each window. They are the solar MW added (<code>solar_added_mw</code>), whether the county added any solar (<code>added_solar</code>), and the technology that added the most MW (<code>lead_tech</code>).</p>
 <section id="numerical-variables" class="level3">
 <h3 class="anchored" data-anchor-id="numerical-variables">Numerical variables</h3>
-<div id="cell-12" class="cell" data-execution_count="47">
+<div id="cell-11" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"solar_mw"</span>, <span class="st">"wind_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>, <span class="st">"capacity_factor"</span>, <span class="st">"population"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_added_mw"</span>]</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[cols].agg([<span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"std"</span>]).T.<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -646,10 +545,10 @@ solar_added_mw  mean          207.3      30.0
                 std           477.3      91.1</code></pre>
 </div>
 </div>
-<p>When looking at the summary statistics a few things pop out. First, when looking at the baseline years, we can see that the average solar MW was more than 7 times higher in CAISO than in MISO (22.8 MW vs.&nbsp;3.1 MW). The median being zero tells us something important, though: our data is likely right-skewed, meaning a few counties are bringing up the averages. We see the same pattern in the other MW columns, population, and density.</p>
-<p>Looking at capacity factor we see a clear distinction between the two ISO, but not much intra-ISO shift in capacity factors (a standard deviation of 1.5 points in CAISO and 0.8 in MISO), which may mean capacity factor is not going to be a clear indicator of where a solar plant chooses to go within a grid. We’ll keep this in mind for the models.</p>
-<p>On average, CAISO has both larger and more populated counties, while MISO tends to have smaller, less populated counties (a median of 1,672 vs.&nbsp;584 square miles, and 212,000 vs.&nbsp;31,000 people). This also reflects how US counties were drawn: counties in the West tend to be much larger than those in the Midwest and East, which you can see on the maps above.</p>
-<div id="cell-14" class="cell" data-execution_count="48">
+<p>Looking at the summary statistics, a few things stand out. First, in the baseline years, the average solar MW per county was more than 7 times higher in CAISO than in MISO (22.8 MW vs.&nbsp;3.1 MW). The median being zero suggests our data is likely skewed. The averages are likely being pulled up by counties with high solar generation, while most counties have none or little.</p>
+<p>Looking at capacity factor, we see a clear distinction between the two ISOs, but not much intra-ISO variation. The standard deviation is 1.5 points in CAISO and 0.8 in MISO, which may mean capacity factor isn’t a clear indicator of where a solar plant chooses to go within a grid. We’ll keep this in mind for the models.</p>
+<p>On average, CAISO has larger, more populated counties, while MISO tends to have smaller, less populated counties. The median is 1,672 vs.&nbsp;584 square miles, and 212,000 vs.&nbsp;31,000 people. This also reflects how US counties were drawn: counties in the West tend to be much larger than those in the Midwest and East, as shown on the maps above.</p>
+<div id="cell-13" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># one color per grid (checked for colorblind safety)</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>grid_colors <span class="op">=</span> {<span class="st">"CISO"</span>: <span class="st">"#257de0"</span>, <span class="st">"MISO"</span>: <span class="st">"#f47230"</span>}</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -671,12 +570,12 @@ solar_added_mw  mean          207.3      30.0
 </div>
 </div>
 </div>
-<p>Here we look at the percent of counties vs the various attributes we brought into the dataset. We look at percent of counties rather than counties by number because MISO holds 496 counties in our data while CAISO has 54. What we see here reflects what we already knew from the summary statistics: CAISO has a higher capacity factor, population, and county size. Interestingly, aside from a few outliers, population density looks similar in the two grids, with most counties in the lowest bin. The biggest outlier is San Francisco, at almost 18,000 people per square mile.</p>
-<p>While both ISOs added solar, it seems like MISO has more counties adding smaller amounts of solar, whereas CAISO has fewer counties adding very large amounts. Note that these are county totals, not the sizes of individual plants. The baseline capacity shows a similar pattern for wind: about a quarter of counties in each grid had wind, but CAISO’s wind counties had more MW. Coal is the exception, as it shows up almost only in MISO counties.</p>
+<p>Here, we look at the percentage of counties for the various attributes we included in the dataset. We use percentages rather than county counts because MISO includes 496 counties in our data, while CAISO has 54. What we see here reflects what we already knew from the summary statistics: CAISO has a higher capacity factor, population, and county size. Interestingly, aside from a few outliers, population density looks similar in the two grids. Most counties fall in the lowest bin. The biggest outlier is San Francisco, at almost 18,000 people per square mile.</p>
+<p>While both ISOs added solar, MISO has more counties adding smaller amounts of solar, whereas CAISO has fewer counties adding very large amounts . Coal is the exception. It appears almost exclusively in MISO counties.</p>
 </section>
 <section id="categorical-variables" class="level3">
 <h3 class="anchored" data-anchor-id="categorical-variables">Categorical variables</h3>
-<div id="cell-17" class="cell" data-execution_count="49">
+<div id="cell-16" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># counts of each target class by grid (All = both grids together)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"lead_tech"</span>], model_table[<span class="st">"balancing_authority_code"</span>], margins<span class="op">=</span><span class="va">True</span>))</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"added_solar"</span>], model_table[<span class="st">"balancing_authority_code"</span>], margins<span class="op">=</span><span class="va">True</span>))</span>
@@ -716,15 +615,15 @@ All                         54   496  550</code></pre>
 </div>
 </div>
 </div>
-<p>With the categorical variables we are measuring which counties added solar, and then what the most added resource was in a county.</p>
-<p>Through the charts above we can see that in MISO more counties did not add solar capacity than those that did, whereas in CAISO we see the opposite. Since the charts show the percent of each grid’s counties, MISO having more counties does not skew this comparison. We’ll also look at the breakout of which technology was built the most. We can see here that while significantly more counties in MISO did not build any new energy resources (53% vs.&nbsp;30%), the percent of counties that added more solar capacity than any other resource is similar between the two ISOs (34% vs.&nbsp;41%) and is well above any other technology.</p>
-<p>Wind, gas, and other are small classes with very few counties adding more of them than other technology types. With so few examples, a classifier will have a hard time learning these classes. We’ll keep this in mind when deciding whether to group the small classes together on the modeling pages.</p>
+<p>With the categorical variables, we are measuring which counties added solar and which resource each county added the most of.</p>
+<p>From the charts above, we can see that in MISO, more counties did not add solar capacity than did, whereas in CAISO, the opposite is true. Since the charts show each grid’s counties as a percent, MISO having more counties does not skew this comparison. We’ll also look at which technology was built the most. We can see here that while significantly more counties in MISO did not build any new energy resources (53% vs.&nbsp;30%), the percent of counties that added more solar capacity than any other resource is similar between the two ISOs (34% vs.&nbsp;41%) and is well above any other technology.</p>
+<p>Wind, gas, and other are small classes with very few counties adding more of them than other technology types. With so few examples, a classifier will struggle to learn these classes. We’ll keep this in mind when deciding whether to group the small classes together on the modeling pages.</p>
 </section>
 </section>
 <section id="distributions-and-transformations" class="level2">
 <h2 class="anchored" data-anchor-id="distributions-and-transformations">4. Distributions and transformations</h2>
 <p>Because we noticed the skew in our capacity variables, population, population density, and county size, we are going to check if applying a log transformation will help remove this skew. If any scaling is needed, we’ll apply it before the models are run on the unsupervised and supervised learning pages.</p>
-<div id="cell-20" class="cell" data-execution_count="50">
+<div id="cell-19" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># skew before and after the log</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[cols].skew().<span class="bu">round</span>(<span class="dv">2</span>))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.log1p(model_table[cols]).skew().<span class="bu">round</span>(<span class="dv">2</span>))</span>
@@ -764,10 +663,10 @@ solar_added_mw     0.60
 dtype: float64</code></pre>
 </div>
 </div>
-<p>After checking for skew in the data and applying a log transformation, we see that for most of the variables we tested, a log transformation will be useful for modeling purposes. The exception is capacity factor, whose skew comes from the gap between the two ISOs rather than from a long tail, so we will keep it raw. Before modeling, we will log-transform the MW columns, population, population density, and county size.</p>
-<p>A large percentage of counties do not have a given type of generation (for example, 85% have no coal and 74% have no solar), which keeps the skew for the capacity columns high, but the log transformation still reduces it considerably.</p>
-<div id="cell-22" class="cell" data-execution_count="51">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># every variable except capacity factor, which we keep raw</span></span>
+<p>After checking for skew in the data and applying a log transformation, we see that it will be useful for modeling most of the variables we tested. Capacity factor is skewed, but this is driven by inter-ISO differences rather than actual skew in the data. Before modeling, we will log-transform the MW columns, population, population density, and county size.</p>
+<p>A large percentage of counties do not have a given generation type. This contributes to the continued skew after the transformation, but it is real data we want insights on.</p>
+<div id="cell-21" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># every variable except capacity factor</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>log_cols <span class="op">=</span> [col <span class="cf">for</span> col <span class="kw">in</span> cols <span class="cf">if</span> col <span class="op">!=</span> <span class="st">"capacity_factor"</span>]</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># log of 1 + x, plus the grid column for coloring</span></span>
@@ -792,13 +691,13 @@ dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<p>Looking at the log charts confirms what we saw in the skewness table above: the right skew has nearly disappeared for most of the charts, with the exception of the counties that have zero of a given generation resource. If we set those zeros aside, the remaining counties are spread out fairly evenly, without the long tail we saw before. We will keep the zeros in the data, though, since a county having no solar or coal is meaningful information for our models.</p>
+<p>The log charts confirm what we saw in the skewness table above: the right skew has nearly disappeared for most charts, except for counties with zero of a given generation resource. If we set those zeros aside, the remaining counties are fairly evenly spread out. They no longer show the long tail we saw before. We will keep the zeros in the data, though, since a county having no solar or coal is meaningful information for our models.</p>
 </section>
 <section id="bivariate-and-multivariate-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="bivariate-and-multivariate-analysis">5. Bivariate and multivariate analysis</h2>
 <section id="capacity-factor-and-new-solar" class="level3">
 <h3 class="anchored" data-anchor-id="capacity-factor-and-new-solar">Capacity factor and new solar</h3>
-<div id="cell-25" class="cell" data-execution_count="52">
+<div id="cell-24" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ac_annual_kwh and capacity_factor measure the same thing, so we use capacity factor only</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[[<span class="st">"ac_annual_kwh"</span>, <span class="st">"capacity_factor"</span>]].corr().<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -833,14 +732,14 @@ capacity_factor            1.0              1.0</code></pre>
 MISO -0.05</code></pre>
 </div>
 </div>
-<p>Because capacity factor and annual kWh generation (<code>ac_annual_kwh</code>) have a correlation of 1.0, which is expected since capacity factor is just annual generation divided by the most a 1 kW system could produce in a year, we will keep only capacity factor for the modeling efforts.</p>
-<p>In CAISO we see a moderate positive correlation (0.54) between capacity factor and the log transformation of added solar MW. In MISO we see no clear relationship (a correlation of about -0.05) between the capacity factor of a county and the MW of solar capacity added to it. Interestingly, we also see a wider range of capacity factors in CAISO than in MISO. This seems counterintuitive given that MISO spans more counties and a wider physical region, but CAISO actually has a wider range of capacity factors among its counties (a standard deviation of 1.5 points vs.&nbsp;0.8 in MISO).</p>
+<p>Because capacity factor and annual kWh generation (<code>ac_annual_kwh</code>) are perfectly correlated (r = 1.0), we will use only capacity factor for modeling. This is expected, since capacity factor is annual generation divided by the maximum a 1 kW system could produce in a year.</p>
+<p>In CAISO, we see a moderate positive correlation (0.54) between capacity factor and the log-transformed added solar MW. In MISO, we see no clear relationship (a correlation of about -0.05) between a county’s capacity factor and the MW of solar capacity added to it. Interestingly, we also see a wider range of capacity factors in CAISO than in MISO. This seems counterintuitive given that MISO spans more counties and a wider physical region. Still, CAISO actually has a wider range of capacity factors among its counties (a standard deviation of 1.5 points vs.&nbsp;0.8 in MISO).</p>
 </section>
 <section id="features-and-targets" class="level3">
 <h3 class="anchored" data-anchor-id="features-and-targets">Features and targets</h3>
 <p>For the features and targets, we want to look at how these attributes differ between counties that did and counties that did not add solar, by ISO. This gives us an initial view of which attributes may actually matter in determining whether or not a county adds solar generation.</p>
-<div id="cell-28" class="cell" data-execution_count="53">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># features to compare: capacity factor raw, the rest log-transformed (from section 4)</span></span>
+<div id="cell-27" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># features to compare: capacity factor raw, the rest log-transformed </span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [<span class="st">"capacity_factor"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>]</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>plot_df <span class="op">=</span> logged.copy()</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>plot_df[<span class="st">"capacity_factor"</span>] <span class="op">=</span> model_table[<span class="st">"capacity_factor"</span>]</span>
@@ -888,13 +787,13 @@ MISO                     False            0.17    0.38     0.14
                          True             0.36    0.50     0.20</code></pre>
 </div>
 </div>
-<p>After looking at the box and whisker charts above, we can see that in CAISO our attributes show a more drastic difference between counties that did and did not add solar, whereas in MISO, while the attributes do differ slightly between counties that added and did not add solar, the two are much closer. The clearest differences in MISO are population density and whether a county already had a power plant. This is an initial hint that where solar generation is being added in MISO may be driven by factors not in our data, possibly permitting laws, local opposition, and site conditions like geotechnical constraints.</p>
+<p>Looking at the box-and-whisker charts above, we can see that in CAISO, our attributes show a more drastic difference between counties that added solar and those that did not. In MISO, while the attributes do differ slightly between counties that added solar and those that did not, the two are much closer. The clearest differences in MISO are population density and whether a county already had a power plant. This suggests that solar generation in MISO may be driven by factors not in our data, such as permitting laws, local opposition, and site conditions like geotechnical constraints.</p>
 </section>
 <section id="correlations" class="level3">
 <h3 class="anchored" data-anchor-id="correlations">Correlations</h3>
-<p>Next, we’ll look at correlations between our variables. This will give us a first look at which attributes move together with the solar MW added to a county, and which features carry the same information. Correlation only measures straight-line relationships between two variables at a time, so it is a starting point rather than a final measure of how important an attribute is.</p>
-<div id="cell-31" class="cell" data-execution_count="54">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># log-transformed variables from section 4, with capacity factor kept raw; target last</span></span>
+<p>Now, we’ll look at the correlation between our variables. We want to see how our attributes are correlated with the added Solar MWs. This will give us a first indication of what will be significant to our model.</p>
+<div id="cell-30" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># log-transformed variables, with capacity factor kept raw</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>corr_df <span class="op">=</span> logged[log_cols].copy()</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>corr_df.insert(<span class="dv">0</span>, <span class="st">"capacity_factor"</span>, model_table[<span class="st">"capacity_factor"</span>])</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -940,18 +839,18 @@ solar_added_mw     1.00
 Name: solar_added_mw, dtype: float64</code></pre>
 </div>
 </div>
-<p>I am really focused on which of our variables are correlated with added solar MW. The good news is that, with both grids pooled, all of the variables we have show at least a slight positive correlation with added solar MW (0.16 to 0.31), with the exception of wind generation (0.00). This is interesting: wind does rely on totally different attributes to pick where it goes, but we expected at least some correlation, given the broader correlation we’ve seen between added solar MW and counties that already have some type of generation.</p>
-<p>Splitting the correlations by grid tells a different story. In CAISO, most features are moderately to strongly correlated with added solar MW, led by existing solar (0.76), and even wind reaches 0.46. In MISO, no feature passes 0.2, and capacity factor, land area, and wind are close to zero. This matches what we saw in the box plots: the features we have line up with CAISO’s buildout much better than MISO’s. CAISO only has 54 counties, though, so its correlations are noisier.</p>
-<p>We see a strong correlation between population and population density (0.90). This is expected since population density is a calculation built off of population and land area, and it is also not as important because, if need be, we will only use population density as an input to our model. Land area itself is only weakly correlated with the two (0.14 with population and -0.30 with density).</p>
+<p>We are focused on which of our variables correlate with added solar MW. The good news is that, with both grids pooled, all variables show at least a slight positive correlation with added solar MW (0.16 to 0.31), except wind generation (0.00). This is interesting: wind relies on totally different attributes to determine where it goes, but we expected at least some correlation, given the broader correlation we’ve seen between added solar MW and counties that already have some type of generation.</p>
+<p>Looking at the correlation by grid tells a different story. In CAISO, the features are moderately to strongly correlated with added solar MW. In MISO, not so much; nothing exceeds 0.2 correlation, and this is our first hint that factors outside the dataset may be driving where solar goes.</p>
+<p>We see a strong correlation between population and population density (0.90). This is expected, since population density is calculated from population and land area, and it is also less important because we can use only population density as an input to our model if needed. Land area is only weakly correlated with both (0.14 with population and -0.30 with density).</p>
 </section>
 </section>
 <section id="statistical-tests" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-tests">6. Statistical tests</h2>
 <p>We’ll run two statistical tests on our data.</p>
-<p>First, we’ll compare whether capacity factors differed between counties that did and did not add solar, using a t-test. We run it separately within each grid, so that the gap in capacity factor between CAISO and MISO doesn’t drive the result.</p>
+<p>First, we’ll use a t-test to compare whether capacity factors differed between counties that did and did not add solar. We’ll run it separately within each grid, so that the gap in capacity factor between CAISO and MISO doesn’t drive the result.</p>
 <p>Then we will run a chi-square test to see if the leading new technologies differ between CAISO and MISO.</p>
-<p>The charts we ran above gave us a sense of what the answers to these questions will be, but the statistical tests will tell us whether the differences we saw are likely to be real or could just be due to chance.</p>
-<div id="cell-34" class="cell" data-execution_count="55">
+<p>The charts above gave us a sense of what the answers to these questions will be, but the statistical tests will tell us whether the differences we saw are likely real or could be due to chance.</p>
+<div id="cell-33" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>caiso <span class="op">=</span> model_table[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"CISO"</span>]</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>miso <span class="op">=</span> model_table[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"MISO"</span>]</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -991,13 +890,13 @@ Grouped chi-square: 14.28 0.0008
  [ 18.6 170.4]]</code></pre>
 </div>
 </div>
-<p>As we saw in the charts above, we can see that in CAISO the t-test is significant (p = 0.006), so there is a clear distinction in capacity factors for counties that did and did not add solar. In MISO the t-test is also significant (p = 0.023), so it rejects the null hypothesis that capacity factor is the same between added solar and non added solar counties. However, the difference is tiny (17.54% vs.&nbsp;17.72%, about 0.2 points) and runs the other way, with added solar counties being slightly less sunny, so it does not change our earlier finding that capacity factor is not what drives where solar is built in MISO.</p>
-<p>The chi-square test is significant (p &lt; 0.001), but it has expected values of less than 5 (gas, other, and wind in CAISO), so we have to run it again with wind and gas grouped into “other”. The grouped test has all expected values above 5 and is still significant (p &lt; 0.001). This is likely going to be the difference in “none” and “other” (mostly gas) counties that we saw in the charts above, since the share of solar-led counties is similar in the two grids.</p>
+<p>As shown in the charts above, the t-test in CAISO is significant (p = 0.006). This shows a clear difference in capacity factors between counties that added solar and counties that didn’t. In MISO, the t-test is also significant (p = 0.023). So capacity factors also differ between the two county types, but in MISO the spread is minimal (17.54% vs.&nbsp;17.72%, about 0.2 points), so despite the significance, it may have little effect on predicting where solar goes.</p>
+<p>The chi-square test is significant (p &lt; 0.001), but it has expected values less than 5 (gas, other, and wind in CAISO). We reran the test after grouping hydro and gas into the other category, and it is still significant and passes the expected values check. This likely reflects the difference in the number of counties with no added technology between MISO and CAISO.</p>
 </section>
 <section id="data-quality-and-outliers" class="level2">
 <h2 class="anchored" data-anchor-id="data-quality-and-outliers">7. Data quality and outliers</h2>
 <p>While most of the data quality checks came in the data collection and cleaning, here we’ll check for any additional missing values that may have snuck in, as well as any outliers that we may have to remove or transform.</p>
-<div id="cell-37" class="cell" data-execution_count="56">
+<div id="cell-36" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"missing values:"</span>, model_table.isna().<span class="bu">sum</span>().<span class="bu">sum</span>())</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>check_cols <span class="op">=</span> [<span class="st">"population"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_added_mw"</span>]</span>
@@ -1023,27 +922,27 @@ Grouped chi-square: 14.28 0.0008
 </div>
 </div>
 </div>
-<p>There are no missing data points in the dataset. There are some clear outliers, but most of these will get handled by the log transformation, and we don’t want to remove any of them because ultimately they are actual counties and we care about the differences between them.</p>
-<p>One data quality issue to keep in mind is that <code>model_table</code> only includes counties that already had a power plant at their baseline. 113 counties got their first plant after the baseline (3 in CAISO and 110 in MISO), so they are left out of the model table, and about 8,400 MW of MISO’s 23,300 MW of new solar went to them. Our models will only describe counties that already had some generation.</p>
+<p>There are no missing data points in the dataset. There are some clear outliers, but most of these will be handled by the log transformation, and we don’t want to remove any of them because ultimately they are actual counties and we care about the differences between them.</p>
+<p>One data quality issue to keep in mind is that <code>model_table</code> includes only counties that already had a power plant at baseline. 113 counties got their first plant after the baseline (3 in CAISO and 110 in MISO), so they are left out of the model table, and about 8,400 MW of MISO’s 23,300 MW of new solar went to them. Our models will only describe counties that already had some generation.</p>
 </section>
 </section>
 <section id="summary-and-next-steps" class="level1">
 <h1>Summary and next steps</h1>
 <section id="key-findings" class="level2">
 <h2 class="anchored" data-anchor-id="key-findings">Key findings</h2>
-<p>The fuel mix charts show us that CAISO has already gone through the major solar buildout, with solar growing from 2% of the total capacity in 2013 to 25% by 2026. In 2020 a storage buildout began to help offset the growing duck curve caused by the greater daytime generation. MISO is earlier in its solar buildout cycle but its still coming in full force with Solar growing from under 1% of generation in 2020 to 11% of generation in 2026. The growth will continue with 44 GW of solar currently in the MISO interconnection queue.</p>
-<p>In CAISO new solar was concentrated heavily in the souther part of the state, with fewer counties adding lareg amounts of solar. In MISO, the buildout is ocncentrated in Illinois, Indiana, Wisconsin, and Michigan, and spread across more counties adding smaller amounts of generation.</p>
-<p>Capacity factor tells a completely different story in each grid. In CAISO, counties with higher capacity factors added more solar. In MISO, capacity factor has no clear relationship with where solar was added, indicating that other factors may be at play in deciding where new solar goes.</p>
-<p>A few thing supprised us throughout this EDA. First, counties that added solar were denser in both grids, which is interesting as solar sites need open land to be built. Second, In MISO none of our attributes show strong correlation with new solae, which hints at other factors being the major componenets in where new solar goes; factors like permitting laws, local opposition, and site conditions.</p>
+<p>The fuel mix charts show that CAISO has already completed its major solar buildout. Solar grew from 2% of total capacity in 2013 to 25% by 2026. In 2020, a storage buildout began to help offset the growing duck curve caused by higher daytime generation. MISO is earlier in its solar buildout cycle, but it is still coming in full force. Solar grew from under 1% of generation in 2020 to 11% of generation in 2026. Growth will continue, with 44 GW of solar currently in the MISO interconnection queue.</p>
+<p>In CAISO, new solar was concentrated heavily in the southern part of the state. Fewer counties added large amounts of solar. In MISO, the buildout is concentrated in Illinois, Indiana, Wisconsin, and Michigan. It is also spread across more counties, adding smaller amounts of generation.</p>
+<p>Capacity factor tells a completely different story in each grid. In CAISO, counties with higher capacity factors added more solar. In MISO, capacity factor has no clear relationship with where solar was added. This indicates that other factors may be at play in deciding where new solar goes.</p>
+<p>A few things surprised us throughout this EDA. First, counties that added solar had higher population densities in both grids. This is interesting, since utility-scale solar sites generally need a lot of land. Second, in MISO, none of our attributes show a strong correlation with new solar. This suggests other factors drive where new solar goes, such as permitting laws, local opposition, and site conditions.</p>
 </section>
 <section id="implications-for-modeling" class="level2">
 <h2 class="anchored" data-anchor-id="implications-for-modeling">Implications for modeling</h2>
 <ul>
-<li><strong>Transformations:</strong> we will log-transform the MW columns, population, population density, and county size, and keep capacity factor raw.</li>
-<li><strong>Redundant features:</strong> we will drop <code>ac_annual_kwh</code>, since it has a correlation of 1.0 with capacity factor, and use population density instead of population, since the two have a correlation of 0.90.</li>
-<li><strong>Class imbalance:</strong> in <code>lead_tech</code>, wind, gas, and other only have 25 to 31 counties each, so we may group them together, like we did for the chi-square test.</li>
-<li><strong>Grid differences:</strong> the two grids behave very differently, so we will either include the grid as a feature or model CAISO and MISO separately. We expect MISO to be harder to predict.</li>
-<li><strong>Sample limitation:</strong> our models only cover counties that already had a power plant at their baseline, which leaves out about 8,400 MW of MISO’s new solar.</li>
+<li><p><strong>Transformations:</strong> we will log-transform the MW columns, population, population density, and county size. We will keep capacity factor raw.</p></li>
+<li><p><strong>Redundant features:</strong> we will drop <code>ac_annual_kwh</code>, since it correlates with 1.0 with capacity factor. We will use population density instead of population, since the two are highly correlated (0.90).</p></li>
+<li><p><strong>Class imbalance:</strong> in <code>lead_tech</code>, wind, gas, and other only have 25 to 31 counties each. We may group them, as we did for the chi-square test.</p></li>
+<li><p><strong>Grid differences:</strong> the two grids behave very differently, so we will either include the grid as a feature or model CAISO and MISO separately. We expect MISO to be harder to predict.</p></li>
+<li><p><strong>Sample limitation:</strong> our models only cover counties that already had a power plant at their baseline. This leaves out about 8,400 MW of MISO’s new solar.</p></li>
 </ul>
 
 

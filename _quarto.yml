@@ -5,7 +5,6 @@ project:
   render:
     - "*.qmd"
     - "*.ipynb"
-    - "!xtra"
 
 website:
   title: "DSAN-5000: Project"
@@ -14,9 +13,6 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: instructions/overview.qmd
-        text: Instructions
-
       - href: report/report.qmd
         text: Report
       - text: "Technical details"

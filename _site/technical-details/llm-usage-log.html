@@ -97,10 +97,6 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -189,6 +185,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="brainstorming">Brainstorming</h2>
 <ul>
 <li>To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.</li>
+<li>Worked with an LLM to detrmine how to split the data for the supervised learning portion. The question came up beacuse CAISO only has 54 counties so a classic 80/20 split would only leave us with 11 counties for testing. LLM suggested 5-fold cross validation in which we split the counties into 5 groups, and use each as a testing group once.</li>
 </ul>
 </section>
 <section id="writing" class="level2">
@@ -209,6 +206,8 @@ ul.task-list li input[type="checkbox"] {
 <li>creating and improving the look of the EDA charts including styling, color-scheme, etc…</li>
 <li>Wanted to add map boundries to the solar county growth charts. LLM’s were used for mapping help including suggesting geopandas and the Census county boundary file, and how to outline each ISO and add state borders</li>
 <li>commenting on the code.</li>
+<li>LLM used to help build out the cross validation pipeline.</li>
+<li>formatting outputs into a easier to read format</li>
 </ul>
 
 

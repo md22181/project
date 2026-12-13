@@ -117,10 +117,6 @@ div.csl-indent {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -196,22 +192,22 @@ div.csl-indent {
 <h1>Overview</h1>
 <section id="goals" class="level2">
 <h2 class="anchored" data-anchor-id="goals">Goals</h2>
-<p>The data collection page is meant to ensure that you, the reader, can recreate our dataset and results. In this section, we will pull EIA plant data to get a county-level view of generation capacity by technology. We will also pull NREL’s PVWatts dataset, which gives us a capacity factor for a standard solar plant in a given county. Capacity factor measures how many MWh a site generates compared to its maximum output (capacity x hours in the year). For solar sites, this measures how much sunshine the county gets. Lastly, we pull Census data for population and land area by county to create population density as a proxy for the amount of open space a county has.</p>
+<p>The Data Collection section is meant to make sure that our datasets and results can be recreated at any time. In this section, we pull EIA plant data to get a county-level view of capacity by technology. We also pull NREL’s PVWatts dataset, which gives us estimated generationa and a capacity factor for a defined solar plant at defined coordinates. The Capacity factor measures how many MWh a site generates compared to if it were to run at full capacity for every hour of the year. For Solar Sites this allows us a away to compare sunshine between counties as the same solar facility in a different place would have different capacity factors. Lastly, we pull census data for population and land are by county to create population density.</p>
 </section>
 <section id="research-questions-this-data-supports" class="level2">
 <h2 class="anchored" data-anchor-id="research-questions-this-data-supports">Research questions this data supports</h2>
 <ol type="1">
-<li><p>Where has utility-scale solar been built in CAISO and MISO, and how do sunshine and land differ between counties with and without it?</p></li>
-<li><p>What types of counties host power plants, and do MISO’s solar counties look like CAISO’s?</p></li>
-<li><p>How much solar capacity is a county likely to have, given the county’s characteristics?</p></li>
-<li><p>Which counties are still growing their solar?</p></li>
-<li><p>Which technology leads a county’s new capacity: solar, wind, storage, or gas?</p></li>
-<li><p>Where the model misses, do state renewable mandates or coal retirements explain it?</p></li>
+<li>Where has utility-scale solar been built in CAISO and MISO, and how do sunshine and land differ between counties with and without it?</li>
+<li>What types of counties host power plants, and do MISO’s solar counties look like CAISO’s?</li>
+<li>How much solar capacity is a county likely to have, given the county’s characteristics?</li>
+<li>Which counties are still growing their solar?</li>
+<li>Which technology leads a county’s new capacity: solar, wind, storage, or gas?</li>
+<li>Where the model misses, do state renewable mandates or coal retirements explain it?</li>
 </ol>
 <ul>
-<li><p>Regression: use EIA data to predict the solar capacity (MW) a county added during its window</p></li>
-<li><p>Binary classification: use EIA data to predict whether a county added any solar during its window</p></li>
-<li><p>Multiclass classification: use EIA data to predict which technology leads a county’s new capacity</p></li>
+<li>Regression: use EIA data to predict the solar capacity (MW) a county added during its window</li>
+<li>Binary classification: use EIA data to predict whether a county added any solar during its window</li>
+<li>Multiclass classification: use EIA data to predict which technology leads a county’s new capacity</li>
 </ul>
 </section>
 <section id="data-sources" class="level2">
@@ -267,7 +263,7 @@ div.csl-indent {
 </section>
 <section id="study-design-snapshots-and-windows" class="level2">
 <h2 class="anchored" data-anchor-id="study-design-snapshots-and-windows">Study design: snapshots and windows</h2>
-<p>We pulled three snapshots from the EIA to establish baselines for when solar buildout began in each ISO and to capture a later snapshot from which we can calculate the added MW of solar capacity. We picked January 2013, July 2020, and September 2026 because CAISO’s solar buildout began in earnest in 2013. In 2020, 88% of the solar CAISO had came online after January 2013. MISO’s buildout began in 2020, and its solar grew from about 1,500 MW in 2020 to about 24,900 MW in 2026. This gives us two windows: CAISO from 2013 to 2020 and MISO from 2020 to 2026. By 2020, CAISO had undergone most of its solar buildout, while MISO is still in the middle of its buildout heading into the close of 2026. Another advantage of splitting the snapshots like this is that it lets us predict solar growth from baseline features. Model inputs come from the start of each window and the targets from the end, so the inputs never contain the answer. We’ll see in the EDA that these years capture what we intend more clearly.</p>
+<p>We pulled three snapshots form the EIA to capture baselines for when solar buildout began in each ISO. We have three snapshots being 2013, 2020, 2026. We picked these three years because CAISO’s solar buildout began around 2013 and was mostly complete by 2020, wheras MISO solar buildout began in 2020, and is still udnerway today. These snapshots allowed us to create our baselines, and calculate our tagets off of the next window or what has actually manifested. This means our model inputs dont have the answers.</p>
 <p>We would have liked to go a bit further than 2013, but the EIA did not capture the balancing authority code that far back. As stated above, we need both windows because the solar buildout schedule differs between the two ISOs. One window for both grids (2020 to 2026) would miss most of CAISO’s growth.</p>
 </section>
 <section id="ethical-considerations-and-terms-of-use" class="level2">

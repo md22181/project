@@ -132,10 +132,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -190,12 +186,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link active" data-scroll-target="#data-cleaning">Data Cleaning</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#general-comments" id="toc-general-comments" class="nav-link" data-scroll-target="#general-comments">General comments:</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#loading-and-inspecting-the-eia-data" id="toc-loading-and-inspecting-the-eia-data" class="nav-link" data-scroll-target="#loading-and-inspecting-the-eia-data">1. Loading and inspecting the EIA data</a>
   <ul class="collapse">
   <li><a href="#which-states-to-keep" id="toc-which-states-to-keep" class="nav-link" data-scroll-target="#which-states-to-keep">Which states to keep</a></li>
@@ -212,8 +204,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#population" id="toc-population" class="nav-link" data-scroll-target="#population">Population</a></li>
   <li><a href="#population-density" id="toc-population-density" class="nav-link" data-scroll-target="#population-density">Population density</a></li>
   </ul></li>
-  <li><a href="#saving-the-cleaned-data" id="toc-saving-the-cleaned-data" class="nav-link" data-scroll-target="#saving-the-cleaned-data">5. Saving the cleaned data</a></li>
-  <li><a href="#building-the-model-table" id="toc-building-the-model-table" class="nav-link" data-scroll-target="#building-the-model-table">6. Building the model table</a>
+  <li><a href="#saving-the-cleaned-data" id="toc-saving-the-cleaned-data" class="nav-link" data-scroll-target="#saving-the-cleaned-data">5. Saving the cleaned data</a>
   <ul class="collapse">
   <li><a href="#creating-the-targets" id="toc-creating-the-targets" class="nav-link" data-scroll-target="#creating-the-targets">Creating the targets</a></li>
   <li><a href="#saving-the-model-table" id="toc-saving-the-model-table" class="nav-link" data-scroll-target="#saving-the-model-table">Saving the model table</a></li>
@@ -245,95 +236,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you on this page will be specific you your project and data. Some things might “make more sense” on other pages, depending on your workflow, for example, you might feel that normalization and scaling should be included in a later section, dealing with machine learning, rather than here, that is totally fine. Organize your project in the way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="general-comments" class="level2">
-<h2 class="anchored" data-anchor-id="general-comments">General comments:</h2>
-<ul>
-<li><strong>Iterative Process</strong>: Data cleaning is often not a one-time process. As your analysis progresses, you may need to revisit the cleaning phase, and re-run the code, to adjust to new insights or requirements.</li>
-<li><strong>Clarity and Reproducibility</strong>: Ensure your documentation is clear and thorough. Others should be able to follow your steps and achieve the same results.</li>
-<li><strong>Visualizations</strong>: Use before-and-after visualizations to illustrate the impact of your cleaning steps, making the process more intuitive and transparent.</li>
-</ul>
-<p>By the end of this phase, your cleaned data should be well-documented and ready for further stages, such as <strong>Exploratory Data Analysis (EDA)</strong> and <strong>Machine Learning</strong>.</p>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>Data Cleaning</strong> page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.</p>
-<p>The following is a guide to help you get started with possible thing to address on this page .</p>
-<ul>
-<li><strong>Description of the Data Cleaning Process</strong>: Explain the steps you took to clean and preprocess the data.</li>
-<li><strong>Code Documentation</strong>: Provide the code used in the data cleaning process (link to GitHub or embed the code directly).</li>
-<li><strong>Provide examples of data before and after cleaning</strong>: e.g.&nbsp;with df.head() or df.describe()</li>
-<li><strong>Raw and Cleaned Data Links</strong>: Ensure your page links to both the original (raw) dataset and the cleaned dataset. (please keep organized and store the cleaned data in <code>data/processed-data</code>, or similar location which doesn’t get synced to GitHub)</li>
-</ul>
-<p>Possible things to include:</p>
-<p><strong>Introduction to Data Cleaning</strong>:</p>
-<ul>
-<li>Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.</li>
-<li>Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.</li>
-</ul>
-<p><strong>Managing Missing Data</strong>:</p>
-<ul>
-<li><strong>Identify Missing Values</strong>: Explain how you identified missing data and where it occurred.</li>
-<li><strong>Handling Missing Data</strong>: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).</li>
-<li><strong>Visualize Missing Data</strong>: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.</li>
-</ul>
-<p><strong>Outlier Detection and Treatment</strong>:</p>
-<ul>
-<li><strong>Identify Outliers</strong>: Describe the methods you used to detect outliers in the dataset.</li>
-<li><strong>Addressing Outliers</strong>: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).</li>
-<li><strong>Visualize Outliers</strong>: Use visualizations (e.g., box plots) to show how outliers were managed.</li>
-</ul>
-<p><strong>Data Type Correction and Formatting</strong>:</p>
-<ul>
-<li><strong>Review Data Types</strong>: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.</li>
-<li><strong>Transformation</strong>: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.</li>
-<li><strong>Impact of Changes</strong>: Briefly explain why these changes were necessary for accurate analysis.</li>
-</ul>
-<p><strong>Normalization and Scaling</strong>:</p>
-<ul>
-<li><strong>Data Distribution Analysis</strong>: Check and discuss the distribution of numerical variables (e.g., skewness).</li>
-<li><strong>Normalization Techniques</strong>: Describe any normalization or scaling techniques used (e.g., min-max scaling, z-score normalization).</li>
-<li><strong>Before-and-After Visualizations</strong>: Provide visualizations comparing the data before and after scaling or normalization.</li>
-</ul>
-<p><strong>Subsetting the Data</strong>:</p>
-<ul>
-<li><strong>Data Filtering</strong>: Explain any subsetting or filtering of the data (e.g., selecting quantitative or qualitative columns).</li>
-<li><strong>Rationale</strong>: Justify why you chose to work with a particular subset of the data.</li>
-</ul>
-</section>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In this section, we clean the raw data and combine it into one table. The EIA data currently sits at the generator level, and we aggregate it up to the county, so what we are left with is a county-level view for each period we have data for (2013, 2020 and 2026). To join everything together, we first bring the Census GEOID code into the EIA data, then merge in the NREL sunshine data and the Census land area and population data.</p>
-<p>The steps are:</p>
+<section id="data-cleaning" class="level1">
+<h1>Data Cleaning</h1>
+<p>In this section we are going to analyze our raw data and create our final usable data-set. We will attempt to follow the steps below and adress any speed bumps as we get to them.</p>
 <ol type="1">
-<li>Load and inspect the EIA data</li>
-<li>Match EIA county names to Census GEOIDs</li>
-<li>Aggregate the EIA data to the county level</li>
-<li>Add county features: sunshine, land area and population</li>
-<li>Save the cleaned data</li>
-<li>Build the model table: one row per county per window</li>
+<li>Load the EIA Data</li>
+<li>Match the EIA Counties to the Census Counties</li>
+<li>Aggregate the EIA data to a county level</li>
+<li>add the population and county features, as well as the NREL capacity factor data</li>
+<li>save the data</li>
+<li>build our model view (base snapshot plus targets from the future snapshot.)</li>
 </ol>
-</section>
 <section id="loading-and-inspecting-the-eia-data" class="level2">
 <h2 class="anchored" data-anchor-id="loading-and-inspecting-the-eia-data">1. Loading and inspecting the EIA data</h2>
-<p>We load the EIA generator data and the Census Gazetteer county file, then check the data types, missing values and states.</p>
-<div id="cell-4" class="cell" data-execution_count="122">
+<div id="cell-3" class="cell" data-execution_count="122">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>iso_data <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/eia_data.csv"</span>)</span>
@@ -407,18 +323,18 @@ dtype: int64
  'SD' 'TX' 'NV' 'AZ' 'NM' 'CT']</code></pre>
 </div>
 </div>
-<p>A quick look at the data tells us a few things. First, most of our columns are stored as objects (text), which is fine for now. Second, most of the columns with missing values are plant-level details that we drop when we aggregate up to the county-level view. The exception is <code>operating-year-month</code>, which has 64 missing values, which means these generators never get counted as added MW.</p>
+<p>A quick look at the data tells us a few things. First, most of our columns are stored as objects (text), which is fine for now. Second, most columns with missing values are plant-level details that we drop when we aggregate to the county-level view. The exception is <code>operating-year-month</code>, which has 64 missing values, meaning these generators are never counted as added MW.</p>
 <section id="which-states-to-keep" class="level3">
 <h3 class="anchored" data-anchor-id="which-states-to-keep">Which states to keep</h3>
-<p>CAISO covers California and part of Nevada. A few plants in the data from New Mexico and Arizona are coded as CAISO, but their counties fall outside of CAISO territory. We will be removing them to keep true to CAISO’s boundaries.</p>
+<p>CAISO covers California and part of Nevada. A few plants in the data from New Mexico and Arizona are coded as CAISO, but their counties fall outside of CAISO territory. We will remove them to stay true to CAISO’s boundaries.</p>
 <p>MISO covers all or most of Illinois, Indiana, Michigan, Wisconsin, Iowa, Minnesota, North Dakota, Arkansas and Louisiana, and parts of Missouri, Mississippi, South Dakota, Texas, Kentucky and Montana.</p>
 <p>We dropped Arizona and New Mexico for the reason stated above, and dropped the single Connecticut row (coded as CAISO) because neither ISO covers the state, so it is likely a coding error.</p>
 </section>
 </section>
 <section id="matching-county-names-to-census-geoids" class="level2">
 <h2 class="anchored" data-anchor-id="matching-county-names-to-census-geoids">2. Matching county names to Census GEOIDs</h2>
-<p>Next, we check the counties. The EIA data only has county names, so we need to match each one to its Census GEOID before we can merge in the other datasets. First, we look at how each source writes its county names.</p>
-<div id="cell-7" class="cell" data-execution_count="123">
+<p>Here well try to match the county name between the EIA data and the Census data</p>
+<div id="cell-6" class="cell" data-execution_count="123">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># EIA counties</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>county_names <span class="op">=</span> iso_data[[<span class="st">"stateid"</span>, <span class="st">"county"</span>]].drop_duplicates()</span>
@@ -450,7 +366,7 @@ dtype: int64
 [253 rows x 3 columns]</code></pre>
 </div>
 </div>
-<div id="cell-8" class="cell" data-execution_count="124">
+<div id="cell-7" class="cell" data-execution_count="124">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Census counties</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>census_names <span class="op">=</span> counties[[<span class="st">"USPS"</span>, <span class="st">"NAME"</span>, <span class="st">"GEOID"</span>]].copy()</span>
@@ -474,9 +390,9 @@ dtype: int64
 1160   LA    ST. JAMES PARISH  22093</code></pre>
 </div>
 </div>
-<p>To match the county names, so we can eventually join everything together, we remove “County” (and “Parish” in Louisiana’s case) from both datasets so that we keep just the county name.</p>
-<p>We also remove periods and spaces (so counties like “De Witt” match aliases like “DeWitt”), and strip leading and trailing spaces.</p>
-<div id="cell-10" class="cell" data-execution_count="125">
+<p>Well have to remove County from the names in both datasets to standardize what we are joining on. Fun Fact in Lousians counties are called parishes so well remove Parish as well.</p>
+<p>We’ll also remove any leading or trailing spaces, any punctation, or any spaces in the names.</p>
+<div id="cell-9" class="cell" data-execution_count="125">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>census_names[<span class="st">"NAME"</span>] <span class="op">=</span> (census_names[<span class="st">"NAME"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.replace(<span class="vs">r" </span><span class="kw">(</span><span class="vs">COUNTY</span><span class="cf">|</span><span class="vs">PARISH</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">True</span>).<span class="bu">str</span>.replace(<span class="st">"."</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">False</span>).<span class="bu">str</span>.replace(<span class="st">" "</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">False</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>county_names[<span class="st">"upper"</span>] <span class="op">=</span> (county_names[<span class="st">"upper"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.replace(<span class="vs">r" </span><span class="kw">(</span><span class="vs">COUNTY</span><span class="cf">|</span><span class="vs">PARISH</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">True</span>).<span class="bu">str</span>.replace(<span class="st">"."</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">False</span>).<span class="bu">str</span>.replace(<span class="st">" "</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">False</span>))</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -509,7 +425,7 @@ Name: upper, dtype: object</code></pre>
 <section id="checking-the-matches" class="level3">
 <h3 class="anchored" data-anchor-id="checking-the-matches">Checking the matches</h3>
 <p>Now we check whether the names match.</p>
-<div id="cell-12" class="cell" data-execution_count="126">
+<div id="cell-11" class="cell" data-execution_count="126">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> county_names.merge(census_names, left_on<span class="op">=</span>[<span class="st">"stateid"</span>, <span class="st">"upper"</span>], right_on<span class="op">=</span>[<span class="st">"USPS"</span>, <span class="st">"NAME"</span>], how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(check[check[<span class="st">"NAME"</span>].isna()][[<span class="st">"stateid"</span>, <span class="st">"upper"</span>]].sort_values([<span class="st">"stateid"</span>, <span class="st">"upper"</span>]))</span>
@@ -520,9 +436,9 @@ Name: upper, dtype: object</code></pre>
 484      CA  SANJOAQIN</code></pre>
 </div>
 </div>
-<p>One of the county names is misspelled. After checking the CSV file, there is a single plant with the county name San Joaqin. Checking against California counties, it is likely a typo of San Joaquin.</p>
-<p>Now that we know what we need to do to make the names match, we apply the same steps to the full EIA dataset.</p>
-<div id="cell-14" class="cell" data-execution_count="127">
+<p>One county name is misspelled. After checking the CSV file, there is a single plant with the county name San Joaqin. Checking against California counties, it is likely a typo for San Joaquin.</p>
+<p>Now that we know what we need to do to match the names, we apply the same steps to the full EIA dataset.</p>
+<div id="cell-13" class="cell" data-execution_count="127">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>iso_data[<span class="st">"name_key"</span>] <span class="op">=</span> (iso_data[<span class="st">"county"</span>].<span class="bu">str</span>.upper().<span class="bu">str</span>.strip()</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace(<span class="vs">r" </span><span class="kw">(</span><span class="vs">COUNTY</span><span class="cf">|</span><span class="vs">PARISH</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace(<span class="st">"."</span>, <span class="st">""</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
@@ -542,8 +458,9 @@ Name: upper, dtype: object</code></pre>
 </section>
 <section id="aggregating-the-eia-data-to-the-county-level" class="level2">
 <h2 class="anchored" data-anchor-id="aggregating-the-eia-data-to-the-county-level">3. Aggregating the EIA data to the county level</h2>
-<p>Now that the main dataset has a GEOID, we move on to aggregating the EIA data up. First, we group the technologies and flag the generators that came online since the previous snapshot.</p>
-<div id="cell-16" class="cell" data-execution_count="128">
+<p>Now well aggregate up by grouping the EIA’s technology types into more managable buckets and then summing across them to get county level totals.</p>
+<p>For the added MW columns well take for example the 2026 snapshot, and add up all of the MWs that came online after July 2020.</p>
+<div id="cell-15" class="cell" data-execution_count="128">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># grouping by technology</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>tech_groups <span class="op">=</span> {</span>
@@ -597,9 +514,7 @@ period   new
 dtype: int64</code></pre>
 </div>
 </div>
-<p>The EIA data has a very detailed breakdown of the technology type of a plant. For the purposes of this exercise we did not need that level of detail, so we grouped up to solar, wind, storage, gas, coal, nuclear, hydro, and other. This covers the major generating technology categories, without adding unnecessary detail.</p>
-<p>For the added MW, we take the subsequent snapshot and take all of the generators that came into operation after the previous snapshot (after January 2013 for the 2020 snapshot, and after July 2020 for the 2026 snapshot). This is new generating capacity and gets counted as added MW.</p>
-<div id="cell-18" class="cell" data-execution_count="129">
+<div id="cell-16" class="cell" data-execution_count="129">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># total MW by technology for each county and period</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>capacity <span class="op">=</span> iso_data.pivot_table(</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>[<span class="st">"GEOID"</span>, <span class="st">"period"</span>, <span class="st">"balancing_authority_code"</span>],</span>
@@ -657,7 +572,7 @@ Name: solar_added_mw, dtype: float64</code></pre>
 <section id="estimated-generation-and-capacity-factor-nrel-pvwatts" class="level3">
 <h3 class="anchored" data-anchor-id="estimated-generation-and-capacity-factor-nrel-pvwatts">Estimated Generation and Capacity Factor (NREL PVWatts)</h3>
 <p>Now we merge in the NREL estimated generation and capacity factor data.</p>
-<div id="cell-20" class="cell" data-execution_count="130">
+<div id="cell-18" class="cell" data-execution_count="130">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>gen <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/pvwatts_es_gen.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>capacity <span class="op">=</span> capacity.merge(gen[[<span class="st">"GEOID"</span>, <span class="st">"ac_annual_kwh"</span>, <span class="st">"capacity_factor"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
@@ -675,7 +590,7 @@ Name: solar_added_mw, dtype: float64</code></pre>
 <section id="land-area-and-location" class="level3">
 <h3 class="anchored" data-anchor-id="land-area-and-location">Land area and location</h3>
 <p>Now we merge in county data such as land area and coordinates.</p>
-<div id="cell-22" class="cell" data-execution_count="131">
+<div id="cell-20" class="cell" data-execution_count="131">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>capacity <span class="op">=</span> capacity.merge(counties[[<span class="st">"GEOID"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"INTPTLAT"</span>, <span class="st">"INTPTLONG"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(capacity.shape)</span>
@@ -688,8 +603,8 @@ Name: solar_added_mw, dtype: float64</code></pre>
 </section>
 <section id="population" class="level3">
 <h3 class="anchored" data-anchor-id="population">Population</h3>
-<p>Now we merge in the population data. The 2010-2020 intercensal data is used to pull the July 2012 estimates for the 2013 snapshot, while the 2020-2025 estimates are used for the 2020 and 2026 snapshot views (July 2020 and July 2025).</p>
-<div id="cell-24" class="cell" data-execution_count="132">
+<p>Now we pull in the population data. The 2010-2020 intercensal is used for the july 2013 estimate. Well use the more recent 2020-2025 estimates for the 2020 and 2026 snapshots.</p>
+<div id="cell-22" class="cell" data-execution_count="132">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pop_2010s <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/cc-est2020int-agesex-all.csv"</span>, encoding<span class="op">=</span><span class="st">"latin-1"</span>, dtype<span class="op">=</span>{<span class="st">"STATE"</span>: <span class="bu">str</span>, <span class="st">"COUNTY"</span>: <span class="bu">str</span>})</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pop_2013 <span class="op">=</span> pop_2010s[pop_2010s[<span class="st">"YEAR"</span>] <span class="op">==</span> <span class="dv">4</span>].copy()</span>
@@ -730,8 +645,8 @@ Name: solar_added_mw, dtype: float64</code></pre>
 5  01009       59099  2020-07</code></pre>
 </div>
 </div>
-<p>Next, we stack the three population tables and merge them onto the capacity dataset.</p>
-<div id="cell-26" class="cell" data-execution_count="133">
+<p>Now well merge them all onto the capacity dataset we created earlier.</p>
+<div id="cell-24" class="cell" data-execution_count="133">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>population <span class="op">=</span> pd.concat([pop_2013, pop_2020, pop_2025])</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(population.shape)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(population.duplicated([<span class="st">"GEOID"</span>, <span class="st">"period"</span>]).<span class="bu">sum</span>(), <span class="st">"duplicates"</span>)</span>
@@ -750,8 +665,8 @@ Name: solar_added_mw, dtype: float64</code></pre>
 </section>
 <section id="population-density" class="level3">
 <h3 class="anchored" data-anchor-id="population-density">Population density</h3>
-<p>Population density is people per square mile of land, a rough measure of how much open land is available for large solar farms.</p>
-<div id="cell-28" class="cell" data-execution_count="134">
+<p>We are going to use population density as a proxy for how much open land a county has. This is not perfect, but in general counties with a higher population density will have more space used up by human centric buildings like houses, schools, commercial buildings, etc. Leaving less space for solar facilities that need hundreds of acres at a utility scale.</p>
+<div id="cell-26" class="cell" data-execution_count="134">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>capacity[<span class="st">"pop_density"</span>] <span class="op">=</span> capacity[<span class="st">"population"</span>] <span class="op">/</span> capacity[<span class="st">"ALAND_SQMI"</span>]</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(capacity[<span class="st">"pop_density"</span>].describe())</span>
@@ -779,18 +694,14 @@ Name: pop_density, dtype: float64
 <section id="saving-the-cleaned-data" class="level2">
 <h2 class="anchored" data-anchor-id="saving-the-cleaned-data">5. Saving the cleaned data</h2>
 <p>We save the cleaned county-period table to <code>data/processed-data/county_period.csv</code>. The raw files it is built from are in <code>data/raw-data/</code>.</p>
-<div id="cell-30" class="cell" data-execution_count="135">
+<div id="cell-28" class="cell" data-execution_count="135">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>capacity.to_csv(<span class="st">"../../data/processed-data/county_period.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="building-the-model-table" class="level2">
-<h2 class="anchored" data-anchor-id="building-the-model-table">6. Building the model table</h2>
-<p>Each grid has its own window: CAISO from 2013-01 to 2020-07, and MISO from 2020-07 to 2026-09. The models use one row per county, with inputs from the start of its window and targets from the end.</p>
-<p>We take the inputs from the start of each window and the targets from the end so that the attributes are measured before the outcome, and don’t already contain the answer we are trying to predict.</p>
-<p>The first cell keeps CAISO’s 2013 rows and MISO’s 2020 rows, which gives us a total of 550 counties. We drop the added MW columns, as the ones currently attached to this data are MW added since the last period, before the window starts.</p>
-<p>Then we join in the MW added by the end of each window so that we have our baseline data, plus our targets.</p>
-<p>Some counties (11 in MISO) had all of their plants retire by the end of the window, so they have no end-snapshot row, and we set their added MW to 0.</p>
-<div id="cell-32" class="cell" data-execution_count="136">
+<p>## 6. Building the model table</p>
+<p>Using the snapshots mentioned above, we will create a baseline for each ISO, using 2013 for CAISO and 2020 for MISO.</p>
+<p>Then we’ll take the following snapshots (2020 and 2026, respectively) to get the MW added numbers to tie to our baselines. This gives us a dataframe where our inputs predict our targets but have no actual association with them.</p>
+<p>Some counties (11 in MISO) had all their plants retire by the end of the window, so they have no end-snapshot row; we set their added MW to 0.</p>
+<div id="cell-30" class="cell" data-execution_count="136">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>caiso <span class="op">=</span> capacity[(capacity[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"CISO"</span>) <span class="op">&amp;</span> (capacity[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"2013-01"</span>)]</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>miso <span class="op">=</span> capacity[(capacity[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"MISO"</span>) <span class="op">&amp;</span> (capacity[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"2020-07"</span>)]</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -807,7 +718,7 @@ MISO    496
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="cell-33" class="cell" data-execution_count="138">
+<div id="cell-31" class="cell" data-execution_count="138">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>added_cols <span class="op">=</span> capacity.<span class="bu">filter</span>(like<span class="op">=</span><span class="st">"_added_mw"</span>).columns</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>caiso_end <span class="op">=</span> capacity[(capacity[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"CISO"</span>) <span class="op">&amp;</span> (capacity[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"2020-07"</span>)]</span>
@@ -832,11 +743,11 @@ Name: solar_added_mw, dtype: float64</code></pre>
 </div>
 <section id="creating-the-targets" class="level3">
 <h3 class="anchored" data-anchor-id="creating-the-targets">Creating the targets</h3>
-<p>We created three targets, one for each of the model types.</p>
-<p>For the regression we will look at <code>solar_added_mw</code>, or the solar capacity (MW) added during the window.</p>
-<p>For the binary classification we have an <code>added_solar</code> column, which checks if the county added any solar generation during the window.</p>
-<p>Lastly, for the multiclass classification we added the <code>lead_tech</code> column to see which technology added the most MW for a given county during the window. A county that added nothing gets ‘none’, and we grouped the small classes (storage, hydro, and coal) into ‘other’.</p>
-<div id="cell-35" class="cell" data-execution_count="139">
+<p>We created three targets, one for each model type.</p>
+<p>For regression, we will use <code>solar_added_mw</code>, the solar capacity (MW) added during the window.</p>
+<p>For the binary classification, we have an <code>added_solar</code> column that indicates whether the county added any solar generation during the window.</p>
+<p>Lastly, for the multiclass classification, we added the <code>lead_tech</code> column to see which technology added the most MW for a given county during the window. A county that added nothing gets ‘none’, and we grouped the small classes (storage, hydro, and coal) into ‘other’.</p>
+<div id="cell-33" class="cell" data-execution_count="139">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># binary target: did the county add any solar?</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"added_solar"</span>] <span class="op">=</span> model_table[<span class="st">"solar_added_mw"</span>] <span class="op">&gt;</span> <span class="dv">0</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -878,8 +789,8 @@ Name: count, dtype: int64</code></pre>
 <section id="saving-the-model-table" class="level3">
 <h3 class="anchored" data-anchor-id="saving-the-model-table">Saving the model table</h3>
 <p>We save the model table to <code>data/processed-data/model_table.csv</code>: 550 counties and 27 columns, with no missing values.</p>
-<p>One big limitation of this methodology is that the model table only includes counties that already had a power plant at the start of their window, so any counties that had no generation and then added generation are left out. For MISO this is substantial: 110 counties and about 8,400 MW of new solar.</p>
-<div id="cell-37" class="cell" data-execution_count="143">
+<p>One big limitation of this methodology is that the model table includes only counties that already had a power plant at the start of their window, so counties that had no generation and then added generation are left out. For MISO, this is substantial: 110 counties and about 8,400 MW of new solar.</p>
+<div id="cell-35" class="cell" data-execution_count="143">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>model_table.to_csv(<span class="st">"../../data/processed-data/model_table.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.shape)</span>
@@ -895,8 +806,8 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>This page produces two cleaned datasets: <code>county_period.csv</code> and <code>model_table.csv</code>. <code>county_period</code> is used to see the trends over time, whereas <code>model_table</code> will be the base for our modeling.</p>
-<p>The main limitation to keep in mind is the aforementioned counties that had no power plant at the start of their window, but added generation.</p>
+<p>This page produces two cleaned datasets: <code>county_period.csv</code> and <code>model_table.csv</code>. <code>county_period</code> shows trends over time, while <code>model_table</code> serves as the basis for our modeling.</p>
+<p>The main limitation to keep in mind is the aforementioned counties that had no power plant at the start of their window but added generation.</p>
 
 
 </section>
