@@ -2,73 +2,41 @@
 title: "Landing page"
 ---
 
-**Audio instructions:**
+# Utility-Scale Solar Across CAISO and MISO Counties
 
-If you want, you can listen to the instructions:
+## Overview
+[Text]
 
-<audio controls><source src="audio/landing-page-instructions.mp3" type="audio/mpeg"></audio>
+[Graphic]
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+## Introduction
+[Text]
+### Motivation
+[Text]
+### Research Questions
+[Text]
+### Key Topics and Methods
+[Text]
+### Audience and Call to Action
+[Text]
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+## Literature review
+Where utility-scale solar gets built depends on more than sunshine. In California's grid (CAISO), rapid growth has started to work against solar. By 2019, CAISO solar was losing about 37% of its energy value, while solar in MISO still earned a small premium [@millstein2021value]. That gap suggests MISO, the grid that runs from Minnesota to Louisiana, may be next.
+### What predicts where solar is built
+Siting studies point to the grid and the land around it. In a national study of projects built from 2017 to 2023, closeness to transmission lines, substations and existing projects mattered most, and solar was also tied to population density and road access [@wu2026siting]. Land use matters too. In California, about 28% of large solar projects sat on cropland or pasture, and those rated environmentally incompatible were mostly far from existing transmission [@hernandez2015landcover].
+### What holds solar back or pushes it forward
+Good land does not guarantee a project. More than 800 local solar ordinances were in place in 2022, and their setbacks could cut usable solar resource by up to 38% [@lopez2023ordinances]. State mandates are the policy most often credited with pushing renewables forward, but their effect on solar is unclear. A causal study of state renewable portfolio standards (RPS) from 1990 to 2019 found large gains in wind capacity and no significant effect on solar [@deschenes2023rps]. Coal retirements are another possible driver. Modeling shows that wind and solar built near every U.S. coal plant could replace its power and jobs, though at a higher cost than building in the best-resource areas [@vanatta2022coal].
+### Gaps and how this project fills them
+These studies leave three gaps. None we found compares CAISO and MISO counties side by side. Research on mandates works at the state level, so it cannot show which counties gain solar. Whether counties near retiring coal plants actually get more solar is largely untested.
+This project takes on all three. We describe each county that hosts a utility-scale plant by its sunshine, land, population density and existing plants, then ask whether MISO's solar counties look like CAISO's. A random forest predicts each county's solar capacity, and the counties where it misses become a test of whether state mandates or coal retirements explain the difference. Local ordinances, which our data leave out, are a limit on these findings.
 
-## Getting Started
+## About the Authors
 
-To begin the project, first read the instruction document ([click here](instructions/overview.qmd)). This document is also accessible from the navigation bar.
+### Marco Da Santos Manziano
+[Text]
 
-Once you’ve completed that, you can proceed with the instructions found throughout the website.
-
-## What to Include on This Page
-
-This is the landing page for your project. Content from this page can be reused in sections of your final report.
-
-### Create an "About You" Page  
-
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
-
-### Create a Landing Page for Your Project  
-
-- Summarize your topic, its significance, related work, and the questions you plan to explore.
-- Draft an introduction with at least **5 research questions**. These may evolve as your project progresses, since data science is an iterative process.
-- Include your data science questions on this page.
-
-### Literature review
-
-Once you decide on a topic, you should `ALWAYS START WITH A LITERATURE REVIEW`, this is particularly important for academic projects.
-
-The literature review is the most important part of most projects. 
-
-It allows you to; 
-
-* 1. Determine what is already known and what has already been tried, so that you `don't re-invent the wheel`.
-* 2. It makes you more of a subject matter expert, allowing you to `ask the right questions`, `target impactful projects`, and `communicate with other professionals`.
-
-> Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980's, isn't a great use of time.
-
-In this section, please do a literature review and cite at least **3 academic publications** per group member, and include **internal academic citations**.
-
-**Optional**: Consider using LLM tools to 10X your literature review, e.g. instead of focusing on 3 papers, aim for 30 or more
-
-By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.
-
-1. **Expand Your Literature Search**  
-   Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.
-
-2. **Skim the Abstracts**  
-   Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.
-
-3. **Use LLM Tools for Summarization**  
-   Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.
-
-4. **Leverage Interactive LLM Tools**  
-   Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:
-   - Example questions:
-     - "In the papers uploaded, did any of them explore XYZ?"
-     - "Which paper is most closely related to the following project idea: [explain idea]?"
-   These tools will help you quickly extract relevant information without re-reading entire papers.
-
+### Michael Taglia
+[Text]
 
 ## Additional Ideas for things to include 
 
