@@ -1,6 +1,7 @@
 .env
 data/raw-data/
 data/processed-data/
+caiso_load_forecast.csv
 .DS_Store
 
 
