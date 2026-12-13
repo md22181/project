@@ -2,24 +2,22 @@
 
 ## What we collected
 
-**TODO:** Summarize the raw data in two or three sentences: the sources, the snapshots, and the number of rows and counties.
+We collected three sources of raw data. From the EIA we pulled 20,091 generator records for CAISO and MISO across our three snapshots (2013, 2020, and 2026). From the Census Bureau we downloaded the population estimates for 2010-2025 and the 2020 Gazetteer file with each county's land area, center, and GEOID. Lastly, from NLR's (formerly NREL's) PVWatts API we pulled the modeled solar output and capacity factor for all 1,551 counties in the states covered by the EIA data.
 
 ## Challenges
 
-**TODO:** Describe the main challenges and how you handled them, for example:
-
-- EIA has no grid codes before 2013, which set the earliest snapshot
-- The PVWatts rate limit, which made the pull take about two hours
-- Choosing between the Census API and downloads for the intercensal estimates
+- **Finding a consistent source for plant data:** we first tried pulling generator data from MISO's own API and archives, but there was a gap between the two that would have needed to be filled with MISO's published reports. We switched to the EIA inventory, which covers both ISOs the same way.
+- **How far back we could go:** the EIA did not record balancing authority codes before 2013, so January 2013 became our earliest snapshot.
+- **The PVWatts rate limit:** the API allows 1,000 requests per hour, so we added a 4-second pause between requests, and pulling all 1,551 counties took about two hours.
+- **Getting the population data:** the 2010-2020 intercensal estimates are not available through the Census API, so we downloaded the CSV files directly instead.
 
 ## Limitations
 
-**TODO:** Note the limitations of the raw data, for example:
-
-- PVWatts gives one modeled value per county, from a typical weather year, so large counties with varied sunshine get one value
-- The 2026-09 snapshot uses 2025 population, the latest available
-- A few plants in Arizona and New Mexico are coded CISO even though their counties are outside CAISO's territory
+- **One sunshine value per county:** PVWatts gives one modeled value at each county's center, based on a typical weather year, so large counties with varied sunshine still get a single value.
+- **Population for the 2026 snapshot:** the September 2026 snapshot uses the July 2025 population estimate, since that is the most recent data the Census Bureau has published.
+- **Plants coded to CAISO outside its territory:** a few plants in Arizona and New Mexico are coded "CISO" even though their counties are outside CAISO's territory. We remove these on the Data Cleaning page.
+- **Only larger plants:** the EIA inventory only covers plants of 1 MW or more, so rooftop and other small solar systems are not included. This fits our utility-scale focus.
 
 ## Next steps
 
-**TODO:** Explain what happens next on the Data Cleaning page: matching EIA county names to Census GEOIDs, aggregating generators to counties, and merging the sources into one table.
+On the Data Cleaning page, we match the EIA's county names to the Census GEOIDs, then group the EIA data up to a county-snapshot observation, by grouping on technology and adding up the MW of capacity. Then, using the GEOID, we merge in the population estimates, land area, generation estimates, and capacity factor. The result is one table with a row for each county in each snapshot, which we then use to create our baseline views. 

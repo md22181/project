@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Exploratory Data Analysis – DSAN-5000: Project</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -20,7 +23,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -31,15 +89,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,7 +130,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -156,7 +215,33 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
   <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#overview-of-methods" id="toc-overview-of-methods" class="nav-link" data-scroll-target="#overview-of-methods">Overview of methods</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
+  <ul class="collapse">
+  <li><a href="#setup-and-loading-the-data" id="toc-setup-and-loading-the-data" class="nav-link" data-scroll-target="#setup-and-loading-the-data">Setup and loading the data</a></li>
+  <li><a href="#fuel-mix-by-grid-over-time" id="toc-fuel-mix-by-grid-over-time" class="nav-link" data-scroll-target="#fuel-mix-by-grid-over-time">1. Fuel Mix by Grid over Time</a></li>
+  <li><a href="#where-solar-was-built" id="toc-where-solar-was-built" class="nav-link" data-scroll-target="#where-solar-was-built">2. Where solar was built</a></li>
+  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link" data-scroll-target="#univariate-analysis">3. Univariate analysis</a>
+  <ul class="collapse">
+  <li><a href="#numerical-variables" id="toc-numerical-variables" class="nav-link" data-scroll-target="#numerical-variables">Numerical variables</a></li>
+  <li><a href="#categorical-variables" id="toc-categorical-variables" class="nav-link" data-scroll-target="#categorical-variables">Categorical variables</a></li>
+  </ul></li>
+  <li><a href="#distributions-and-transformations" id="toc-distributions-and-transformations" class="nav-link" data-scroll-target="#distributions-and-transformations">4. Distributions and transformations</a></li>
+  <li><a href="#bivariate-and-multivariate-analysis" id="toc-bivariate-and-multivariate-analysis" class="nav-link" data-scroll-target="#bivariate-and-multivariate-analysis">5. Bivariate and multivariate analysis</a>
+  <ul class="collapse">
+  <li><a href="#capacity-factor-and-new-solar" id="toc-capacity-factor-and-new-solar" class="nav-link" data-scroll-target="#capacity-factor-and-new-solar">Capacity factor and new solar</a></li>
+  <li><a href="#features-and-targets" id="toc-features-and-targets" class="nav-link" data-scroll-target="#features-and-targets">Features and targets</a></li>
+  <li><a href="#correlations" id="toc-correlations" class="nav-link" data-scroll-target="#correlations">Correlations</a></li>
+  </ul></li>
+  <li><a href="#statistical-tests" id="toc-statistical-tests" class="nav-link" data-scroll-target="#statistical-tests">6. Statistical tests</a></li>
+  <li><a href="#data-quality-and-outliers" id="toc-data-quality-and-outliers" class="nav-link" data-scroll-target="#data-quality-and-outliers">7. Data quality and outliers</a></li>
+  </ul></li>
+  <li><a href="#summary-and-next-steps" id="toc-summary-and-next-steps" class="nav-link" data-scroll-target="#summary-and-next-steps">Summary and next steps</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
+  <li><a href="#implications-for-modeling" id="toc-implications-for-modeling" class="nav-link" data-scroll-target="#implications-for-modeling">Implications for modeling</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -269,248 +354,952 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Through the EDA we will explore the cleaned county tables to get a sense of where solar was built in CAISO and MISO over time, and where the new solar plants since each baseline went. Lastly, we’ll look at how counties with and without solar differ, to help inform our supervised and unsupervised models later.</p>
+<p>The dataset we will be using (<code>data/processed-data/county_period.csv</code>) tracks a county across three “snapshot periods” using attributes such as solar capacity in MW, other technologies’ capacity in MW, and population density.</p>
+<p>The other dataset we will use is <code>data/processed-data/model_table.csv</code>. This dataset holds just the baseline year for each ISO, alongside the targets for our supervised learning models.</p>
+</section>
+<section id="overview-of-methods" class="level1">
+<h1>Overview of methods</h1>
+<p><strong>TODO:</strong> Briefly explain the methods used on this page: summary statistics and histograms, log transformations for skewed variables, maps, scatter and box plots, a correlation matrix, and the statistical tests in section 6 (what each test checks).</p>
+</section>
 <section id="code" class="level1">
 <h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="setup-and-loading-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="setup-and-loading-the-data">Setup and loading the data</h2>
+<div id="cell-3" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>county_period <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/county_period.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>model_table <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/model_table.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>all_counties <span class="op">=</span> gpd.read_file(<span class="st">"../../data/raw-data/cb_2020_us_county_20m.zip"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>counties <span class="op">=</span> all_counties.merge(model_table[[<span class="st">"GEOID"</span>, <span class="st">"balancing_authority_code"</span>, <span class="st">"solar_added_mw"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counties.shape)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counties[<span class="st">"balancing_authority_code"</span>].value_counts())</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(county_period.shape)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.shape)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(county_period.head())</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(550, 15)
+balancing_authority_code
+MISO    496
+CISO     54
+Name: count, dtype: int64
+(1736, 25)
+(550, 27)
+   GEOID   period balancing_authority_code  coal_mw  gas_mw  hydro_mw  \
+0  05001  2013-01                     MISO      0.0     0.0       0.0   
+1  05001  2020-07                     MISO      0.0     0.0       0.0   
+2  05001  2026-09                     MISO      0.0     0.0       0.0   
+3  05003  2013-01                     MISO      0.0     0.0       0.0   
+4  05003  2020-07                     MISO      0.0    25.0       0.0   
+
+   nuclear_mw  other_mw  solar_mw  storage_mw  ...  solar_added_mw  \
+0         0.0      18.0       0.0         0.0  ...             0.0   
+1         0.0      18.0      81.0         0.0  ...            81.0   
+2         0.0       0.0      81.0         0.0  ...             0.0   
+3         0.0      91.6       0.0         0.0  ...             0.0   
+4         0.0       0.0       0.0         0.0  ...             0.0   
+
+   storage_added_mw  wind_added_mw  ac_annual_kwh  capacity_factor  \
+0               0.0            0.0    1698.216374        19.386032   
+1               0.0            0.0    1698.216374        19.386032   
+2               0.0            0.0    1698.216374        19.386032   
+3               0.0            0.0    1606.266398        18.336374   
+4               0.0            0.0    1606.266398        18.336374   
+
+   ALAND_SQMI   INTPTLAT  INTPTLONG  population  pop_density  
+0     992.141  34.289570 -91.376547       18941    19.091036  
+1     992.141  34.289570 -91.376547       17106    17.241501  
+2     992.141  34.289570 -91.376547       15836    15.961441  
+3     925.492  33.190835 -91.772267       21430    23.155251  
+4     925.492  33.190835 -91.772267       18959    20.485320  
+
+[5 rows x 25 columns]
+   GEOID   period balancing_authority_code  coal_mw  gas_mw  hydro_mw  \
+0  06001  2013-01                     CISO      0.0   285.3       0.0   
+1  06005  2013-01                     CISO      0.0     0.0     210.3   
+2  06007  2013-01                     CISO      0.0     8.7    1146.4   
+3  06009  2013-01                     CISO      0.0     0.0     284.6   
+4  06011  2013-01                     CISO      0.0   712.4       0.0   
+
+   nuclear_mw  other_mw  solar_mw  storage_mw  ...  pop_density  \
+0         0.0     243.3       1.8         0.0  ...  2111.963735   
+1         0.0      22.5       0.0         0.0  ...    62.566433   
+2         0.0      18.0       5.2         0.0  ...   134.591107   
+3         0.0       0.0       0.0         0.0  ...    43.712911   
+4         0.0      28.6       0.0         0.0  ...    18.543286   
+
+   coal_added_mw  gas_added_mw  hydro_added_mw  other_added_mw  \
+0            0.0         663.0             0.0             5.5   
+1            0.0           0.0             0.0             0.0   
+2            0.0           2.0             0.0             2.3   
+3            0.0           0.0             0.0             0.0   
+4            0.0           0.0             0.0             0.0   
+
+   solar_added_mw  storage_added_mw  wind_added_mw  added_solar  lead_tech  
+0             7.9               0.0          131.9         True        gas  
+1             0.0               0.0            0.0        False       none  
+2             4.8               0.5            0.0         True      solar  
+3             0.0               0.0            0.0        False       none  
+4             0.0               0.0            0.0        False       none  
+
+[5 rows x 27 columns]</code></pre>
+</div>
+</div>
+</section>
+<section id="fuel-mix-by-grid-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="fuel-mix-by-grid-over-time">1. Fuel Mix by Grid over Time</h2>
+<p>We’ll start by looking at how the fuel mix has changed by grid over time. This will allow us to get a first look at the premise that CAISO has already undergone the major solar shift that is now occurring in MISO. In the chart titles, “CISO” is EIA’s code for CAISO.</p>
+<p>These charts show installed capacity (MW), not the electricity each grid actually produced. Solar only produces during daylight, so its share of generation is lower than its share of capacity.</p>
+<div id="cell-5" class="cell" data-execution_count="44">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># one color per fuel, in the order the slices go around each pie (checked for colorblind safety)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fuel_colors <span class="op">=</span> {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"coal"</span>: <span class="st">"#262626"</span>,     <span class="co"># black</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gas"</span>: <span class="st">"#8c8c8c"</span>,      <span class="co"># gray</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nuclear"</span>: <span class="st">"#6a4ce2"</span>,  <span class="co"># violet</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"solar"</span>: <span class="st">"#f2a600"</span>,    <span class="co"># yellow</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"wind"</span>: <span class="st">"#00b894"</span>,     <span class="co"># aqua</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hydro"</span>: <span class="st">"#257de0"</span>,    <span class="co"># blue</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"storage"</span>: <span class="st">"#008a17"</span>,  <span class="co"># green</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"other"</span>: <span class="st">"#d9d9d9"</span>,    <span class="co"># light gray</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># total MW per fuel for each grid and snapshot</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>mix <span class="op">=</span> county_period.groupby([<span class="st">"balancing_authority_code"</span>, <span class="st">"period"</span>])[[<span class="ss">f"</span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">_mw"</span> <span class="cf">for</span> f <span class="kw">in</span> fuel_colors]].<span class="bu">sum</span>()</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>mix.columns <span class="op">=</span> <span class="bu">list</span>(fuel_colors)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># one pie per grid and snapshot</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (grid, period) <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, mix.index):</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    ax.pie(mix.loc[(grid, period)], colors<span class="op">=</span>fuel_colors.values(), startangle<span class="op">=</span><span class="dv">90</span>, counterclock<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>           autopct<span class="op">=</span><span class="kw">lambda</span> pct: <span class="ss">f"</span><span class="sc">{</span>pct<span class="sc">:.0f}</span><span class="ss">%"</span> <span class="cf">if</span> pct <span class="op">&gt;=</span> <span class="dv">4</span> <span class="cf">else</span> <span class="st">""</span>, pctdistance<span class="op">=</span><span class="fl">1.18</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>           wedgeprops<span class="op">=</span>{<span class="st">"edgecolor"</span>: <span class="st">"white"</span>, <span class="st">"linewidth"</span>: <span class="dv">2</span>})</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>grid<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>period<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>fig.legend(fuel_colors.keys(), loc<span class="op">=</span><span class="st">"lower center"</span>, ncol<span class="op">=</span><span class="dv">8</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout(rect<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.05</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"># the shares behind the pies</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mix.div(mix.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), axis<span class="op">=</span><span class="dv">0</span>).mul(<span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                  coal   gas  nuclear  solar  wind  hydro  storage  other
+balancing_authority_code period                                                          
+CISO                     2013-01   0.4  60.7      7.3    2.0   8.8   14.1      0.0    6.8
+                         2020-07   0.1  49.1      3.5   18.8   8.8   13.1      0.7    5.9
+                         2026-09   0.1  34.3      2.5   25.4   6.9    9.4     17.4    4.1
+MISO                     2013-01  38.7  40.2      7.1    0.0   6.4    2.3      0.0    5.3
+                         2020-07  31.8  41.1      7.0    0.8  11.9    2.5      0.0    4.9
+                         2026-09  21.9  38.3      6.0   11.5  15.5    2.3      0.5    4.0</code></pre>
+</div>
+</div>
+<p>These pie charts show us each grid’s fuel mix as a percentage of its total capacity at each period. In absolute terms, CAISO grew from 63 GW in 2013 to 94 GW in 2026, while MISO stayed around 200 GW (202 GW in 2013, 196 GW in 2020 and 217 GW in 2026).</p>
+<p>In CAISO we see solar grow from 2% of the total capacity in 2013 to 19% in 2020 and 25% in 2026. These charts show us the story of solar buildout in CAISO. First, solar was rapidly built between 2013 and 2020, and then storage followed between 2020 and 2026, when batteries grew from under 1% to 17% of capacity. Why did the storage buildout come after the solar buildout? As solar grows, net load (demand minus wind and solar generation) drops in the middle of the day and then rises steeply as solar output falls off in the evening, a shape known as the “duck curve”<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>. Batteries can store some of the excess solar generation during the day and release it as net load spikes in the evening, helping “smooth” out the duck curve<span class="citation" data-cites="eia_duck_curve_2023"><sup><a href="#ref-eia_duck_curve_2023" role="doc-biblioref">1</a></sup></span>.</p>
+<p>In MISO, solar was still under 1% of the total capacity in 2020, and it grew to 11% by 2026 (25 GW). As solar has grown its share of capacity, coal plants have been steadily retiring: coal’s share of capacity fell from 32% in 2020 to 22% in 2026 (about 62 GW to 48 GW). The solar buildout is far from over, though. As of November 2026, MISO’s interconnection queue held 44 GW of solar out of about 125 GW of proposed projects<span class="citation" data-cites="howland_miso_queue_2026"><sup><a href="#ref-howland_miso_queue_2026" role="doc-biblioref">2</a></sup></span>, nearly double the solar MISO has today.</p>
+<p>MISO is going through the same change CAISO has already faced, though in a very different era. Will we see solar buildout in similar counties? Will MISO face the same evening shortfall that pushed CAISO to build storage?</p>
+</section>
+<section id="where-solar-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="where-solar-was-built">2. Where solar was built</h2>
+<p>From here on, we use <code>model_table</code>: one row per county per window, This shows us our baseline years for CAISO (2013) and MISO(2020) as well as any new solar that was added since.</p>
+<p>To see where new solar was built, we map each county’s new solar MW in its window. The county shapes come from the Census Bureau’s cartographic boundary file<span class="citation" data-cites="census_cartographic_2020"><sup><a href="#ref-census_cartographic_2020" role="doc-biblioref">3</a></sup></span>.</p>
+<div id="cell-8" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># how much new solar each grid added in its window, and in how many counties</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[<span class="st">"solar_added_mw"</span>].describe())</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[<span class="st">"added_solar"</span>].<span class="bu">sum</span>())</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># average new solar among only the counties that added some</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>built <span class="op">=</span> model_table[model_table[<span class="st">"solar_added_mw"</span>] <span class="op">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(built.groupby(<span class="st">"balancing_authority_code"</span>)[<span class="st">"solar_added_mw"</span>].agg([<span class="st">"count"</span>, <span class="st">"mean"</span>, <span class="st">"median"</span>]))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># the 10 counties that added the most solar</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.nlargest(<span class="dv">10</span>, <span class="st">"solar_added_mw"</span>)[[<span class="st">"GEOID"</span>, <span class="st">"balancing_authority_code"</span>, <span class="st">"solar_added_mw"</span>, <span class="st">"INTPTLAT"</span>, <span class="st">"INTPTLONG"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                          count        mean         std  min  25%  50%  \
+balancing_authority_code                                                 
+CISO                       54.0  207.318519  477.314348  0.0  0.0  4.4   
+MISO                      496.0   30.029032   91.141467  0.0  0.0  0.0   
+
+                             75%     max  
+balancing_authority_code                  
+CISO                      58.175  2205.0  
+MISO                       7.000   721.9  
+balancing_authority_code
+CISO     33
+MISO    186
+Name: added_solar, dtype: int64
+                          count        mean  median
+balancing_authority_code                           
+CISO                         33  339.248485    22.3
+MISO                        186   80.077419    11.7
+     GEOID balancing_authority_code  solar_added_mw   INTPTLAT   INTPTLONG
+12   06029                     CISO          2205.0  35.346629 -118.729506
+28   06065                     CISO          1538.3  33.729828 -116.002239
+10   06025                     CISO          1475.4  33.040814 -115.355400
+30   06071                     CISO          1269.5  34.856661 -116.181571
+16   06037                     CISO          1162.4  34.196398 -118.261862
+34   06079                     CISO           974.2  35.388189 -120.448897
+7    06019                     CISO           735.2  36.761006 -119.655019
+403  27141                     MISO           721.9  45.453176  -93.769130
+282  26023                     MISO           622.0  41.918455  -85.066885
+283  26025                     MISO           596.0  42.242990  -85.012385</code></pre>
+</div>
+</div>
+<div id="cell-9" class="cell" data-execution_count="46">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># each grid's window, used in the titles</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> {<span class="st">"CISO"</span>: <span class="st">"2013 to 2020"</span>, <span class="st">"MISO"</span>: <span class="st">"2020 to 2026"</span>}</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># state outlines, built by merging the county shapes in each state (5070 = a standard US map projection)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>states <span class="op">=</span> all_counties.to_crs(<span class="dv">5070</span>).dissolve(<span class="st">"STATEFP"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">7</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, grid <span class="kw">in</span> <span class="bu">zip</span>(axes, windows):</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    grid_counties <span class="op">=</span> counties[counties[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> grid].to_crs(<span class="dv">5070</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    built <span class="op">=</span> grid_counties[grid_counties[<span class="st">"solar_added_mw"</span>] <span class="op">&gt;</span> <span class="dv">0</span>].copy()</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    built[<span class="st">"geometry"</span>] <span class="op">=</span> built.centroid  <span class="co"># one bubble at the center of each county</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    states.plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"#f7f7f7"</span>, edgecolor<span class="op">=</span><span class="st">"#bfbfbf"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)          <span class="co"># background states</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    grid_counties.plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"#e6e6e6"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="fl">0.3</span>)     <span class="co"># counties in our data</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    grid_counties.dissolve().boundary.plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">"#404040"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)      <span class="co"># outline of the grid</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    built.plot(ax<span class="op">=</span>ax, markersize<span class="op">=</span>built[<span class="st">"solar_added_mw"</span>] <span class="op">/</span> <span class="dv">3</span>, color<span class="op">=</span><span class="st">"#f2a600"</span>,       <span class="co"># bubble area grows with MW</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>               alpha<span class="op">=</span><span class="fl">0.8</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># zoom to the grid, with a 50 km margin (the projection is in meters)</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    xmin, ymin, xmax, ymax <span class="op">=</span> grid_counties.total_bounds</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(xmin <span class="op">-</span> <span class="dv">50_000</span>, xmax <span class="op">+</span> <span class="dv">50_000</span>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(ymin <span class="op">-</span> <span class="dv">50_000</span>, ymax <span class="op">+</span> <span class="dv">50_000</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>grid<span class="sc">}</span><span class="ss">: new solar MW by county, </span><span class="sc">{</span>windows[grid]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># size key: three reference bubbles</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> mw <span class="kw">in</span> [<span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">1000</span>]:</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].scatter([], [], s<span class="op">=</span>mw <span class="op">/</span> <span class="dv">3</span>, color<span class="op">=</span><span class="st">"#f2a600"</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>mw<span class="sc">}</span><span class="ss"> MW"</span>)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, labelspacing<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The dark outline on each map shows the counties in our data, not the official ISO border. The gaps inside MISO are counties that had no power plant at the baseline, so they are not in <code>model_table</code>.</p>
+<p>These maps show a few key details. First, the solar buildout in CAISO has been concentrated in the southern part of the state, with most of the new solar going to the southern desert and southern Central Valley counties. Second, in MISO the buildout is concentrated in Illinois, Indiana, Wisconsin, and Michigan, which together got most of the grid’s new solar, with some solar buildout in MISO South, Iowa, and Minnesota.</p>
+<p>The bubble sizes also show a difference in scale. CAISO’s buildout came from fewer, bigger additions: the 33 CAISO counties that added solar averaged 339 MW each, while MISO’s buildout was spread across 186 counties averaging 80 MW each (see the summary table above). A few very large counties pull these averages up, so the medians are much lower (22 MW in CAISO and 12 MW in MISO).</p>
+</section>
+<section id="univariate-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="univariate-analysis">3. Univariate analysis</h2>
+<p>For our modeling purposes we will be looking at the baseline statistics for each ISO, so January 2013 for CAISO and July 2020 for MISO. The dataset also includes our three targets, measured at the end of each window: the solar MW added (<code>solar_added_mw</code>), whether the county added any solar (<code>added_solar</code>), and the technology that added the most MW (<code>lead_tech</code>).</p>
+<section id="numerical-variables" class="level3">
+<h3 class="anchored" data-anchor-id="numerical-variables">Numerical variables</h3>
+<div id="cell-12" class="cell" data-execution_count="47">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"solar_mw"</span>, <span class="st">"wind_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>, <span class="st">"capacity_factor"</span>, <span class="st">"population"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_added_mw"</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"balancing_authority_code"</span>)[cols].agg([<span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"std"</span>]).T.<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>balancing_authority_code       CISO      MISO
+solar_mw        mean           22.8       3.1
+                median          0.0       0.0
+                std            67.9      12.7
+wind_mw         mean          101.5      47.0
+                median          0.0       0.0
+                std           409.0     128.7
+gas_mw          mean          703.0     162.1
+                median         14.0       0.0
+                std          1412.5     427.5
+coal_mw         mean            5.1     125.7
+                median          0.0       0.0
+                std            29.0     428.8
+capacity_factor mean           22.2      17.7
+                median         22.1      17.6
+                std             1.5       0.8
+population      mean       732947.6   83295.3
+                median     212001.0   30868.0
+                std       1490098.2  167788.0
+pop_density     mean          724.3     167.2
+                median        112.1      48.4
+                std          2463.8     436.4
+ALAND_SQMI      mean         2867.0     716.0
+                median       1672.2     584.2
+                std          3228.2     473.9
+solar_added_mw  mean          207.3      30.0
+                median          4.4       0.0
+                std           477.3      91.1</code></pre>
+</div>
+</div>
+<p>When looking at the summary statistics a few things pop out. First, when looking at the baseline years, we can see that the average solar MW was more than 7 times higher in CAISO than in MISO (22.8 MW vs.&nbsp;3.1 MW). The median being zero tells us something important, though: our data is likely right-skewed, meaning a few counties are bringing up the averages. We see the same pattern in the other MW columns, population, and density.</p>
+<p>Looking at capacity factor we see a clear distinction between the two ISO, but not much intra-ISO shift in capacity factors (a standard deviation of 1.5 points in CAISO and 0.8 in MISO), which may mean capacity factor is not going to be a clear indicator of where a solar plant chooses to go within a grid. We’ll keep this in mind for the models.</p>
+<p>On average, CAISO has both larger and more populated counties, while MISO tends to have smaller, less populated counties (a median of 1,672 vs.&nbsp;584 square miles, and 212,000 vs.&nbsp;31,000 people). This also reflects how US counties were drawn: counties in the West tend to be much larger than those in the Midwest and East, which you can see on the maps above.</p>
+<div id="cell-14" class="cell" data-execution_count="48">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># one color per grid (checked for colorblind safety)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>grid_colors <span class="op">=</span> {<span class="st">"CISO"</span>: <span class="st">"#257de0"</span>, <span class="st">"MISO"</span>: <span class="st">"#f47230"</span>}</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">10</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, cols):</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    sns.histplot(data<span class="op">=</span>model_table, x<span class="op">=</span>col, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                 stat<span class="op">=</span><span class="st">"percent"</span>, common_norm<span class="op">=</span><span class="va">False</span>, bins<span class="op">=</span><span class="dv">30</span>, element<span class="op">=</span><span class="st">"step"</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                 legend<span class="op">=</span>(col <span class="op">==</span> cols[<span class="dv">0</span>]), ax<span class="op">=</span>ax) </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    ax.set_title(col)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here we look at the percent of counties vs the various attributes we brought into the dataset. We look at percent of counties rather than counties by number because MISO holds 496 counties in our data while CAISO has 54. What we see here reflects what we already knew from the summary statistics: CAISO has a higher capacity factor, population, and county size. Interestingly, aside from a few outliers, population density looks similar in the two grids, with most counties in the lowest bin. The biggest outlier is San Francisco, at almost 18,000 people per square mile.</p>
+<p>While both ISOs added solar, it seems like MISO has more counties adding smaller amounts of solar, whereas CAISO has fewer counties adding very large amounts. Note that these are county totals, not the sizes of individual plants. The baseline capacity shows a similar pattern for wind: about a quarter of counties in each grid had wind, but CAISO’s wind counties had more MW. Coal is the exception, as it shows up almost only in MISO counties.</p>
+</section>
+<section id="categorical-variables" class="level3">
+<h3 class="anchored" data-anchor-id="categorical-variables">Categorical variables</h3>
+<div id="cell-17" class="cell" data-execution_count="49">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># counts of each target class by grid (All = both grids together)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"lead_tech"</span>], model_table[<span class="st">"balancing_authority_code"</span>], margins<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"added_solar"</span>], model_table[<span class="st">"balancing_authority_code"</span>], margins<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># same counts as percent of each grid's counties, so the two grids are comparable</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">4.5</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"added_solar"</span>, <span class="st">"lead_tech"</span>]):</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    shares <span class="op">=</span> pd.crosstab(model_table[col], model_table[<span class="st">"balancing_authority_code"</span>], normalize<span class="op">=</span><span class="st">"columns"</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    shares.plot.bar(ax<span class="op">=</span>ax, color<span class="op">=</span>grid_colors, width<span class="op">=</span><span class="fl">0.8</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>, rot<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">: percent of each grid's counties"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Percent"</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    ax.legend(title<span class="op">=</span><span class="va">None</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>balancing_authority_code  CISO  MISO  All
+lead_tech                                
+gas                          9    18   27
+none                        16   262  278
+other                        6    19   25
+solar                       22   167  189
+wind                         1    30   31
+All                         54   496  550
+balancing_authority_code  CISO  MISO  All
+added_solar                              
+False                       21   310  331
+True                        33   186  219
+All                         54   496  550</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With the categorical variables we are measuring which counties added solar, and then what the most added resource was in a county.</p>
+<p>Through the charts above we can see that in MISO more counties did not add solar capacity than those that did, whereas in CAISO we see the opposite. Since the charts show the percent of each grid’s counties, MISO having more counties does not skew this comparison. We’ll also look at the breakout of which technology was built the most. We can see here that while significantly more counties in MISO did not build any new energy resources (53% vs.&nbsp;30%), the percent of counties that added more solar capacity than any other resource is similar between the two ISOs (34% vs.&nbsp;41%) and is well above any other technology.</p>
+<p>Wind, gas, and other are small classes with very few counties adding more of them than other technology types. With so few examples, a classifier will have a hard time learning these classes. We’ll keep this in mind when deciding whether to group the small classes together on the modeling pages.</p>
+</section>
+</section>
+<section id="distributions-and-transformations" class="level2">
+<h2 class="anchored" data-anchor-id="distributions-and-transformations">4. Distributions and transformations</h2>
+<p>Because we noticed the skew in our capacity variables, population, population density, and county size, we are going to check if applying a log transformation will help remove this skew. If any scaling is needed, we’ll apply it before the models are run on the unsupervised and supervised learning pages.</p>
+<div id="cell-20" class="cell" data-execution_count="50">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># skew before and after the log</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[cols].skew().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.log1p(model_table[cols]).skew().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># share of counties at 0</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((model_table[cols] <span class="op">==</span> <span class="dv">0</span>).mean().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>solar_mw           11.01
+wind_mw             8.24
+gas_mw              5.04
+coal_mw             4.75
+capacity_factor     2.07
+population         13.00
+pop_density        14.86
+ALAND_SQMI          8.42
+solar_added_mw      6.98
+dtype: float64
+solar_mw           2.42
+wind_mw            1.61
+gas_mw             0.80
+coal_mw            2.29
+capacity_factor    1.79
+population         0.69
+pop_density        0.57
+ALAND_SQMI         1.11
+solar_added_mw     1.40
+dtype: float64
+solar_mw           0.74
+wind_mw            0.75
+gas_mw             0.56
+coal_mw            0.85
+capacity_factor    0.00
+population         0.00
+pop_density        0.00
+ALAND_SQMI         0.00
+solar_added_mw     0.60
+dtype: float64</code></pre>
+</div>
+</div>
+<p>After checking for skew in the data and applying a log transformation, we see that for most of the variables we tested, a log transformation will be useful for modeling purposes. The exception is capacity factor, whose skew comes from the gap between the two ISOs rather than from a long tail, so we will keep it raw. Before modeling, we will log-transform the MW columns, population, population density, and county size.</p>
+<p>A large percentage of counties do not have a given type of generation (for example, 85% have no coal and 74% have no solar), which keeps the skew for the capacity columns high, but the log transformation still reduces it considerably.</p>
+<div id="cell-22" class="cell" data-execution_count="51">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># every variable except capacity factor, which we keep raw</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>log_cols <span class="op">=</span> [col <span class="cf">for</span> col <span class="kw">in</span> cols <span class="cf">if</span> col <span class="op">!=</span> <span class="st">"capacity_factor"</span>]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># log of 1 + x, plus the grid column for coloring</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>logged <span class="op">=</span> np.log1p(model_table[log_cols])</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>logged[<span class="st">"balancing_authority_code"</span>] <span class="op">=</span> model_table[<span class="st">"balancing_authority_code"</span>]</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">7</span>))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, log_cols):</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    sns.histplot(data<span class="op">=</span>logged, x<span class="op">=</span>col, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>                 stat<span class="op">=</span><span class="st">"percent"</span>, common_norm<span class="op">=</span><span class="va">False</span>, bins<span class="op">=</span><span class="dv">30</span>, element<span class="op">=</span><span class="st">"step"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                 legend<span class="op">=</span>(col <span class="op">==</span> log_cols[<span class="dv">0</span>]), ax<span class="op">=</span>ax)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"log(1 + </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Looking at the log charts confirms what we saw in the skewness table above: the right skew has nearly disappeared for most of the charts, with the exception of the counties that have zero of a given generation resource. If we set those zeros aside, the remaining counties are spread out fairly evenly, without the long tail we saw before. We will keep the zeros in the data, though, since a county having no solar or coal is meaningful information for our models.</p>
+</section>
+<section id="bivariate-and-multivariate-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="bivariate-and-multivariate-analysis">5. Bivariate and multivariate analysis</h2>
+<section id="capacity-factor-and-new-solar" class="level3">
+<h3 class="anchored" data-anchor-id="capacity-factor-and-new-solar">Capacity factor and new solar</h3>
+<div id="cell-25" class="cell" data-execution_count="52">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ac_annual_kwh and capacity_factor measure the same thing, so we use capacity factor only</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[[<span class="st">"ac_annual_kwh"</span>, <span class="st">"capacity_factor"</span>]].corr().<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># one panel per grid: capacity factor  against new solar (log scale, since it is skewed)</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (grid, df) <span class="kw">in</span> <span class="bu">zip</span>(axes, model_table.groupby(<span class="st">"balancing_authority_code"</span>)):</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    ax.scatter(df[<span class="st">"capacity_factor"</span>], np.log1p(df[<span class="st">"solar_added_mw"</span>]), s<span class="op">=</span><span class="dv">25</span>, alpha<span class="op">=</span><span class="fl">0.6</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>               color<span class="op">=</span>grid_colors[grid], edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>grid<span class="sc">}</span><span class="ss">: Capacity Factor vs. new solar"</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Capacity factor (%)"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"log(1 + solar MW added)"</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="co"># correlation between sunshine and new solar, within each grid</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> grid, df <span class="kw">in</span> model_table.groupby(<span class="st">"balancing_authority_code"</span>):</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(grid, <span class="bu">round</span>(df[<span class="st">"capacity_factor"</span>].corr(np.log1p(df[<span class="st">"solar_added_mw"</span>])), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 ac_annual_kwh  capacity_factor
+ac_annual_kwh              1.0              1.0
+capacity_factor            1.0              1.0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-11-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>CISO 0.54
+MISO -0.05</code></pre>
+</div>
+</div>
+<p>Because capacity factor and annual kWh generation (<code>ac_annual_kwh</code>) have a correlation of 1.0, which is expected since capacity factor is just annual generation divided by the most a 1 kW system could produce in a year, we will keep only capacity factor for the modeling efforts.</p>
+<p>In CAISO we see a moderate positive correlation (0.54) between capacity factor and the log transformation of added solar MW. In MISO we see no clear relationship (a correlation of about -0.05) between the capacity factor of a county and the MW of solar capacity added to it. Interestingly, we also see a wider range of capacity factors in CAISO than in MISO. This seems counterintuitive given that MISO spans more counties and a wider physical region, but CAISO actually has a wider range of capacity factors among its counties (a standard deviation of 1.5 points vs.&nbsp;0.8 in MISO).</p>
+</section>
+<section id="features-and-targets" class="level3">
+<h3 class="anchored" data-anchor-id="features-and-targets">Features and targets</h3>
+<p>For the features and targets, we want to look at how these attributes differ between counties that did and counties that did not add solar, by ISO. This gives us an initial view of which attributes may actually matter in determining whether or not a county adds solar generation.</p>
+<div id="cell-28" class="cell" data-execution_count="53">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># features to compare: capacity factor raw, the rest log-transformed (from section 4)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [<span class="st">"capacity_factor"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>plot_df <span class="op">=</span> logged.copy()</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>plot_df[<span class="st">"capacity_factor"</span>] <span class="op">=</span> model_table[<span class="st">"capacity_factor"</span>]</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>plot_df[<span class="st">"added_solar"</span>] <span class="op">=</span> model_table[<span class="st">"added_solar"</span>].<span class="bu">map</span>({<span class="va">True</span>: <span class="st">"added solar"</span>, <span class="va">False</span>: <span class="st">"no new solar"</span>})</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># gray = no new solar, yellow = added solar (same as the maps)</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>solar_colors <span class="op">=</span> {<span class="st">"no new solar"</span>: <span class="st">"#bfbfbf"</span>, <span class="st">"added solar"</span>: <span class="st">"#f2a600"</span>}</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">8</span>))</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, features):</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    sns.boxplot(data<span class="op">=</span>plot_df, x<span class="op">=</span><span class="st">"balancing_authority_code"</span>, y<span class="op">=</span>col, hue<span class="op">=</span><span class="st">"added_solar"</span>,</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>                hue_order<span class="op">=</span>[<span class="st">"no new solar"</span>, <span class="st">"added solar"</span>], palette<span class="op">=</span>solar_colors,</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>                legend<span class="op">=</span>(col <span class="op">==</span> features[<span class="dv">0</span>]), ax<span class="op">=</span>ax)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    ax.set_title(col <span class="cf">if</span> col <span class="op">==</span> <span class="st">"capacity_factor"</span> <span class="cf">else</span> <span class="ss">f"log(1 + </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">""</span>)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="co"># medians behind the boxes (raw units)</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby([<span class="st">"balancing_authority_code"</span>, <span class="st">"added_solar"</span>])[features].median().<span class="bu">round</span>(<span class="dv">1</span>).to_string())</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="co"># share of counties that already had solar, gas or coal</span></span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>has_plant <span class="op">=</span> model_table[[<span class="st">"solar_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>]] <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(has_plant.groupby([model_table[<span class="st">"balancing_authority_code"</span>], model_table[<span class="st">"added_solar"</span>]]).mean().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                      capacity_factor  pop_density  ALAND_SQMI  solar_mw  gas_mw  coal_mw
+balancing_authority_code added_solar                                                                     
+CISO                     False                   21.5         43.7      1314.0       0.0     0.0      0.0
+                         True                    22.4        158.9      2220.9       2.0   130.3      0.0
+MISO                     False                   17.7         37.7       576.0       0.0     0.0      0.0
+                         True                    17.5         66.6       603.1       0.0     1.0      0.0
+                                      solar_mw  gas_mw  coal_mw
+balancing_authority_code added_solar                           
+CISO                     False            0.10    0.38     0.00
+                         True             0.61    0.79     0.06
+MISO                     False            0.17    0.38     0.14
+                         True             0.36    0.50     0.20</code></pre>
+</div>
+</div>
+<p>After looking at the box and whisker charts above, we can see that in CAISO our attributes show a more drastic difference between counties that did and did not add solar, whereas in MISO, while the attributes do differ slightly between counties that added and did not add solar, the two are much closer. The clearest differences in MISO are population density and whether a county already had a power plant. This is an initial hint that where solar generation is being added in MISO may be driven by factors not in our data, possibly permitting laws, local opposition, and site conditions like geotechnical constraints.</p>
+</section>
+<section id="correlations" class="level3">
+<h3 class="anchored" data-anchor-id="correlations">Correlations</h3>
+<p>Next, we’ll look at correlations between our variables. This will give us a first look at which attributes move together with the solar MW added to a county, and which features carry the same information. Correlation only measures straight-line relationships between two variables at a time, so it is a starting point rather than a final measure of how important an attribute is.</p>
+<div id="cell-31" class="cell" data-execution_count="54">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># log-transformed variables from section 4, with capacity factor kept raw; target last</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>corr_df <span class="op">=</span> logged[log_cols].copy()</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>corr_df.insert(<span class="dv">0</span>, <span class="st">"capacity_factor"</span>, model_table[<span class="st">"capacity_factor"</span>])</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># red = positive, blue = negative, white = no correlation</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> corr_df.corr()</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>, cmap<span class="op">=</span><span class="st">"RdBu_r"</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            square<span class="op">=</span><span class="va">True</span>, linewidths<span class="op">=</span><span class="dv">1</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Correlations (log-transformed, except capacity factor)"</span>)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co"># correlation of each feature with new solar, within each grid</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(corr_df[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"CISO"</span>].corr()[<span class="st">"solar_added_mw"</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(corr_df[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"MISO"</span>].corr()[<span class="st">"solar_added_mw"</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>capacity_factor    0.54
+solar_mw           0.76
+wind_mw            0.46
+gas_mw             0.53
+coal_mw            0.39
+population         0.59
+pop_density        0.26
+ALAND_SQMI         0.51
+solar_added_mw     1.00
+Name: solar_added_mw, dtype: float64
+capacity_factor   -0.05
+solar_mw           0.11
+wind_mw           -0.07
+gas_mw             0.16
+coal_mw            0.17
+population         0.19
+pop_density        0.17
+ALAND_SQMI        -0.01
+solar_added_mw     1.00
+Name: solar_added_mw, dtype: float64</code></pre>
+</div>
+</div>
+<p>I am really focused on which of our variables are correlated with added solar MW. The good news is that, with both grids pooled, all of the variables we have show at least a slight positive correlation with added solar MW (0.16 to 0.31), with the exception of wind generation (0.00). This is interesting: wind does rely on totally different attributes to pick where it goes, but we expected at least some correlation, given the broader correlation we’ve seen between added solar MW and counties that already have some type of generation.</p>
+<p>Splitting the correlations by grid tells a different story. In CAISO, most features are moderately to strongly correlated with added solar MW, led by existing solar (0.76), and even wind reaches 0.46. In MISO, no feature passes 0.2, and capacity factor, land area, and wind are close to zero. This matches what we saw in the box plots: the features we have line up with CAISO’s buildout much better than MISO’s. CAISO only has 54 counties, though, so its correlations are noisier.</p>
+<p>We see a strong correlation between population and population density (0.90). This is expected since population density is a calculation built off of population and land area, and it is also not as important because, if need be, we will only use population density as an input to our model. Land area itself is only weakly correlated with the two (0.14 with population and -0.30 with density).</p>
+</section>
+</section>
+<section id="statistical-tests" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-tests">6. Statistical tests</h2>
+<p>We’ll run two statistical tests on our data.</p>
+<p>First, we’ll compare whether capacity factors differed between counties that did and did not add solar, using a t-test. We run it separately within each grid, so that the gap in capacity factor between CAISO and MISO doesn’t drive the result.</p>
+<p>Then we will run a chi-square test to see if the leading new technologies differ between CAISO and MISO.</p>
+<p>The charts we ran above gave us a sense of what the answers to these questions will be, but the statistical tests will tell us whether the differences we saw are likely to be real or could just be due to chance.</p>
+<div id="cell-34" class="cell" data-execution_count="55">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>caiso <span class="op">=</span> model_table[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"CISO"</span>]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>miso <span class="op">=</span> model_table[model_table[<span class="st">"balancing_authority_code"</span>] <span class="op">==</span> <span class="st">"MISO"</span>]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co"># t-test: capacity factor for counties that added solar vs. didn't</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>caiso_t <span class="op">=</span> stats.ttest_ind(caiso[caiso[<span class="st">"added_solar"</span>]][<span class="st">"capacity_factor"</span>], caiso[<span class="op">~</span>caiso[<span class="st">"added_solar"</span>]][<span class="st">"capacity_factor"</span>])</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>miso_t <span class="op">=</span> stats.ttest_ind(miso[miso[<span class="st">"added_solar"</span>]][<span class="st">"capacity_factor"</span>], miso[<span class="op">~</span>miso[<span class="st">"added_solar"</span>]][<span class="st">"capacity_factor"</span>])</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CAISO t-test:"</span>, <span class="bu">round</span>(caiso_t.statistic, <span class="dv">2</span>), <span class="bu">round</span>(caiso_t.pvalue, <span class="dv">4</span>))</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"MISO t-test:"</span>, <span class="bu">round</span>(miso_t.statistic, <span class="dv">2</span>), <span class="bu">round</span>(miso_t.pvalue, <span class="dv">4</span>))</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(miso.groupby(<span class="st">"added_solar"</span>)[<span class="st">"capacity_factor"</span>].mean().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co"># chi-square: lead technology vs. grid</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>chi <span class="op">=</span> stats.chi2_contingency(pd.crosstab(model_table[<span class="st">"lead_tech"</span>], model_table[<span class="st">"balancing_authority_code"</span>]))</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Chi-square:"</span>, <span class="bu">round</span>(chi.statistic, <span class="dv">2</span>), chi.pvalue)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chi.expected_freq.<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co"># some expected counts are under 5, so group wind and gas into other and try again</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>grouped_tech <span class="op">=</span> model_table[<span class="st">"lead_tech"</span>].replace({<span class="st">"wind"</span>: <span class="st">"other"</span>, <span class="st">"gas"</span>: <span class="st">"other"</span>})</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>grouped_chi <span class="op">=</span> stats.chi2_contingency(pd.crosstab(grouped_tech, model_table[<span class="st">"balancing_authority_code"</span>]))</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Grouped chi-square:"</span>, <span class="bu">round</span>(grouped_chi.statistic, <span class="dv">2</span>), <span class="bu">round</span>(grouped_chi.pvalue, <span class="dv">4</span>))</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grouped_chi.expected_freq.<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>CAISO t-test: 2.88 0.0058
+MISO t-test: -2.27 0.0234
+added_solar
+False    17.72
+True     17.54
+Name: capacity_factor, dtype: float64
+Chi-square: 29.95 5.002220252795694e-06
+[[  2.7  24.3]
+ [ 27.3 250.7]
+ [  2.5  22.5]
+ [ 18.6 170.4]
+ [  3.   28. ]]
+Grouped chi-square: 14.28 0.0008
+[[ 27.3 250.7]
+ [  8.1  74.9]
+ [ 18.6 170.4]]</code></pre>
+</div>
+</div>
+<p>As we saw in the charts above, we can see that in CAISO the t-test is significant (p = 0.006), so there is a clear distinction in capacity factors for counties that did and did not add solar. In MISO the t-test is also significant (p = 0.023), so it rejects the null hypothesis that capacity factor is the same between added solar and non added solar counties. However, the difference is tiny (17.54% vs.&nbsp;17.72%, about 0.2 points) and runs the other way, with added solar counties being slightly less sunny, so it does not change our earlier finding that capacity factor is not what drives where solar is built in MISO.</p>
+<p>The chi-square test is significant (p &lt; 0.001), but it has expected values of less than 5 (gas, other, and wind in CAISO), so we have to run it again with wind and gas grouped into “other”. The grouped test has all expected values above 5 and is still significant (p &lt; 0.001). This is likely going to be the difference in “none” and “other” (mostly gas) counties that we saw in the charts above, since the share of solar-led counties is similar in the two grids.</p>
+</section>
+<section id="data-quality-and-outliers" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality-and-outliers">7. Data quality and outliers</h2>
+<p>While most of the data quality checks came in the data collection and cleaning, here we’ll check for any additional missing values that may have snuck in, as well as any outliers that we may have to remove or transform.</p>
+<div id="cell-37" class="cell" data-execution_count="56">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"missing values:"</span>, model_table.isna().<span class="bu">sum</span>().<span class="bu">sum</span>())</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>check_cols <span class="op">=</span> [<span class="st">"population"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_added_mw"</span>]</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>model_table[check_cols].plot.box(subplots<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">4</span>), figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">4</span>), title<span class="op">=</span><span class="st">"raw"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>logged[check_cols].plot.box(subplots<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">4</span>), figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">4</span>), title<span class="op">=</span><span class="st">"log"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>missing values: 0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-15-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There are no missing data points in the dataset. There are some clear outliers, but most of these will get handled by the log transformation, and we don’t want to remove any of them because ultimately they are actual counties and we care about the differences between them.</p>
+<p>One data quality issue to keep in mind is that <code>model_table</code> only includes counties that already had a power plant at their baseline. 113 counties got their first plant after the baseline (3 in CAISO and 110 in MISO), so they are left out of the model table, and about 8,400 MW of MISO’s 23,300 MW of new solar went to them. Our models will only describe counties that already had some generation.</p>
+</section>
+</section>
+<section id="summary-and-next-steps" class="level1">
+<h1>Summary and next steps</h1>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key findings</h2>
+<p>The fuel mix charts show us that CAISO has already gone through the major solar buildout, with solar growing from 2% of the total capacity in 2013 to 25% by 2026. In 2020 a storage buildout began to help offset the growing duck curve caused by the greater daytime generation. MISO is earlier in its solar buildout cycle but its still coming in full force with Solar growing from under 1% of generation in 2020 to 11% of generation in 2026. The growth will continue with 44 GW of solar currently in the MISO interconnection queue.</p>
+<p>In CAISO new solar was concentrated heavily in the souther part of the state, with fewer counties adding lareg amounts of solar. In MISO, the buildout is ocncentrated in Illinois, Indiana, Wisconsin, and Michigan, and spread across more counties adding smaller amounts of generation.</p>
+<p>Capacity factor tells a completely different story in each grid. In CAISO, counties with higher capacity factors added more solar. In MISO, capacity factor has no clear relationship with where solar was added, indicating that other factors may be at play in deciding where new solar goes.</p>
+<p>A few thing supprised us throughout this EDA. First, counties that added solar were denser in both grids, which is interesting as solar sites need open land to be built. Second, In MISO none of our attributes show strong correlation with new solae, which hints at other factors being the major componenets in where new solar goes; factors like permitting laws, local opposition, and site conditions.</p>
+</section>
+<section id="implications-for-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="implications-for-modeling">Implications for modeling</h2>
+<ul>
+<li><strong>Transformations:</strong> we will log-transform the MW columns, population, population density, and county size, and keep capacity factor raw.</li>
+<li><strong>Redundant features:</strong> we will drop <code>ac_annual_kwh</code>, since it has a correlation of 1.0 with capacity factor, and use population density instead of population, since the two have a correlation of 0.90.</li>
+<li><strong>Class imbalance:</strong> in <code>lead_tech</code>, wind, gas, and other only have 25 to 31 counties each, so we may group them together, like we did for the chi-square test.</li>
+<li><strong>Grid differences:</strong> the two grids behave very differently, so we will either include the grid as a feature or model CAISO and MISO separately. We expect MISO to be harder to predict.</li>
+<li><strong>Sample limitation:</strong> our models only cover counties that already had a power plant at their baseline, which leaves out about 8,400 MW of MISO’s new solar.</li>
+</ul>
+
 
 
 </section>
+</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-eia_duck_curve_2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Bowers, R., Fasching, E. &amp; Antonio, K. <a href="https://www.eia.gov/todayinenergy/detail.php?id=56880">As solar capacity grows, duck curves are getting deeper in <span>California</span></a>. (2023).</div>
+</div>
+<div id="ref-howland_miso_queue_2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Howland, E. <a href="https://www.utilitydive.com/news/ferc-miso-interconnection-queue-study/875449/"><span>FERC</span> approves <span>MISO</span> plan to speed legacy interconnection study process</a>. (2026).</div>
+</div>
+<div id="ref-census_cartographic_2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">U.S. Census Bureau. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html">2020 cartographic boundary files: counties</a>. (2020).</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -518,185 +1307,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
 
 

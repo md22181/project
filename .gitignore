@@ -3,3 +3,6 @@ data/raw-data/
 data/processed-data/
 .DS_Store
 
+
+/.quarto/
+**/*.quarto_ipynb

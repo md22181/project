@@ -1,35 +1,27 @@
 # Methods
 
-## EIA generator inventory (API)
+## EIA generator inventory
 
-### How it was collected
+We collected EIA data through the EIA API. Anyone can request an API key at no cost. We filtered the data to the three time periods we wanted to collect: January 2013, July 2020, and September 2026. We also filtered to the two ISOs we wanted to collect, CAISO and MISO, using their balancing authority codes. EIA's code for CAISO is "CISO." We used the requests Python package and paged through the results 5,000 rows at a time. This gave us 20,091 rows, one per generator per snapshot.
 
-**TODO:** Explain the API request: the endpoint, the CAISO (CISO) and MISO filter, the fields requested, and paging through results 5,000 rows at a time.
-
-The EIA data was collected through the EIA's API. Anyone can request an API key at no cost. We filtered to the three time periods we wanted to collect (2013, 2020, 2026) and on the two ISO's we wanted to collect, CAISO and MISO. We used the requests python package and paginated over 5,000 rows.
-
-We pulled the EIA 860 report which is an annual report (with monthly updates) that tracks most of the generators in the United Sates. This is a deatiled report which captures everyhting froma a plants capacity, technology, county, and state, but even more detailed information such as its power factor, its cost to build, more details about the technology type like the type of solar panel or whether its tracks or not, and much more. This a federal requirement for any generators over 1 MW in size, so for the purposes of our analysis this is the nest data that we can get. 
-
-## Census population and county files (download)
-
-### How they were collected
-
-**TODO:** Explain which files were downloaded and why by hand: the 2010–2020 intercensal estimates are not available through the Census API. Explain why intercensal estimates were chosen for 2012 (revised to match the 2020 Census).
+We pulled the EIA-860 report, an annual report with monthly updates through the EIA-860M, that tracks most generators in the United States. This report captures plant capacity, technology, county, and state. It also includes more detailed information, such as power factor, cost to build, and technology details like solar panel type or whether it tracks. Reporting is a federal requirement for any plant of 1 MW or more, so this is the best data that we can get for our analysis. 
 
 
+## Census population and county files
 
-**TODO:** Note which population year goes with each snapshot: July 2012 for 2013-01, July 2020 for 2020-07, and July 2025 for 2026-09.
+For the Census population data, we ended up downloading the CSV files manually because the intercensal estimates were not available on the Census API. We wanted to match the population to our three snapshots, so we used the 2010-2020 intercensal estimates, which revised the population estimates in the 2010s to align with the 2020 Census. This gave us our 2013 population data, using the July 2012 estimate, the closest one before our January 2013 snapshot. For 2020 and 2026, we used the 2020-2025 population estimates file. We used July 2020 for our 2020 snapshot and July 2025 for our 2026 snapshot, as 2025 is the most recent data the Census Bureau has published. 
 
-## NLR (NREL) PVWatts V8 (API)
+Separately, we downloaded the 2020 Gazetteer data. This includes county data like land area and the coordinates of each county's center. Most importantly, it is a mapping table of county name to GEOID, which we use to merge all our data.
 
-### How it was collected
+## NLR (NREL) PVWatts V8
 
-**TODO:** Explain the model setup: a 1 kW system with standard panels and single-axis tracking, facing south, with 14% losses (the PVWatts default), placed at each county's center from the Gazetteer.
+We used NREL's (National Renewable Energy Laboratory, now renamed the National Laboratory of the Rockies) PVWatts API to generate capacity factors for each county across our ISOs. This model is useful because you can input the size and type of solar plant you want. It then estimates the annual generation and capacity factor. 
 
-**TODO:** Explain which counties were pulled (every county in the states with CAISO or MISO plants, 1,551 in total) and why (it keeps the collection step free of county-name matching, which happens in cleaning).
+For this exercise, we asked for the capacity factor of a 1 kW plant with standard solar features. These features were standard panels, south-facing, single-axis tracking, and the default 14% losses. We placed the plant at each county's center from the Gazetteer. The idea is that production scales linearly as long as the other parameters stay the same, and we ultimately needed a capacity factor, not a set amount of generation. 
 
-**TODO:** One sentence: the API key is sent in a request header, so it never appears in URLs or error messages (the rate limit and pause are covered in the Overview).
+We pulled this data for all 1,551 counties in the states from the EIA dataset, but ultimately dropped counties that were not in the EIA dataset.
 
-### What was collected
 
-**TODO:** Describe the output columns: yearly output per kW (`ac_annual_kwh`), capacity factor, and average sunlight. Note that capacity factor is the same information as yearly output, so only one should be used in models.
+
+
+
