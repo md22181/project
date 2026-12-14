@@ -23,7 +23,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -151,14 +171,28 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#getting-started" id="toc-getting-started" class="nav-link active" data-scroll-target="#getting-started">Getting Started</a></li>
-  <li><a href="#what-to-include-on-this-page" id="toc-what-to-include-on-this-page" class="nav-link" data-scroll-target="#what-to-include-on-this-page">What to Include on This Page</a>
+  <li><a href="#utility-scale-solar-across-caiso-and-miso-counties" id="toc-utility-scale-solar-across-caiso-and-miso-counties" class="nav-link active" data-scroll-target="#utility-scale-solar-across-caiso-and-miso-counties">Utility-Scale Solar Across CAISO and MISO Counties</a>
   <ul class="collapse">
-  <li><a href="#create-an-about-you-page" id="toc-create-an-about-you-page" class="nav-link" data-scroll-target="#create-an-about-you-page">Create an “About You” Page</a></li>
-  <li><a href="#create-a-landing-page-for-your-project" id="toc-create-a-landing-page-for-your-project" class="nav-link" data-scroll-target="#create-a-landing-page-for-your-project">Create a Landing Page for Your Project</a></li>
-  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review">Literature review</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  <li><a href="#key-topics-and-methods" id="toc-key-topics-and-methods" class="nav-link" data-scroll-target="#key-topics-and-methods">Key Topics and Methods</a></li>
+  <li><a href="#audience-and-call-to-action" id="toc-audience-and-call-to-action" class="nav-link" data-scroll-target="#audience-and-call-to-action">Audience and Call to Action</a></li>
   </ul></li>
-  <li><a href="#additional-ideas-for-things-to-include" id="toc-additional-ideas-for-things-to-include" class="nav-link" data-scroll-target="#additional-ideas-for-things-to-include">Additional Ideas for things to include</a></li>
+  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review">Literature review</a>
+  <ul class="collapse">
+  <li><a href="#what-predicts-where-solar-is-built" id="toc-what-predicts-where-solar-is-built" class="nav-link" data-scroll-target="#what-predicts-where-solar-is-built">What predicts where solar is built</a></li>
+  <li><a href="#what-holds-solar-back-or-pushes-it-forward" id="toc-what-holds-solar-back-or-pushes-it-forward" class="nav-link" data-scroll-target="#what-holds-solar-back-or-pushes-it-forward">What holds solar back or pushes it forward</a></li>
+  <li><a href="#gaps-and-how-this-project-fills-them" id="toc-gaps-and-how-this-project-fills-them" class="nav-link" data-scroll-target="#gaps-and-how-this-project-fills-them">Gaps and how this project fills them</a></li>
+  </ul></li>
+  <li><a href="#about-the-authors" id="toc-about-the-authors" class="nav-link" data-scroll-target="#about-the-authors">About the Authors</a>
+  <ul class="collapse">
+  <li><a href="#marco-da-santos-manziano" id="toc-marco-da-santos-manziano" class="nav-link" data-scroll-target="#marco-da-santos-manziano">Marco Da Santos Manziano</a></li>
+  <li><a href="#michael-taglia" id="toc-michael-taglia" class="nav-link" data-scroll-target="#michael-taglia">Michael Taglia</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -184,95 +218,124 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Audio instructions:</strong></p>
-<p>If you want, you can listen to the instructions:</p>
-<audio controls="">
-<source src="audio/landing-page-instructions.mp3" type="audio/mpeg">
-</audio>
-<p><sup> <strong>Source</strong>: Text-to-speech conversion done with Amazon Polly on AWS </sup></p>
-<p><code>Note</code>: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website.</p>
-<section id="getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="getting-started">Getting Started</h2>
-<p>To begin the project, first read the instruction document (<a href="instructions/overview.qmd">click here</a>). This document is also accessible from the navigation bar.</p>
-<p>Once you’ve completed that, you can proceed with the instructions found throughout the website.</p>
+<section id="utility-scale-solar-across-caiso-and-miso-counties" class="level1">
+<h1>Utility-Scale Solar Across CAISO and MISO Counties</h1>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>California’s grid (CAISO) spent a decade building utility-scale solar at a rapid pace. MISO, the much larger grid that runs from Minnesota to Louisiana, is now in the middle of its own buildout. This project maps where utility-scale solar has been built in CAISO and MISO counties, asks whether MISO is following California’s pattern, and looks at where solar is likely to keep growing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/grid-regions.png" class="img-fluid figure-img"></p>
+<figcaption>Approximate service areas of the two grid regions in this project: CAISO (blue) and MISO (orange). Boundaries from the federal HIFLD Independent System Operators dataset<span class="citation" data-cites="hifld_iso_boundaries"><sup><a href="#ref-hifld_iso_boundaries" role="doc-biblioref">1</a></sup></span>; they may not reflect every recent change in each grid’s footprint. Two areas are not shown: MISO also operates in the Canadian province of Manitoba<span class="citation" data-cites="ferc_miso"><sup><a href="#ref-ferc_miso" role="doc-biblioref">2</a></sup></span>, and our data includes one Nevada county (Clark County) whose power plants are assigned to CAISO, but the boundary dataset’s CAISO area covers California only.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<figcaption>New utility-scale solar by county: CAISO from 2013 to 2020 (left) and MISO from 2020 to 2026 (right). Circle size shows megawatts added.</figcaption>
+</figure>
+</div>
 </section>
-<section id="what-to-include-on-this-page" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-include-on-this-page">What to Include on This Page</h2>
-<p>This is the landing page for your project. Content from this page can be reused in sections of your final report.</p>
-<section id="create-an-about-you-page" class="level3">
-<h3 class="anchored" data-anchor-id="create-an-about-you-page">Create an “About You” Page</h3>
-<ul>
-<li>Develop your “About You” page. You can reuse content from previous assignments.</li>
-<li>You can include the content here or on a separate page.
-<ul>
-<li>It’s recommended to create one “About You” page for all DSAN projects, with links to your various class projects.</li>
-</ul></li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Each row of our data is one county that hosts at least one utility-scale power plant (1 MW or larger). We describe each county by its sunshine, land, population density and the plants it already has. Then we use those traits to compare the two grids, predict how much solar a county should have, and study the counties that get more or less solar than predicted.</p>
+<section id="motivation" class="level3">
+<h3 class="anchored" data-anchor-id="motivation">Motivation</h3>
+<p>Solar’s success in California has started to work against it. By 2019, CAISO solar was losing about 37% of its energy value because so much of it produces power at the same hours, while solar in MISO still earned a small premium<span class="citation" data-cites="millstein2021value"><sup><a href="#ref-millstein2021value" role="doc-biblioref">3</a></sup></span>. That gap is one reason the next wave of solar may land in the Midwest and South. Knowing which counties fit the pattern, and which ones break it, can help planners and researchers see where growth is headed and what drives it.</p>
 </section>
-<section id="create-a-landing-page-for-your-project" class="level3">
-<h3 class="anchored" data-anchor-id="create-a-landing-page-for-your-project">Create a Landing Page for Your Project</h3>
-<ul>
-<li>Summarize your topic, its significance, related work, and the questions you plan to explore.</li>
-<li>Draft an introduction with at least <strong>5 research questions</strong>. These may evolve as your project progresses, since data science is an iterative process.</li>
-<li>Include your data science questions on this page.</li>
-</ul>
-</section>
-<section id="literature-review" class="level3">
-<h3 class="anchored" data-anchor-id="literature-review">Literature review</h3>
-<p>Once you decide on a topic, you should <code>ALWAYS START WITH A LITERATURE REVIEW</code>, this is particularly important for academic projects.</p>
-<p>The literature review is the most important part of most projects.</p>
-<p>It allows you to;</p>
-<ul>
-<li><ol type="1">
-<li>Determine what is already known and what has already been tried, so that you <code>don't re-invent the wheel</code>.</li>
-</ol></li>
-<li><ol start="2" type="1">
-<li>It makes you more of a subject matter expert, allowing you to <code>ask the right questions</code>, <code>target impactful projects</code>, and <code>communicate with other professionals</code>.</li>
-</ol></li>
-</ul>
-<blockquote class="blockquote">
-<p>Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980’s, isn’t a great use of time.</p>
-</blockquote>
-<p>In this section, please do a literature review and cite at least <strong>3 academic publications</strong> per group member, and include <strong>internal academic citations</strong>.</p>
-<p><strong>Optional</strong>: Consider using LLM tools to 10X your literature review, e.g.&nbsp;instead of focusing on 3 papers, aim for 30 or more</p>
-<p>By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.</p>
+<section id="research-questions" class="level3">
+<h3 class="anchored" data-anchor-id="research-questions">Research Questions</h3>
 <ol type="1">
-<li><p><strong>Expand Your Literature Search</strong><br>
-Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.</p></li>
-<li><p><strong>Skim the Abstracts</strong><br>
-Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.</p></li>
-<li><p><strong>Use LLM Tools for Summarization</strong><br>
-Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.</p></li>
-<li><p><strong>Leverage Interactive LLM Tools</strong><br>
-Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:</p>
-<ul>
-<li>Example questions:
-<ul>
-<li>“In the papers uploaded, did any of them explore XYZ?”</li>
-<li>“Which paper is most closely related to the following project idea: [explain idea]?” These tools will help you quickly extract relevant information without re-reading entire papers.</li>
-</ul></li>
-</ul></li>
+<li>Where has utility-scale solar been built in CAISO and MISO, and how do sunshine and land differ between counties with and without it?</li>
+<li>What types of counties host power plants, and do MISO’s solar counties look like CAISO’s?</li>
+<li>How much solar capacity is a county likely to have, given its characteristics?</li>
+<li>Which counties are still growing their solar?</li>
+<li>Which technology leads a county’s new capacity: solar, wind, storage or gas?</li>
+<li>Where the model misses, do state renewable mandates or coal retirements explain it?</li>
 </ol>
 </section>
-</section>
-<section id="additional-ideas-for-things-to-include" class="level2">
-<h2 class="anchored" data-anchor-id="additional-ideas-for-things-to-include">Additional Ideas for things to include</h2>
+<section id="key-topics-and-methods" class="level3">
+<h3 class="anchored" data-anchor-id="key-topics-and-methods">Key Topics and Methods</h3>
 <ul>
-<li><strong>Audience</strong>: Who is this for? Data professionals, businesses, researchers, or curious readers.</li>
-<li><strong>Headline</strong>: A captivating title introducing the data science theme (e.g., “Unlocking Insights Through Data Stories”).</li>
-<li><strong>Introduction</strong>: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).</li>
-<li><strong>Questions You Are Addressing</strong>: What do you hope to learn?</li>
-<li><strong>Motivation</strong>: Explain why this topic matters, highlighting the importance of data in solving real-world problems.</li>
-<li><strong>Key Topics</strong>: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).</li>
-<li><strong>Use Cases/Examples</strong>: A brief teaser of compelling stories or case studies you’ve worked on.</li>
-<li><strong>Call to Action</strong>: Invite visitors to explore the content, follow along, or contact you for more information.</li>
-<li><strong>Visual/Infographic</strong>: Add a simple graphic or visual element to make the page more dynamic.</li>
+<li><ul>
+<li><strong>Data:</strong> power plant records from the U.S. Energy Information Administration (EIA Form 860), county land area and population from the U.S. Census, an estimated solar capacity factor<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> for each county from NREL’s PVWatts as our measure of sunshine, and state renewable mandate data from Berkeley Lab and NCSL.</li>
+</ul></li>
+<li><strong>Exploratory analysis:</strong> county maps of solar per square mile and comparisons of sunshine vs.&nbsp;solar built in each grid.</li>
+<li><strong>Unsupervised learning:</strong> PCA, t-SNE, K-means, DBSCAN and hierarchical clustering to group counties into types and compare the two grids.</li>
+<li><strong>Supervised learning:</strong> regression to predict solar capacity, binary classification to flag counties still growing their solar, and multiclass classification to predict which technology leads new capacity. Each uses a baseline, a simple model and a random forest.</li>
+<li><strong>Explaining the misses:</strong> a map of actual minus predicted solar, checked against state mandates and coal retirements.</li>
 </ul>
+</section>
+<section id="audience-and-call-to-action" class="level3">
+<h3 class="anchored" data-anchor-id="audience-and-call-to-action">Audience and Call to Action</h3>
+<p>This project is written for researchers and students interested in energy, policy and applied data science. It offers a county-level, side-by-side look at two U.S. grids, along with reproducible code for collecting and modeling public energy data.</p>
+<p>Start with the <a href="./report/report.html">Report</a> for the main findings, or explore the technical details, from <a href="./technical-details/data-collection/main.html">data collection</a> through <a href="./technical-details/supervised-learning/main.html">supervised learning</a>, to see how each result was built.</p>
+</section>
+</section>
+<section id="literature-review" class="level2">
+<h2 class="anchored" data-anchor-id="literature-review">Literature review</h2>
+<p>Where utility-scale solar gets built depends on more than sunshine. In California’s grid (CAISO), rapid growth has started to work against solar. By 2019, CAISO solar was losing about 37% of its energy value, while solar in MISO still earned a small premium<span class="citation" data-cites="millstein2021value"><sup><a href="#ref-millstein2021value" role="doc-biblioref">3</a></sup></span>. That gap suggests MISO, the grid that runs from Minnesota to Louisiana, may be next.</p>
+<section id="what-predicts-where-solar-is-built" class="level3">
+<h3 class="anchored" data-anchor-id="what-predicts-where-solar-is-built">What predicts where solar is built</h3>
+<p>Siting studies point to the grid and the land around it. In a national study of projects built from 2017 to 2023, closeness to transmission lines, substations and existing projects mattered most, and solar was also tied to population density and road access<span class="citation" data-cites="wu2026siting"><sup><a href="#ref-wu2026siting" role="doc-biblioref">4</a></sup></span>. Land use matters too. In California, about 28% of large solar projects sat on cropland or pasture, and those rated environmentally incompatible were mostly far from existing transmission<span class="citation" data-cites="hernandez2015landcover"><sup><a href="#ref-hernandez2015landcover" role="doc-biblioref">5</a></sup></span>.</p>
+</section>
+<section id="what-holds-solar-back-or-pushes-it-forward" class="level3">
+<h3 class="anchored" data-anchor-id="what-holds-solar-back-or-pushes-it-forward">What holds solar back or pushes it forward</h3>
+<p>Good land does not guarantee a project. More than 800 local solar ordinances were in place in 2022, and their setbacks could cut usable solar resource by up to 38%<span class="citation" data-cites="lopez2023ordinances"><sup><a href="#ref-lopez2023ordinances" role="doc-biblioref">6</a></sup></span>. State mandates are the policy most often credited with pushing renewables forward, but their effect on solar is unclear. A causal study of state renewable portfolio standards (RPS) from 1990 to 2019 found large gains in wind capacity and no significant effect on solar<span class="citation" data-cites="deschenes2023rps"><sup><a href="#ref-deschenes2023rps" role="doc-biblioref">7</a></sup></span>. Coal retirements are another possible driver. Modeling shows that wind and solar built near every U.S. coal plant could replace its power and jobs, though at a higher cost than building in the best-resource areas<span class="citation" data-cites="vanatta2022coal"><sup><a href="#ref-vanatta2022coal" role="doc-biblioref">8</a></sup></span>.</p>
+</section>
+<section id="gaps-and-how-this-project-fills-them" class="level3">
+<h3 class="anchored" data-anchor-id="gaps-and-how-this-project-fills-them">Gaps and how this project fills them</h3>
+<p>These studies leave three gaps. None we found compares CAISO and MISO counties side by side. Research on mandates works at the state level, so it cannot show which counties gain solar. Whether counties near retiring coal plants actually get more solar is largely untested. This project takes on all three. We describe each county that hosts a utility-scale plant by its sunshine, land, population density and existing plants, then ask whether MISO’s solar counties look like CAISO’s. A random forest predicts each county’s solar capacity, and the counties where it misses become a test of whether state mandates or coal retirements explain the difference. Local ordinances, which our data leave out, are a limit on these findings.</p>
+</section>
+</section>
+<section id="about-the-authors" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-authors">About the Authors</h2>
+<section id="marco-da-santos-manziano" class="level3">
+<h3 class="anchored" data-anchor-id="marco-da-santos-manziano">Marco Da Santos Manziano</h3>
+<p>Marco Da Santos Manziano is an MS student in data science and analytics at Georgetown University and a Commercial Analyst at Zelestra, a renewable energy company. Marco’s work covers the market analysis, compliance, and data systems behind the company’s commercial power operations, with a core focus on power markets. This includes analyzing day-ahead and real-time pricing, basis, and capacity markets across MISO, ERCOT, and PJM.</p>
+</section>
+<section id="michael-taglia" class="level3">
+<h3 class="anchored" data-anchor-id="michael-taglia">Michael Taglia</h3>
+<p>Michael Taglia is a part-time MS student in data science and analytics at Georgetown University. He has a bachelor’s in economics from Virginia Tech. He is looking to pursue a career in financial analytics. In his free time, he enjoys playing and watching sports, learning about new technologies, and spending time with his family.</p>
+
 
 
 </section>
+</section>
+</section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-hifld_iso_boundaries" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">U.S. Department of Homeland Security and Federal Energy Regulatory Commission. <a href="https://www.datalumos.org/datalumos/project/239294"><span>HIFLD</span> open: Independent system operators</a>. (2025).</div>
+</div>
+<div id="ref-ferc_miso" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Federal Energy Regulatory Commission. Participation in <span>Midcontinent Independent System Operator (MISO)</span> processes.</div>
+</div>
+<div id="ref-millstein2021value" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Millstein, D. <em>et al.</em> <a href="https://doi.org/10.1016/j.joule.2021.05.009">Solar and wind grid system value in the <span>United States</span>: The effect of transmission congestion, generation profiles, and curtailment</a>. <em>Joule</em> <strong>5</strong>, 1749–1775 (2021).</div>
+</div>
+<div id="ref-wu2026siting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Wu, G. C. <em>et al.</em> <a href="https://doi.org/10.1088/1748-9326/ae5faa">Factors shaping the siting of utility-scale solar and wind projects in the <span>United States</span></a>. <em>Environmental Research Letters</em> <strong>21</strong>, 094003 (2026).</div>
+</div>
+<div id="ref-hernandez2015landcover" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Hernandez, R. R., Hoffacker, M. K., Murphy-Mariscal, M. L., Wu, G. C. &amp; Allen, M. F. <a href="https://doi.org/10.1073/pnas.1517656112">Solar energy development impacts on land cover change and protected areas</a>. <em>Proceedings of the National Academy of Sciences</em> <strong>112</strong>, 13579–13584 (2015).</div>
+</div>
+<div id="ref-lopez2023ordinances" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Lopez, A. <em>et al.</em> <a href="https://doi.org/10.1038/s41560-023-01319-3">Impact of siting ordinances on land availability for wind and solar development</a>. <em>Nature Energy</em> <strong>8</strong>, 1034–1043 (2023).</div>
+</div>
+<div id="ref-deschenes2023rps" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Deschenes, O., Malloy, C. &amp; McDonald, G. G. <a href="https://doi.org/10.1016/j.reseneeco.2023.101393">Causal effects of renewable portfolio standards on renewable investments and generation: The role of heterogeneity and dynamics</a>. <em>Resource and Energy Economics</em> <strong>75</strong>, 101393 (2023).</div>
+</div>
+<div id="ref-vanatta2022coal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Vanatta, M. <em>et al.</em> <a href="https://doi.org/10.1016/j.isci.2022.104817">The costs of replacing coal plant jobs with local instead of distant wind and solar jobs across the <span>United States</span></a>. <em>iScience</em> <strong>25</strong>, 104817 (2022).</div>
+</div>
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Capacity factor is a plant’s annual generation divided by what it would produce running at full capacity every hour of the year (capacity × 8,760 hours). A higher value means a sunnier location.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

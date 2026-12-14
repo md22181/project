@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>report – DSAN-5000: Project</title>
+<title>Sunshine Isn’t Enough: What Decides Where Solar Gets Built – DSAN-5000: Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -23,7 +23,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -151,93 +171,184 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#final-report" id="toc-final-report" class="nav-link active" data-scroll-target="#final-report">Final Report</a>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link" data-scroll-target="#why-this-matters">Why this matters</a></li>
+  <li><a href="#what-we-asked" id="toc-what-we-asked" class="nav-link" data-scroll-target="#what-we-asked">What we asked</a></li>
+  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
   <ul class="collapse">
-  <li><a href="#guidelines-for-creating-a-good-narrative" id="toc-guidelines-for-creating-a-good-narrative" class="nav-link" data-scroll-target="#guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</a></li>
-  <li><a href="#report-content" id="toc-report-content" class="nav-link" data-scroll-target="#report-content">Report Content</a>
-  <ul class="collapse">
-  <li><a href="#case-1-academic-oriented-projects" id="toc-case-1-academic-oriented-projects" class="nav-link" data-scroll-target="#case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</a></li>
-  <li><a href="#case-2-business-oriented-projects" id="toc-case-2-business-oriented-projects" class="nav-link" data-scroll-target="#case-2-business-oriented-projects">Case-2: Business-Oriented Projects</a></li>
+  <li><a href="#the-two-regions-built-solar-in-very-different-ways" id="toc-the-two-regions-built-solar-in-very-different-ways" class="nav-link" data-scroll-target="#the-two-regions-built-solar-in-very-different-ways">1. The two regions built solar in very different ways</a></li>
+  <li><a href="#in-california-solar-followed-the-sun.-in-miso-it-didnt." id="toc-in-california-solar-followed-the-sun.-in-miso-it-didnt." class="nav-link" data-scroll-target="#in-california-solar-followed-the-sun.-in-miso-it-didnt.">2. In California, solar followed the sun. In MISO, it didn’t.</a></li>
+  <li><a href="#in-miso-solar-went-where-big-power-plants-already-stood" id="toc-in-miso-solar-went-where-big-power-plants-already-stood" class="nav-link" data-scroll-target="#in-miso-solar-went-where-big-power-plants-already-stood">3. In MISO, solar went where big power plants already stood</a></li>
+  <li><a href="#what-predicts-californias-solar-doesnt-predict-misos" id="toc-what-predicts-californias-solar-doesnt-predict-misos" class="nav-link" data-scroll-target="#what-predicts-californias-solar-doesnt-predict-misos">4. What predicts California’s solar doesn’t predict MISO’s</a></li>
   </ul></li>
-  <li><a href="#final-tips" id="toc-final-tips" class="nav-link" data-scroll-target="#final-tips">Final Tips</a></li>
-  </ul></li>
+  <li><a href="#how-we-did-it" id="toc-how-we-did-it" class="nav-link" data-scroll-target="#how-we-did-it">How we did it</a></li>
+  <li><a href="#what-it-means" id="toc-what-it-means" class="nav-link" data-scroll-target="#what-it-means">What it means</a></li>
+  <li><a href="#recommendations" id="toc-recommendations" class="nav-link" data-scroll-target="#recommendations">Recommendations</a></li>
+  <li><a href="#limitations-and-next-steps" id="toc-limitations-and-next-steps" class="nav-link" data-scroll-target="#limitations-and-next-steps">Limitations and next steps</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Sunshine Isn’t Enough: What Decides Where Solar Gets Built</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="final-report" class="level1">
-<h1>Final Report</h1>
-<p><strong>Audio instructions:</strong></p>
-<p>If you want, you can listen to the instructions:</p>
-<audio controls="">
-<source src="../audio/report-page.mp3" type="audio/mpeg">
-</audio>
-<p><sup> <strong>Source</strong>: Text-to-speech conversion done with Amazon Polly on AWS </sup></p>
-<p><code>Note</code>: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website.</p>
-<p>This report is designed for a <strong>non-technical audience</strong> (e.g., the general public, executives, marketing teams, or clients), focusing on <strong>high-level insights</strong>, <strong>actionable results</strong>, and <strong>visualizations</strong> to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.</p>
-<section id="guidelines-for-creating-a-good-narrative" class="level2">
-<h2 class="anchored" data-anchor-id="guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</h2>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>California built most of its large solar farms between 2013 and 2020, and they went where the sun is strongest. A second region, the part of the country served by the grid operator MISO, is now in the middle of its own solar boom. This project asks whether California’s pattern predicts where MISO’s new solar is going.</p>
+<p>It doesn’t. In MISO, sunshine is about the same from county to county, and it tells us almost nothing about which counties get solar. Instead, solar there has landed more often in counties that already host a large power plant. The same models that predicted California’s solar fairly well did little better than guessing in MISO. For anyone planning MISO’s next wave of solar, sunshine maps are not enough.</p>
+</section>
+<section id="why-this-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters">Why this matters</h2>
+<p>The U.S. power grid is run by regional operators. CAISO runs most of California’s grid. MISO runs the grid across a large stretch of the middle of the country; the counties in our study span 15 states, from Minnesota and North Dakota down to Louisiana.</p>
+<p>The two regions are at different stages of the same transition. We measure their power plants by capacity: the most electricity they can produce at once, in megawatts (MW) or gigawatts (GW; 1 GW = 1,000 MW). Solar grew from 2% of CAISO’s capacity in 2013 to 19% in 2020 and 25% in 2026. MISO started much later: solar was under 1% of its capacity in 2020 and reached 11% (about 25 GW) by 2026. Much more is on the way. As of November 2026, MISO’s waiting list of proposed projects held 44 GW of solar, nearly double what it has today<span class="citation" data-cites="howland_miso_queue_2026"><sup><a href="#ref-howland_miso_queue_2026" role="doc-biblioref">1</a></sup></span>.</p>
+<p>That makes “where will it go?” a practical question. Developers need to identify viable sites. Grid planners need to know where to strengthen power lines. Local officials want to know whether their county is likely to be next.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/report-solar-share.png" class="img-fluid figure-img"></p>
+<figcaption>Solar’s share of each region’s power plant capacity. California’s boom came between 2013 and 2020; MISO’s began after 2020.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-we-asked" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-asked">What we asked</h2>
+<ol type="1">
+<li>Where has solar been built in each region, and how do sunny and less sunny counties compare?</li>
+<li>What types of counties host power plants, and do MISO’s solar counties look like California’s?</li>
+<li>Can a county’s traits predict how much solar it adds, whether it adds any, and which technology leads its new building?</li>
+</ol>
+</section>
+<section id="what-we-found" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="the-two-regions-built-solar-in-very-different-ways" class="level3">
+<h3 class="anchored" data-anchor-id="the-two-regions-built-solar-in-very-different-ways">1. The two regions built solar in very different ways</h3>
+<p>California’s boom came from fewer, very large projects, concentrated in the southern part of the state: counties that added solar averaged about 340 MW each. MISO’s solar is spread across many more counties in smaller pieces, averaging about 80 MW, with the most building in Illinois, Indiana, Wisconsin, and Michigan.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<figcaption>New solar by county. Each circle is a county, and bigger circles mean more megawatts added. California’s map covers 2013 to 2020 and MISO’s covers 2020 to 2026. “CISO” is the government’s code for CAISO.</figcaption>
+</figure>
+</div>
+</section>
+<section id="in-california-solar-followed-the-sun.-in-miso-it-didnt." class="level3">
+<h3 class="anchored" data-anchor-id="in-california-solar-followed-the-sun.-in-miso-it-didnt.">2. In California, solar followed the sun. In MISO, it didn’t.</h3>
+<p>We measured sunshine as the electricity a solar panel would be expected to produce in each county over a year. In California, sunnier counties added more solar, a moderate relationship. In MISO, there was essentially no relationship.</p>
+<p>Part of the reason is that MISO’s sunshine barely changes from county to county: its counties vary about half as much as California’s do. With so little variation, sunshine can’t explain which counties got solar and which didn’t.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/report-sunshine.png" class="img-fluid figure-img"></p>
+<figcaption>Each dot is a county. In California (left), sunnier counties tended to add more solar. In MISO (right), counties that added solar are spread evenly across the sunshine range. The vertical scale is compressed so small and large additions both fit.</figcaption>
+</figure>
+</div>
+</section>
+<section id="in-miso-solar-went-where-big-power-plants-already-stood" class="level3">
+<h3 class="anchored" data-anchor-id="in-miso-solar-went-where-big-power-plants-already-stood">3. In MISO, solar went where big power plants already stood</h3>
+<p>Using cluster analysis, we grouped the 550 counties by how similar their traits were, without telling the analysis which region each county was in or whether it added solar. The analysis separated California’s counties from MISO’s, a sign that the two regions really are different kinds of places.</p>
+<p>Within MISO, it found distinct types of counties: those with a nuclear plant, a coal plant, a gas plant, wind farms, or only small plants. Sunshine was nearly identical across all of them. Solar adoption was not.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/report-county-types.png" class="img-fluid figure-img"></p>
+<figcaption>Share of MISO counties that added solar, by the type of power plant they had at the start.</figcaption>
+</figure>
+</div>
+<p>Close to half of MISO counties with a large nuclear, coal, or gas plant added solar, compared with about a third of counties with only small plants or wind farms. So MISO’s solar counties don’t look like California’s. They aren’t the sunniest counties; they are the ones with large plants already in place.</p>
+</section>
+<section id="what-predicts-californias-solar-doesnt-predict-misos" class="level3">
+<h3 class="anchored" data-anchor-id="what-predicts-californias-solar-doesnt-predict-misos">4. What predicts California’s solar doesn’t predict MISO’s</h3>
+<p>We built statistical models to predict three things from each county’s traits: whether it added solar, how much it added, and which technology led its new building. We tested each model on counties it had not seen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/report-prediction.png" class="img-fluid figure-img"></p>
+<figcaption>How often our model correctly predicted whether a county added solar, compared with simply guessing the most common answer.</figcaption>
+</figure>
+</div>
+<p>In California, the models worked well. They correctly predicted whether a county added solar 85% of the time, against 61% for a simple guess, and explained about 70% of the differences in how much solar counties added. In MISO, the same approach barely helped: 65% correct against 62% for guessing, and only about 3% of the differences in how much solar was added explained. Predicting which technology would lead a county’s new building told the same story: 59% correct in California against a 41% guess, but no improvement over guessing in MISO.</p>
+<p>The models’ misses in MISO were not random. They clustered by state: the models expected more solar than was built in states like Kentucky, and less than was built in Illinois. That points to something that differs from state to state, which our data doesn’t include.</p>
+</section>
+</section>
+<section id="how-we-did-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-we-did-it">How we did it</h2>
+<p>We combined three public data sources for every county with at least one power plant: power plant records from the U.S. Energy Information Administration<span class="citation" data-cites="eia_generator_capacity"><sup><a href="#ref-eia_generator_capacity" role="doc-biblioref">2</a></sup></span>, population and land area from the U.S. Census Bureau<span class="citation" data-cites="census_population_2010s census_population_2020s census_gazetteer_2020"><sup><a href="#ref-census_population_2010s" role="doc-biblioref">3</a>–<a href="#ref-census_gazetteer_2020" role="doc-biblioref">5</a></sup></span>, and sunshine estimates from the National Laboratory of the Rockies’ PVWatts tool<span class="citation" data-cites="nlr_pvwatts_v8"><sup><a href="#ref-nlr_pvwatts_v8" role="doc-biblioref">6</a></sup></span>. We described each county at the start of its region’s boom (2013 for California, 2020 for MISO) and measured what was built afterward (through 2020 for California and 2026 for MISO). The California group also includes one Nevada county served by CAISO.</p>
+<p>The full methods and code are on the technical pages: <a href="../technical-details/data-collection/main.html">data collection</a>, <a href="../technical-details/data-cleaning/main.html">data cleaning</a>, <a href="../technical-details/eda/main.html">exploratory analysis</a>, <a href="../technical-details/unsupervised-learning/main.html">county grouping</a>, and <a href="../technical-details/supervised-learning/main.html">prediction models</a>.</p>
+</section>
+<section id="what-it-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-it-means">What it means</h2>
+<p>Our data can’t say why MISO’s solar follows existing plants, but one explanation stands out. A county with a large power plant already has the high-voltage lines needed to connect new projects to the grid. Analysts have argued that solar built near a retiring coal plant could reuse that plant’s existing grid connection, saving cost and time<span class="citation" data-cites="solomon2023coal"><sup><a href="#ref-solomon2023coal" role="doc-biblioref">7</a></sup></span>. If that is what’s happening, grid access may matter more than sunshine in MISO.</p>
+<p>This matters beyond the power sector. Counties losing coal plants also lose jobs and tax revenue. Research has found that wind and solar built near retiring coal plants could replace their output nationwide<span class="citation" data-cites="vanatta2022coal"><sup><a href="#ref-vanatta2022coal" role="doc-biblioref">8</a></sup></span>. If new solar keeps landing in counties with existing plants, some of the communities hit hardest by coal’s decline may be among the first to benefit from the next generation of power plants.</p>
+<p>The state-by-state pattern in our models’ misses also suggests that state rules and incentives shape where solar goes, as do local rules that limit where projects can be built<span class="citation" data-cites="lopez2023ordinances"><sup><a href="#ref-lopez2023ordinances" role="doc-biblioref">9</a></sup></span>. California’s lesson, that solar chases the sun, does not carry over directly to the rest of the country.</p>
+</section>
+<section id="recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="recommendations">Recommendations</h2>
 <ul>
-<li><strong>Clear Purpose</strong>: Define the core message or objective early on.</li>
-<li><strong>Know Your Audience</strong>: Adjust language, tone, and detail based on the audience’s understanding.</li>
-<li><strong>Strong Opening</strong>: Start with a hook that sets context and stakes.</li>
-<li><strong>Logical Flow</strong>: Structure with a clear beginning, middle, and end.</li>
-<li><strong>Key Insights</strong>: Highlight the most important points; avoid unnecessary details or jargon.</li>
-<li><strong>Data Support</strong>: Use data to enhance the narrative without overwhelming.</li>
-<li><strong>Visuals</strong>: Incorporate charts to simplify ideas and engage the audience.</li>
-<li><strong>Actionable Takeaways</strong>: Conclude with recommendations or next steps.</li>
-<li><strong>Authenticity</strong>: Use storytelling to make the content engaging and relatable.</li>
-<li><strong>Revise</strong>: Edit for clarity and impact, removing unnecessary content.</li>
+<li><strong>Developers and grid planners in MISO</strong> should look beyond sunshine maps and pay close attention to sites near existing and retiring power plants, where grid connections may already exist.</li>
+<li><strong>State and local officials</strong> should expect state and local policy, not just geography, to shape where solar is built, and can use that to steer projects toward places that suit their communities, including former coal communities.</li>
+<li><strong>Researchers</strong> studying solar siting should treat California as a poor template for other regions, and should add data on power lines, grid connection waiting lists, and state and local policies.</li>
 </ul>
 </section>
-<section id="report-content" class="level2">
-<h2 class="anchored" data-anchor-id="report-content">Report Content</h2>
-<p>These are just examples, you can use any structure that is suitable for your project.</p>
-<section id="case-1-academic-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</h3>
+<section id="limitations-and-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-next-steps">Limitations and next steps</h2>
 <ul>
-<li><strong>Introduction</strong>: Provide an accessible overview and explain the motivation and importance of the research. <em>Example</em>: “This study explores how climate change affects local ecosystems, vital for wildlife conservation.”</li>
-<li><strong>Objective</strong>: Clearly define the research goal and relate it to real-world challenges. <em>Example</em>: “We aim to analyze the effects of air pollution on public health in urban areas.”</li>
-<li><strong>Key Findings</strong>: Present insights without technical terms, focusing on the impact. <em>Example</em>: “Air pollution increases the risk of respiratory diseases by 20%.”</li>
-<li><strong>Methodology Overview</strong>: Briefly explain relevant methods. <em>Example</em>: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”</li>
-<li><strong>Visualizations</strong>: Use simple graphs and infographics to convey findings. <em>Example</em>: A map showing pollution levels and a bar chart of health risks.</li>
-<li><strong>Societal Implications</strong>: Highlight the broader impact. <em>Example</em>: “This study highlights the need for better air quality policies.”</li>
-<li><strong>Call to Action</strong>: Offer recommendations based on findings. <em>Example</em>: “We recommend city planners invest in green spaces.”</li>
-<li><strong>Conclusion</strong>: Recap the main findings and societal impact. <em>Example</em>: “Understanding pollution’s health impacts will help create healthier cities.”</li>
+<li><strong>Some new solar is missing.</strong> Our study only includes counties that already had a power plant at the start. In MISO, about 8,400 MW of the 23,300 MW of new solar went to counties that got their first plant later, so it isn’t in our analysis.</li>
+<li><strong>California is small in our data.</strong> It has only 54 counties, so its results rest on fewer examples.</li>
+<li><strong>The two booms happened in different eras.</strong> California’s came in 2013 to 2020 and MISO’s from 2020 on, so some differences may reflect timing rather than geography.</li>
+<li><strong>Two of our original questions remain open.</strong> We did not test which counties are still growing their solar, or whether state renewable mandates and coal plant retirements explain where our models missed. Both would need new data, such as grid connection waiting lists, state policy timelines, and coal retirement dates.</li>
 </ul>
 </section>
-<section id="case-2-business-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-2-business-oriented-projects">Case-2: Business-Oriented Projects</h3>
-<ul>
-<li><strong>Executive Summary</strong>: Summarize key findings and their relevance to business goals. <em>Example</em>: “This report predicts customer churn and offers strategies to reduce churn by 15%.”</li>
-<li><strong>Objective</strong>: Define the problem or question addressed. <em>Example</em>: “This project aims to identify the drivers of customer churn.”</li>
-<li><strong>Key Insights</strong>: Present the most important, actionable insights. <em>Example</em>: “Customers who interact with support twice within 30 days are 25% less likely to churn.”</li>
-<li><strong>Visualizations</strong>: Use clear graphs to convey key insights. <em>Example</em>: A bar chart showing churn likelihood based on engagement.</li>
-<li><strong>Business Implications</strong>: Explain how findings impact business outcomes and offer specific recommendations. <em>Example</em>: “Focus retention efforts on low-engagement customers.”</li>
-<li><strong>Recommendations</strong>: Provide clear, actionable steps with projections. <em>Example</em>: “Implement an automated retention campaign, reducing churn by 10%.”</li>
-<li><strong>Conclusion</strong>: Summarize findings and suggest next steps. <em>Example</em>: “Addressing churn drivers can reduce loss and improve profitability.”</li>
-<li><strong>Appendix</strong> (Optional): Additional charts or explanations for further insights.</li>
-</ul>
-</section>
-</section>
-<section id="final-tips" class="level2">
-<h2 class="anchored" data-anchor-id="final-tips">Final Tips</h2>
-<ul>
-<li><strong>Simplicity</strong>: Avoid jargon; focus on business-relevant insights.</li>
-<li><strong>Visual Focus</strong>: Prioritize charts and graphs over dense text.</li>
-<li><strong>Emphasize Impact</strong>: Always link data insights to business outcomes.</li>
-</ul>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>California showed what a solar boom looks like when sunshine leads. MISO’s boom is following different rules. Sunshine barely varies across the region, and the counties getting solar are disproportionately those that already host large power plants. For the tens of gigawatts of solar still waiting to be built in MISO, the best clues to where it will go are likely in the existing grid and in state policy, not in the sky.</p>
+
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-howland_miso_queue_2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Howland, E. <a href="https://www.utilitydive.com/news/ferc-miso-interconnection-queue-study/875449/"><span>FERC</span> approves <span>MISO</span> plan to speed legacy interconnection study process</a>. (2026).</div>
+</div>
+<div id="ref-eia_generator_capacity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">U.S. Energy Information Administration. <a href="https://www.eia.gov/opendata/browser/electricity/operating-generator-capacity">Inventory of operable generators (<span class="nocase">Forms EIA-860 and EIA-860M</span>)</a>. (2026).</div>
+</div>
+<div id="ref-census_population_2010s" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">U.S. Census Bureau. <a href="https://www.census.gov/data/datasets/time-series/demo/popest/intercensal-2010-2020-counties-detail.html">County intercensal population by characteristics: 2010–2020</a>. (2025).</div>
+</div>
+<div id="ref-census_population_2020s" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">U.S. Census Bureau. <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html">County population totals and components of change: 2020–2025</a>. (2026).</div>
+</div>
+<div id="ref-census_gazetteer_2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">U.S. Census Bureau. <a href="https://www.census.gov/geographies/reference-files/2020/geo/gazetter-file.html">2020 gazetteer files: counties</a>. (2020).</div>
+</div>
+<div id="ref-nlr_pvwatts_v8" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">National Laboratory of the Rockies. <a href="https://developer.nlr.gov/docs/solar/pvwatts/v8/"><span>PVWatts</span> version 8 <span>API</span></a>. (2026).</div>
+</div>
+<div id="ref-solomon2023coal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Solomon, M., Gimon, E., O’Boyle, M., Paliwal, U. &amp; Phadke, A. <em>Coal cost crossover 3.0: Local renewables plus storage create new opportunities for customer savings and community reinvestment</em>. <a href="https://energyinnovation.org/wp-content/uploads/Coal-Cost-Crossover-3.0-2.pdf">https://energyinnovation.org/wp-content/uploads/Coal-Cost-Crossover-3.0-2.pdf</a> (2023).</div>
+</div>
+<div id="ref-vanatta2022coal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Vanatta, M. <em>et al.</em> <a href="https://doi.org/10.1016/j.isci.2022.104817">The costs of replacing coal plant jobs with local instead of distant wind and solar jobs across the <span>United States</span></a>. <em>iScience</em> <strong>25</strong>, 104817 (2022).</div>
+</div>
+<div id="ref-lopez2023ordinances" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Lopez, A. <em>et al.</em> <a href="https://doi.org/10.1038/s41560-023-01319-3">Impact of siting ordinances on land availability for wind and solar development</a>. <em>Nature Energy</em> <strong>8</strong>, 1034–1043 (2023).</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

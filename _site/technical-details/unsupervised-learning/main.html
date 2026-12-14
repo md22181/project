@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Unsupervised Learning – DSAN-5000: Project</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -20,7 +23,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -31,15 +89,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,7 +130,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -91,10 +150,6 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -151,16 +206,42 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#introduction-and-motivation" id="toc-introduction-and-motivation" class="nav-link active" data-scroll-target="#introduction-and-motivation">Introduction and motivation</a></li>
+  <li><a href="#overview-of-methods" id="toc-overview-of-methods" class="nav-link" data-scroll-target="#overview-of-methods">Overview of methods</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a>
+  <li><a href="#pca-principal-component-analysis" id="toc-pca-principal-component-analysis" class="nav-link" data-scroll-target="#pca-principal-component-analysis">PCA (principal component analysis)</a></li>
+  <li><a href="#t-sne-t-distributed-stochastic-neighbor-embedding" id="toc-t-sne-t-distributed-stochastic-neighbor-embedding" class="nav-link" data-scroll-target="#t-sne-t-distributed-stochastic-neighbor-embedding">t-SNE (t-distributed stochastic neighbor embedding)</a></li>
+  <li><a href="#k-means-clustering" id="toc-k-means-clustering" class="nav-link" data-scroll-target="#k-means-clustering">K-means clustering</a></li>
+  <li><a href="#dbscan" id="toc-dbscan" class="nav-link" data-scroll-target="#dbscan">DBSCAN</a></li>
+  <li><a href="#hierarchical-clustering" id="toc-hierarchical-clustering" class="nav-link" data-scroll-target="#hierarchical-clustering">Hierarchical clustering</a></li>
+  </ul></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
   <ul class="collapse">
-  <li><a href="#part-1-dimensionality-reduction" id="toc-part-1-dimensionality-reduction" class="nav-link" data-scroll-target="#part-1-dimensionality-reduction">Part 1: Dimensionality Reduction</a></li>
-  <li><a href="#part-2-clustering-methods" id="toc-part-2-clustering-methods" class="nav-link" data-scroll-target="#part-2-clustering-methods">Part 2: Clustering Methods</a></li>
+  <li><a href="#setup-and-loading-the-data" id="toc-setup-and-loading-the-data" class="nav-link" data-scroll-target="#setup-and-loading-the-data">Setup and loading the data</a></li>
+  <li><a href="#choosing-and-preparing-the-features" id="toc-choosing-and-preparing-the-features" class="nav-link" data-scroll-target="#choosing-and-preparing-the-features">Choosing and preparing the features</a></li>
   </ul></li>
+  <li><a href="#part-1-dimensionality-reduction" id="toc-part-1-dimensionality-reduction" class="nav-link" data-scroll-target="#part-1-dimensionality-reduction">Part 1: Dimensionality reduction</a>
+  <ul class="collapse">
+  <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">PCA</a></li>
+  <li><a href="#t-sne" id="toc-t-sne" class="nav-link" data-scroll-target="#t-sne">t-SNE</a></li>
+  <li><a href="#evaluation-and-comparison" id="toc-evaluation-and-comparison" class="nav-link" data-scroll-target="#evaluation-and-comparison">Evaluation and comparison</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#part-2-clustering" id="toc-part-2-clustering" class="nav-link" data-scroll-target="#part-2-clustering">Part 2: Clustering</a>
+  <ul class="collapse">
+  <li><a href="#k-means" id="toc-k-means" class="nav-link" data-scroll-target="#k-means">K-means</a>
+  <ul class="collapse">
+  <li><a href="#choosing-k" id="toc-choosing-k" class="nav-link" data-scroll-target="#choosing-k">Choosing k</a></li>
+  <li><a href="#k-means-with-k-6" id="toc-k-means-with-k-6" class="nav-link" data-scroll-target="#k-means-with-k-6">K-means with k = 6</a></li>
+  </ul></li>
+  <li><a href="#dbscan-1" id="toc-dbscan-1" class="nav-link" data-scroll-target="#dbscan-1">DBSCAN</a>
+  <ul class="collapse">
+  <li><a href="#choosing-the-hyperparameters" id="toc-choosing-the-hyperparameters" class="nav-link" data-scroll-target="#choosing-the-hyperparameters">Choosing the hyperparameters</a></li>
+  </ul></li>
+  <li><a href="#hierarchical-clustering-1" id="toc-hierarchical-clustering-1" class="nav-link" data-scroll-target="#hierarchical-clustering-1">Hierarchical clustering</a></li>
+  <li><a href="#comparing-the-clustering-methods" id="toc-comparing-the-clustering-methods" class="nav-link" data-scroll-target="#comparing-the-clustering-methods">Comparing the clustering methods</a></li>
+  </ul></li>
+  <li><a href="#summary-and-interpretation" id="toc-summary-and-interpretation" class="nav-link" data-scroll-target="#summary-and-interpretation">Summary and interpretation</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
@@ -186,318 +267,1092 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>This page is designed to give you hands-on experience with key unsupervised learning techniques, including clustering methods and dimensionality reduction, applied to real-world datasets. Please apply algorithms such as K-Means, DBSCAN, Hierarchical clustering, PCA, and t-SNE to your data. Through this process, you’ll deepen your understanding of how unsupervised learning can reveal hidden patterns and structure in data.</p>
-<section id="part-1-dimensionality-reduction" class="level3">
-<h3 class="anchored" data-anchor-id="part-1-dimensionality-reduction">Part 1: Dimensionality Reduction</h3>
-<p>The objective of this section is to explore and demonstrate the effectiveness of PCA and t-SNE in reducing the dimensionality of complex data while preserving essential information and improving visualization.</p>
+<section id="introduction-and-motivation" class="level1">
+<h1>Introduction and motivation</h1>
+<p>This page answers our second research question: <strong>what types of counties host power plants, and do MISO’s solar counties look like CAISO’s?</strong> We look for structure in our county data without telling the models what happened next.</p>
+<p>We use <code>model_table.csv</code>, built on the Data Cleaning page. It holds 550 counties (54 in CAISO, 496 in MISO), each described at its grid’s baseline: January 2013 for CAISO and July 2020 for MISO. In the code and charts, EIA’s code “CISO” refers to CAISO.</p>
+<p>The models see only county traits: sunshine, land, population density, and the power plants already in place. The grid label and the targets (new solar MW, whether a county added solar, and which technology led new capacity) are left out of the inputs. We bring them back afterward to color charts and check whether the patterns the models find line up with where solar was actually built.</p>
+<p>The page has two parts:</p>
 <ol type="1">
-<li><strong>PCA (Principal Component Analysis):</strong>
-<ul>
-<li>Apply PCA to your dataset.</li>
-<li>Determine the optimal number of principal components.</li>
-<li>Visualize the reduced-dimensional data.</li>
-<li>Analyze and interpret the results.</li>
-</ul></li>
-<li><strong>t-SNE (t-distributed Stochastic Neighbor Embedding):</strong>
-<ul>
-<li>Implement t-SNE on the same dataset.</li>
-<li>Experiment with different perplexity values.</li>
-<li>Visualize the t-SNE output to reveal patterns and clusters.</li>
-<li>Compare the results of t-SNE with those from PCA.</li>
-</ul></li>
-<li><strong>Evaluation and Comparison:</strong>
-<ul>
-<li>Evaluate the effectiveness of PCA and t-SNE in preserving data structure.</li>
-<li>Compare the visualization capabilities of both techniques.</li>
-<li>Discuss the trade-offs and scenarios where one technique may perform better than the other.</li>
-</ul></li>
+<li><strong>Dimensionality reduction</strong> with PCA and t-SNE, to see whether the grids and the solar counties separate when the data is compressed to two dimensions.</li>
+<li><strong>Clustering</strong> with K-means, DBSCAN, and hierarchical clustering, to sort counties into types and flag unusual ones.</li>
 </ol>
 </section>
-<section id="part-2-clustering-methods" class="level3">
-<h3 class="anchored" data-anchor-id="part-2-clustering-methods">Part 2: Clustering Methods</h3>
-<p>Apply clustering techniques (K-Means, DBSCAN, and Hierarchical clustering) to a selected dataset. The goal is to understand how each method works, compare their performance, and interpret the results.</p>
-<ol type="1">
-<li><strong>Clustering Methods:</strong>
-<ul>
-<li>Apply <strong>K-Means</strong>, <strong>DBSCAN</strong>, and <strong>Hierarchical clustering</strong> to your dataset.</li>
-<li>Write a technical summary for each method (2–4 paragraphs per method) explaining how it works, its purpose, and any model selection methods used (e.g., Elbow, Silhouette).</li>
-</ul></li>
-<li><strong>Results Section:</strong>
-<ul>
-<li>Discuss and visualize the results of each clustering analysis.</li>
-<li>Compare the performance of different clustering methods, noting any insights gained from the analysis.</li>
-<li>Visualize cluster patterns and how they relate (if at all) to existing labels in the dataset.</li>
-<li>Use professional, labeled, and clear visualizations that support your discussion.</li>
-</ul></li>
-<li><strong>Conclusion:</strong>
-<ul>
-<li>Summarize the key findings and their real-world implications in a non-technical way. Focus on the most important results and how they could apply to practical situations.</li>
-</ul></li>
-</ol>
+<section id="overview-of-methods" class="level1">
+<h1>Overview of methods</h1>
+<section id="pca-principal-component-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="pca-principal-component-analysis">PCA (principal component analysis)</h2>
+<p>PCA builds new axes, called principal components, from linear combinations of the original features. The components are ordered by how much of the data’s variance they capture and are uncorrelated with each other. The outputs are each county’s score on every component, the loadings that show which features drive each component, and the share of variance each component explains. We keep enough components to explain at least 80% of the variance. PCA is linear, so it can miss curved or clustered structure.</p>
 </section>
+<section id="t-sne-t-distributed-stochastic-neighbor-embedding" class="level2">
+<h2 class="anchored" data-anchor-id="t-sne-t-distributed-stochastic-neighbor-embedding">t-SNE (t-distributed stochastic neighbor embedding)</h2>
+<p>t-SNE is a nonlinear method built for visualization. It converts distances between counties into probabilities that two counties are neighbors, once in the full feature space and once on a 2D map, then moves points on the map to make the two sets of probabilities match (by minimizing their KL divergence). It preserves local neighborhoods well, but the distances between far-apart groups and the sizes of groups carry little meaning. Its key hyperparameter is perplexity, roughly the number of neighbors each point considers. We test 5, 30, and 50 and fix the random seed.</p>
+</section>
+<section id="k-means-clustering" class="level2">
+<h2 class="anchored" data-anchor-id="k-means-clustering">K-means clustering</h2>
+<p>K-means splits the data into a chosen number of clusters, k. It places k centers, assigns each county to its nearest center, moves each center to the mean of its assigned counties, and repeats until assignments stop changing. The objective is to minimize inertia: the total squared distance from each county to its cluster center.</p>
+<p>The inputs are the scaled features and k. The outputs are a cluster label for each county and a center for each cluster. K-means assumes roughly spherical clusters of similar size and is sensitive to scale and outliers, which is why we standardize the features and log-transform the skewed ones first. We run it from 20 random starts (<code>n_init=20</code>) and keep the best solution.</p>
+<p>We choose k with two methods. The <strong>elbow method</strong> plots inertia against k and looks for the point where adding clusters stops reducing inertia much. The <strong>silhouette score</strong> compares each county’s average distance to its own cluster with its distance to the nearest other cluster. It ranges from -1 to 1, and higher means better-separated clusters.</p>
+</section>
+<section id="dbscan" class="level2">
+<h2 class="anchored" data-anchor-id="dbscan">DBSCAN</h2>
+<p>DBSCAN (density-based spatial clustering of applications with noise) groups points that sit in dense regions. A point is a core point if at least <code>min_samples</code> points lie within distance <code>eps</code> of it. Clusters grow outward from core points, and any point that can’t be reached from a core point is labeled noise (-1).</p>
+<p>Unlike K-means, DBSCAN doesn’t need k, can find clusters of any shape, and flags outliers automatically. Its two hyperparameters are <code>eps</code> and <code>min_samples</code>. We use the rule of thumb <code>min_samples</code> = 2 × the number of features (20) and choose <code>eps</code> from the bend in a k-distance plot, which shows each point’s distance to its 20th-nearest neighbor, sorted.</p>
+<p>DBSCAN struggles when density varies a lot across the data, because a single <code>eps</code> can’t fit both dense and sparse regions. That’s a real concern here: MISO has nine times as many counties as CAISO, so the MISO region of the feature space is far denser.</p>
+</section>
+<section id="hierarchical-clustering" class="level2">
+<h2 class="anchored" data-anchor-id="hierarchical-clustering">Hierarchical clustering</h2>
+<p>Agglomerative hierarchical clustering starts with each county as its own cluster and repeatedly merges the two closest clusters until one remains. With <strong>Ward linkage</strong>, each merge is the one that adds the least within-cluster variance, which tends to produce compact clusters similar to K-means.</p>
+<p>The result is a tree called a dendrogram. Cutting the tree at a given height gives a set of clusters, and large vertical gaps between merges suggest natural cut points. There’s no random start, so the result is the same every run.</p>
+<p>We cut the tree at the same k as K-means and compare the two with the <strong>adjusted Rand index (ARI)</strong>, where 1 means identical groupings and 0 means agreement no better than chance. We also compare silhouette scores.</p>
 </section>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="setup-and-loading-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="setup-and-loading-the-data">Setup and loading the data</h2>
+<p>We load the model table and join county names from the Census Gazetteer, so unusual counties can be named in the results.</p>
+<div id="cell-4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">"KMP_DUPLICATE_LIB_OK"</span>] <span class="op">=</span> <span class="st">"TRUE"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">"OMP_NUM_THREADS"</span>] <span class="op">=</span> <span class="st">"3"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE, trustworthiness</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans, DBSCAN, AgglomerativeClustering</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> silhouette_score, adjusted_rand_score</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> NearestNeighbors</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.cluster.hierarchy <span class="im">import</span> linkage, dendrogram</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>model_table <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/model_table.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>gazetteer <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/2020_Gaz_counties_national.txt"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                        dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>}, usecols<span class="op">=</span>[<span class="st">"USPS"</span>, <span class="st">"GEOID"</span>, <span class="st">"NAME"</span>])</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>model_table <span class="op">=</span> model_table.merge(gazetteer, on<span class="op">=</span><span class="st">"GEOID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>grid_colors <span class="op">=</span> {<span class="st">"CISO"</span>: <span class="st">"#257de0"</span>, <span class="st">"MISO"</span>: <span class="st">"#f47230"</span>}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>solar_colors <span class="op">=</span> {<span class="va">True</span>: <span class="st">"#f2a600"</span>, <span class="va">False</span>: <span class="st">"#bfbfbf"</span>}</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.shape)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[<span class="st">"balancing_authority_code"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(550, 29)
+balancing_authority_code
+MISO    496
+CISO     54
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+</section>
+<section id="choosing-and-preparing-the-features" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-and-preparing-the-features">Choosing and preparing the features</h2>
+<p>We use ten county traits measured at baseline: capacity factor (our sunshine measure, kept raw as decided on the EDA page), existing capacity in MW for solar, wind, gas, coal, nuclear, hydro, and other, plus population density and land area. The MW columns, population density, and land area are log-transformed with log(1 + x), as recommended on the EDA page, because they are heavily right-skewed and full of zeros.</p>
+<p>We leave out the targets, so patterns are found without knowing the outcome; the grid label, so we can test whether the grids separate on their own; population (0.90 correlated with population density); annual kWh (perfectly correlated with capacity factor); latitude and longitude (which would just sort counties by location); and storage (almost no county had batteries at baseline).</p>
+<p>All features are then standardized to mean 0 and standard deviation 1, so no feature dominates because of its units.</p>
+<div id="cell-6" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> pd.DataFrame()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"capacity_factor"</span>] <span class="op">=</span> model_table[<span class="st">"capacity_factor"</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"solar_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"solar_mw"</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"wind_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"wind_mw"</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"gas_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"gas_mw"</span>])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"coal_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"coal_mw"</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"nuclear_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"nuclear_mw"</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"hydro_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"hydro_mw"</span>])</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"other_mw"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"other_mw"</span>])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"pop_density"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"pop_density"</span>])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>features[<span class="st">"ALAND_SQMI"</span>] <span class="op">=</span> np.log1p(model_table[<span class="st">"ALAND_SQMI"</span>])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> scaler.fit_transform(features)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features.shape)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features.describe().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(550, 10)
+       capacity_factor  solar_mw  wind_mw  gas_mw  coal_mw  nuclear_mw  \
+count           550.00    550.00   550.00  550.00   550.00      550.00   
+mean             18.10      0.52     1.08    2.11     0.86        0.18   
+std               1.64      1.08     2.08    2.71     2.16        1.12   
+min              15.70      0.00     0.00    0.00     0.00        0.00   
+25%              17.24      0.00     0.00    0.00     0.00        0.00   
+50%              17.71      0.00     0.00    0.00     0.00        0.00   
+75%              18.28      0.69     0.00    4.67     0.00        0.00   
+max              25.83      6.07     7.92    8.65     8.11        7.75   
+
+       hydro_mw  other_mw  pop_density  ALAND_SQMI  
+count    550.00    550.00       550.00      550.00  
+mean       0.71      1.62         4.13        6.55  
+std        1.52      1.70         1.40        0.64  
+min        0.00      0.00         1.04        3.87  
+25%        0.00      0.00         3.22        6.19  
+50%        0.00      1.44         3.94        6.42  
+75%        0.00      2.94         4.93        6.78  
+max        7.81      7.33         9.78        9.91  </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="part-1-dimensionality-reduction" class="level1">
+<h1>Part 1: Dimensionality reduction</h1>
+<section id="pca" class="level2">
+<h2 class="anchored" data-anchor-id="pca">PCA</h2>
+<p>We fit PCA with all ten components to see how much variance each explains.</p>
+<div id="cell-8" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pca.fit(X)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>explained <span class="op">=</span> pca.explained_variance_ratio_</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>cumulative <span class="op">=</span> np.cumsum(explained)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(explained)):</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"PC"</span> <span class="op">+</span> <span class="bu">str</span>(i <span class="op">+</span> <span class="dv">1</span>), <span class="st">"explained:"</span>, <span class="bu">round</span>(explained[i], <span class="dv">3</span>), <span class="st">"cumulative:"</span>, <span class="bu">round</span>(cumulative[i], <span class="dv">3</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>n_components <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(cumulative)):</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> cumulative[i] <span class="op">&gt;=</span> <span class="fl">0.8</span>:</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        n_components <span class="op">=</span> i <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(n_components, <span class="st">"components explain at least 80</span><span class="sc">% o</span><span class="st">f the variance"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>component_numbers <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(explained) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>plt.bar(component_numbers, explained, color<span class="op">=</span><span class="st">"#8c8c8c"</span>, label<span class="op">=</span><span class="st">"Each component"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>plt.plot(component_numbers, cumulative, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#262626"</span>, label<span class="op">=</span><span class="st">"Cumulative"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="fl">0.8</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#f47230"</span>, label<span class="op">=</span><span class="st">"80</span><span class="sc">% li</span><span class="st">ne"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"PCA: share of variance explained"</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Principal component"</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Share of variance"</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>plt.xticks(component_numbers)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>PC1 explained: 0.205 cumulative: 0.205
+PC2 explained: 0.174 cumulative: 0.379
+PC3 explained: 0.106 cumulative: 0.485
+PC4 explained: 0.099 cumulative: 0.584
+PC5 explained: 0.096 cumulative: 0.68
+PC6 explained: 0.09 cumulative: 0.77
+PC7 explained: 0.08 cumulative: 0.85
+PC8 explained: 0.062 cumulative: 0.912
+PC9 explained: 0.057 cumulative: 0.969
+PC10 explained: 0.031 cumulative: 1.0
+7 components explain at least 80% of the variance</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Seven components are needed to reach 80% of the variance (85.0%). After the first two components (20.5% and 17.4%), the variance is spread fairly evenly, with each remaining component explaining between 3% and 11%. This means the features aren’t very redundant, and the data doesn’t compress neatly into two or three dimensions.</p>
+<div id="cell-10" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>loadings <span class="op">=</span> pd.DataFrame(index<span class="op">=</span>features.columns)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>loadings[<span class="st">"PC1"</span>] <span class="op">=</span> pca.components_[<span class="dv">0</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>loadings[<span class="st">"PC2"</span>] <span class="op">=</span> pca.components_[<span class="dv">1</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>loadings[<span class="st">"PC3"</span>] <span class="op">=</span> pca.components_[<span class="dv">2</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loadings.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                  PC1   PC2   PC3
+capacity_factor  0.47  0.28 -0.10
+solar_mw         0.33 -0.09 -0.25
+wind_mw         -0.16  0.27 -0.60
+gas_mw           0.43 -0.26 -0.08
+coal_mw          0.04 -0.21  0.61
+nuclear_mw       0.13 -0.07 -0.21
+hydro_mw         0.31  0.38  0.32
+other_mw         0.36 -0.05 -0.06
+pop_density      0.37 -0.51 -0.11
+ALAND_SQMI       0.29  0.56  0.14</code></pre>
+</div>
+</div>
+<p><strong>Interpreting the components:</strong></p>
+<ul>
+<li><strong>PC1 (20.5%)</strong> loads positively on capacity factor (0.47), gas (0.43), population density (0.37), other (0.36), solar (0.33), and hydro (0.31). It separates sunny, built-up counties with existing generation from the rest.</li>
+<li><strong>PC2 (17.4%)</strong> contrasts land area (0.56) and hydro (0.38) against population density (-0.51) and gas (-0.26). It separates large, sparsely populated counties from dense ones.</li>
+<li><strong>PC3 (10.6%)</strong> contrasts coal (0.61) against wind (-0.60), separating coal counties from wind counties.</li>
+</ul>
+<div id="cell-12" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> pca.transform(X)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"PC1"</span>] <span class="op">=</span> scores[:, <span class="dv">0</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"PC2"</span>] <span class="op">=</span> scores[:, <span class="dv">1</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"PC1"</span>, y<span class="op">=</span><span class="st">"PC2"</span>, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"PCA, colored by grid"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"PC1"</span>, y<span class="op">=</span><span class="st">"PC2"</span>, hue<span class="op">=</span><span class="st">"added_solar"</span>, palette<span class="op">=</span>solar_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"PCA, colored by whether the county added solar"</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The grids partly separate along PC1. CAISO counties spread toward high PC1 values (up to about 7.5) and mostly positive PC2, while MISO counties cluster at lower PC1 values (about -2.3 to 3), with substantial overlap in the middle. Counties that added solar are concentrated in the high-PC1 region where CAISO sits. Within the main MISO cloud, solar counties are mixed throughout, with no clear region of their own.</p>
+</section>
+<section id="t-sne" class="level2">
+<h2 class="anchored" data-anchor-id="t-sne">t-SNE</h2>
+<p>We run t-SNE at three perplexity values to see how stable the picture is.</p>
+<div id="cell-15" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>tsne_5 <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">42</span>).fit_transform(X)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>tsne_30 <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">30</span>, random_state<span class="op">=</span><span class="dv">42</span>).fit_transform(X)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>tsne_50 <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">50</span>, random_state<span class="op">=</span><span class="dv">42</span>).fit_transform(X)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne5_1"</span>] <span class="op">=</span> tsne_5[:, <span class="dv">0</span>]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne5_2"</span>] <span class="op">=</span> tsne_5[:, <span class="dv">1</span>]</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne30_1"</span>] <span class="op">=</span> tsne_30[:, <span class="dv">0</span>]</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne30_2"</span>] <span class="op">=</span> tsne_30[:, <span class="dv">1</span>]</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne50_1"</span>] <span class="op">=</span> tsne_50[:, <span class="dv">0</span>]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"tsne50_2"</span>] <span class="op">=</span> tsne_50[:, <span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-16" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"tsne5_1"</span>, y<span class="op">=</span><span class="st">"tsne5_2"</span>, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE, perplexity 5"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"tsne30_1"</span>, y<span class="op">=</span><span class="st">"tsne30_2"</span>, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE, perplexity 30"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"tsne50_1"</span>, y<span class="op">=</span><span class="st">"tsne50_2"</span>, hue<span class="op">=</span><span class="st">"balancing_authority_code"</span>, palette<span class="op">=</span>grid_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE, perplexity 50"</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"tsne30_1"</span>, y<span class="op">=</span><span class="st">"tsne30_2"</span>, hue<span class="op">=</span><span class="st">"added_solar"</span>, palette<span class="op">=</span>solar_colors, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE (perplexity 30), colored by whether the county added solar"</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-4.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>At perplexity 5, the map breaks into many small, fragmented clumps, though the CAISO counties still group together on one side. At perplexity 30, CAISO forms a single compact island, separate from MISO, and MISO splits into several larger groups, including one isolated island that appears at every perplexity (identified below as the wind counties). At perplexity 50, the structure is broader and CAISO splits into a few groups that border MISO.</p>
+<p>Coloring by whether a county added solar shows the CAISO island is mostly solar counties. In MISO, solar counties appear in nearly every group rather than gathering in one, which suggests the traits we measured don’t sharply separate MISO’s solar counties from its other counties.</p>
+</section>
+<section id="evaluation-and-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-and-comparison">Evaluation and comparison</h2>
+<p>To compare how well each 2D map keeps the original neighborhoods, we use <strong>trustworthiness</strong>. It checks whether points that are close on the 2D map were also close in the full feature space, on a scale from 0 to 1 where higher is better.</p>
+<div id="cell-19" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PCA (first 2 components):"</span>, <span class="bu">round</span>(trustworthiness(X, scores[:, <span class="dv">0</span>:<span class="dv">2</span>], n_neighbors<span class="op">=</span><span class="dv">10</span>), <span class="dv">3</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"t-SNE perplexity 5:"</span>, <span class="bu">round</span>(trustworthiness(X, tsne_5, n_neighbors<span class="op">=</span><span class="dv">10</span>), <span class="dv">3</span>))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"t-SNE perplexity 30:"</span>, <span class="bu">round</span>(trustworthiness(X, tsne_30, n_neighbors<span class="op">=</span><span class="dv">10</span>), <span class="dv">3</span>))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"t-SNE perplexity 50:"</span>, <span class="bu">round</span>(trustworthiness(X, tsne_50, n_neighbors<span class="op">=</span><span class="dv">10</span>), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>PCA (first 2 components): 0.753
+t-SNE perplexity 5: 0.967
+t-SNE perplexity 30: 0.978
+t-SNE perplexity 50: 0.973</code></pre>
+</div>
+</div>
+<p>t-SNE preserves local structure much better than PCA: its trustworthiness ranges from 0.967 to 0.978 (best at perplexity 30), compared with 0.753 for the first two principal components. That fits the PCA results: two components hold only 37.9% of the variance, so a 2D PCA view inevitably distorts neighborhoods.</p>
+<p>The trade-off is interpretability. PCA’s axes are tied to real features through the loadings, so we can say why counties differ, and PCA is fast and deterministic. t-SNE gives the clearer picture of groups, but its axes have no meaning, distances between groups shouldn’t be read literally, and the result depends on perplexity and the random seed. We use PCA to explain the structure and t-SNE to see it.</p>
+</section>
+</section>
+<section id="part-2-clustering" class="level1">
+<h1>Part 2: Clustering</h1>
+<section id="k-means" class="level2">
+<h2 class="anchored" data-anchor-id="k-means">K-means</h2>
+<section id="choosing-k" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-k">Choosing k</h3>
+<p>We fit K-means for k = 2 through 8 and record inertia and the silhouette score for each.</p>
+<div id="cell-22" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>k_values <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>inertia <span class="op">=</span> []</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>silhouette <span class="op">=</span> []</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    km <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, n_init<span class="op">=</span><span class="dv">20</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    km.fit(X)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    inertia.append(km.inertia_)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    silhouette.append(silhouette_score(X, km.labels_))</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"k ="</span>, k, <span class="st">"| inertia:"</span>, <span class="bu">round</span>(km.inertia_, <span class="dv">1</span>), <span class="st">"| silhouette:"</span>, <span class="bu">round</span>(silhouette[<span class="op">-</span><span class="dv">1</span>], <span class="dv">3</span>))</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>plt.plot(k_values, inertia, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#262626"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Elbow method"</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of clusters (k)"</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Inertia"</span>)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>plt.plot(k_values, silhouette, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#257de0"</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Silhouette score"</span>)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of clusters (k)"</span>)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Average silhouette"</span>)</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>best_k <span class="op">=</span> k_values[silhouette.index(<span class="bu">max</span>(silhouette))]</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"k with the highest silhouette:"</span>, best_k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>k = 2 | inertia: 4761.7 | silhouette: 0.354
+k = 3 | inertia: 4173.5 | silhouette: 0.185
+k = 4 | inertia: 3682.9 | silhouette: 0.193
+k = 5 | inertia: 3248.2 | silhouette: 0.224
+k = 6 | inertia: 2875.7 | silhouette: 0.228
+k = 7 | inertia: 2666.3 | silhouette: 0.229
+k = 8 | inertia: 2469.2 | silhouette: 0.229</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-10-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-10-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>k with the highest silhouette: 2</code></pre>
+</div>
+</div>
+<p>The silhouette score is highest at k = 2 (0.354), drops sharply at k = 3 (0.185), then rises and levels off at about 0.22 to 0.23 for k = 5 through 8. The elbow plot shows no sharp elbow: inertia falls steadily, with a mild flattening after k = 6 (the drop from 5 to 6 is 373, versus 209 from 6 to 7). We use k = 2 as the best-separated solution, then also examine k = 6 below.</p>
+<div id="cell-24" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>best_k, n_init<span class="op">=</span><span class="dv">20</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"kmeans"</span>] <span class="op">=</span> kmeans.fit_predict(X)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>profile_cols <span class="op">=</span> [<span class="st">"capacity_factor"</span>, <span class="st">"pop_density"</span>, <span class="st">"ALAND_SQMI"</span>, <span class="st">"solar_mw"</span>, <span class="st">"wind_mw"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>, <span class="st">"nuclear_mw"</span>, <span class="st">"hydro_mw"</span>, <span class="st">"other_mw"</span>]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"kmeans"</span>)[profile_cols].median().<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        capacity_factor  pop_density  ALAND_SQMI  solar_mw  wind_mw  gas_mw  \
+kmeans                                                                        
+0                  17.6         48.8       582.0       0.0      0.0     0.0   
+1                  22.3        103.2      1840.8       0.0      0.0    38.8   
+
+        coal_mw  nuclear_mw  hydro_mw  other_mw  
+kmeans                                           
+0           0.0         0.0       0.0       2.4  
+1           0.0         0.0      21.5      22.5  </code></pre>
+</div>
+</div>
+<div id="cell-25" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"kmeans"</span>], model_table[<span class="st">"balancing_authority_code"</span>]))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>solar_share <span class="op">=</span> model_table.groupby(<span class="st">"kmeans"</span>)[<span class="st">"added_solar"</span>].mean() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">% o</span><span class="st">f counties that added solar:"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solar_share.<span class="bu">round</span>(<span class="dv">0</span>))</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>lead_share <span class="op">=</span> pd.crosstab(model_table[<span class="st">"kmeans"</span>], model_table[<span class="st">"lead_tech"</span>], normalize<span class="op">=</span><span class="st">"index"</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lead_share.<span class="bu">round</span>(<span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>balancing_authority_code  CISO  MISO
+kmeans                              
+0                            6   493
+1                           48     3
+% of counties that added solar:
+kmeans
+0    37.0
+1    67.0
+Name: added_solar, dtype: float64
+lead_tech   gas  none  other  solar  wind
+kmeans                                   
+0           4.0  53.0    4.0   33.0   6.0
+1          16.0  27.0   10.0   45.0   2.0</code></pre>
+</div>
+</div>
+<p>With k = 2, K-means rediscovers the two grids without ever seeing the grid label. Cluster 1 contains 48 of the 54 CAISO counties and only 3 MISO counties; cluster 0 contains 493 of the 496 MISO counties and 6 CAISO counties.</p>
+<p>The median county in cluster 1 has a capacity factor of 22.3 versus 17.6, covers 1,841 square miles versus 582, and has existing gas (38.8 MW) and hydro (21.5 MW) where the median cluster 0 county has none. 67% of cluster 1 counties added solar, compared with 37% in cluster 0.</p>
+<div id="cell-27" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"PC1"</span>, y<span class="op">=</span><span class="st">"PC2"</span>, hue<span class="op">=</span><span class="st">"kmeans"</span>, style<span class="op">=</span><span class="st">"balancing_authority_code"</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                palette<span class="op">=</span><span class="st">"colorblind"</span>, alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"K-means clusters on the first two principal components"</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="k-means-with-k-6" class="level3">
+<h3 class="anchored" data-anchor-id="k-means-with-k-6">K-means with k = 6</h3>
+<p>With k = 2, K-means mostly rediscovers the two grids. To look for different types of counties within each grid, we also run K-means with k = 6, where the silhouette score levels off at about 0.23.</p>
+<div id="cell-29" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>kmeans6 <span class="op">=</span> KMeans(n_clusters<span class="op">=</span><span class="dv">6</span>, n_init<span class="op">=</span><span class="dv">20</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"kmeans6"</span>] <span class="op">=</span> kmeans6.fit_predict(X)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table.groupby(<span class="st">"kmeans6"</span>)[profile_cols].median().<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"kmeans6"</span>], model_table[<span class="st">"balancing_authority_code"</span>]))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>solar_share6 <span class="op">=</span> model_table.groupby(<span class="st">"kmeans6"</span>)[<span class="st">"added_solar"</span>].mean() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">% o</span><span class="st">f counties that added solar:"</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solar_share6.<span class="bu">round</span>(<span class="dv">0</span>))</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>lead_share6 <span class="op">=</span> pd.crosstab(model_table[<span class="st">"kmeans6"</span>], model_table[<span class="st">"lead_tech"</span>], normalize<span class="op">=</span><span class="st">"index"</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lead_share6.<span class="bu">round</span>(<span class="dv">0</span>))</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"PC1"</span>, y<span class="op">=</span><span class="st">"PC2"</span>, hue<span class="op">=</span><span class="st">"kmeans6"</span>, style<span class="op">=</span><span class="st">"balancing_authority_code"</span>,</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>                palette<span class="op">=</span><span class="st">"colorblind"</span>, alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"K-means clusters (k = 6) on the first two principal components"</span>)</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         capacity_factor  pop_density  ALAND_SQMI  solar_mw  wind_mw  gas_mw  \
+kmeans6                                                                        
+0                   17.8         25.4       590.0       0.0    200.6     0.0   
+1                   17.4         37.6       590.8       0.0      0.0     0.0   
+2                   17.6         76.5       592.8       0.0      0.0     0.0   
+3                   22.3        103.1      2136.9       0.0      0.0     6.0   
+4                   17.8        103.7       634.5       0.0      0.0     3.7   
+5                   18.1        187.8       564.1       0.0      0.0   316.4   
+
+         coal_mw  nuclear_mw  hydro_mw  other_mw  
+kmeans6                                           
+0            0.0         0.0       0.0       0.0  
+1            0.0         0.0       0.0       3.2  
+2          665.0         0.0       0.0       0.4  
+3            0.0         0.0      28.8      18.0  
+4            0.0      1208.4       0.0      20.4  
+5            0.0         0.0       0.0       4.2  
+balancing_authority_code  CISO  MISO
+kmeans6                             
+0                            0    90
+1                            0   223
+2                            0    64
+3                           41     2
+4                            2    12
+5                           11   105
+% of counties that added solar:
+kmeans6
+0    31.0
+1    33.0
+2    47.0
+3    63.0
+4    57.0
+5    45.0
+Name: added_solar, dtype: float64
+lead_tech   gas  none  other  solar  wind
+kmeans6                                  
+0           1.0  48.0    9.0   24.0  18.0
+1           1.0  60.0    4.0   32.0   3.0
+2           6.0  47.0    2.0   44.0   2.0
+3           9.0  30.0   12.0   47.0   2.0
+4           7.0  43.0    0.0   43.0   7.0
+5          12.0  45.0    3.0   36.0   4.0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-14-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With k = 6, the clusters split MISO into distinct types. Naming each cluster by its median county:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cluster</th>
+<th>Name</th>
+<th>CAISO</th>
+<th>MISO</th>
+<th>Median feature</th>
+<th>Added solar (all counties)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>California</td>
+<td>41</td>
+<td>2</td>
+<td>Capacity factor 22.3, 2,137 sq mi, hydro 28.8 MW</td>
+<td>63%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Nuclear counties</td>
+<td>2</td>
+<td>12</td>
+<td>Nuclear 1,208 MW</td>
+<td>57%</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Coal counties</td>
+<td>0</td>
+<td>64</td>
+<td>Coal 665 MW</td>
+<td>47%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Gas counties</td>
+<td>11</td>
+<td>105</td>
+<td>Gas 316 MW, 188 people per sq mi</td>
+<td>45%</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Empty rural counties</td>
+<td>0</td>
+<td>223</td>
+<td>Almost no existing capacity, 38 people per sq mi</td>
+<td>33%</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>Wind counties</td>
+<td>0</td>
+<td>90</td>
+<td>Wind 201 MW, 25 people per sq mi</td>
+<td>31%</td>
+</tr>
+</tbody>
+</table>
+<p>Within MISO, sunshine barely varies across clusters: the median capacity factor of MISO counties ranges only from 17.1 to 17.9. Solar adoption varies much more. Counting only MISO counties, clusters with large existing plants added solar at 44% (gas, 105 counties) to 50% (nuclear, 12 counties), with coal in between at 47% (64 counties). Empty rural and wind counties added solar at 33% and 31%. The nuclear group is small, so its rate should be read with caution. The two MISO counties in the California cluster both added solar, but two counties are too few to draw a conclusion from.</p>
+<div id="cell-31" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>model_table, x<span class="op">=</span><span class="st">"tsne30_1"</span>, y<span class="op">=</span><span class="st">"tsne30_2"</span>, hue<span class="op">=</span><span class="st">"kmeans6"</span>, palette<span class="op">=</span><span class="st">"colorblind"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE (perplexity 30), colored by K-means (k = 6) cluster"</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Coloring the t-SNE map by K-means cluster shows the two methods find the same structure. Each of the six clusters occupies its own region of the map: California at the top, coal counties at the bottom, gas counties on the right, nuclear counties in a small separate clump, and empty rural counties in the large central group. The isolated MISO island that appears at every perplexity is the wind cluster (cluster 0), meaning counties with large existing wind farms are distinct enough from the rest of MISO to form their own group. The close agreement between a nonlinear embedding and a centroid-based clustering method suggests these six county types reflect real structure in the data rather than an artifact of one method.</p>
+</section>
+</section>
+<section id="dbscan-1" class="level2">
+<h2 class="anchored" data-anchor-id="dbscan-1">DBSCAN</h2>
+<section id="choosing-the-hyperparameters" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-the-hyperparameters">Choosing the hyperparameters</h3>
+<p>We set <code>min_samples</code> to 20 (twice the number of features), then plot each county’s distance to its 20th-nearest neighbor, sorted. The bend in this curve is a good starting value for <code>eps</code>. We also test eps at the 80th, 85th, 90th, and 95th percentiles of these distances.</p>
+<div id="cell-34" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>min_samples <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> <span class="bu">len</span>(features.columns)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>nn <span class="op">=</span> NearestNeighbors(n_neighbors<span class="op">=</span>min_samples)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>nn.fit(X)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>distances, indices <span class="op">=</span> nn.kneighbors(X)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>k_dist <span class="op">=</span> np.sort(distances[:, min_samples <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>plt.plot(k_dist, color<span class="op">=</span><span class="st">"#262626"</span>)</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"k-distance plot"</span>)</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Counties, sorted by distance"</span>)</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Distance"</span>)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> pct <span class="kw">in</span> [<span class="dv">80</span>, <span class="dv">85</span>, <span class="dv">90</span>, <span class="dv">95</span>]:</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    eps_try <span class="op">=</span> np.percentile(k_dist, pct)</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    labels <span class="op">=</span> DBSCAN(eps<span class="op">=</span>eps_try, min_samples<span class="op">=</span>min_samples).fit_predict(X)</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    n_clusters <span class="op">=</span> labels.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    n_noise <span class="op">=</span> <span class="bu">list</span>(labels).count(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"percentile:"</span>, pct, <span class="st">"| eps:"</span>, <span class="bu">round</span>(eps_try, <span class="dv">2</span>), <span class="st">"| clusters:"</span>, n_clusters, <span class="st">"| noise:"</span>, n_noise)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>percentile: 80 | eps: 2.74 | clusters: 1 | noise: 52
+percentile: 85 | eps: 3.01 | clusters: 1 | noise: 40
+percentile: 90 | eps: 3.56 | clusters: 1 | noise: 24
+percentile: 95 | eps: 4.22 | clusters: 1 | noise: 17</code></pre>
+</div>
+</div>
+<p>The k-distance curve rises slowly to about 3.5 near the 500th county, then climbs steeply to about 8. The 90th percentile (eps = 3.56) sits at this bend, so we use it. At every eps tested, DBSCAN finds just one cluster, and the number of noise points falls from 52 to 17 as eps grows.</p>
+<div id="cell-36" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="bu">round</span>(np.percentile(k_dist, <span class="dv">90</span>), <span class="dv">2</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>dbscan <span class="op">=</span> DBSCAN(eps<span class="op">=</span>eps, min_samples<span class="op">=</span>min_samples)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"dbscan"</span>] <span class="op">=</span> dbscan.fit_predict(X)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eps:"</span>, eps, <span class="st">"| min_samples:"</span>, min_samples)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_table[<span class="st">"dbscan"</span>].value_counts())</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>outliers <span class="op">=</span> model_table[model_table[<span class="st">"dbscan"</span>] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(outliers[<span class="st">"balancing_authority_code"</span>].value_counts())</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>outlier_cols <span class="op">=</span> [<span class="st">"NAME"</span>, <span class="st">"USPS"</span>, <span class="st">"balancing_authority_code"</span>, <span class="st">"capacity_factor"</span>, <span class="st">"pop_density"</span>,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"solar_mw"</span>, <span class="st">"wind_mw"</span>, <span class="st">"gas_mw"</span>, <span class="st">"coal_mw"</span>, <span class="st">"nuclear_mw"</span>, <span class="st">"hydro_mw"</span>, <span class="st">"other_mw"</span>,</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"solar_added_mw"</span>]</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(outliers[outlier_cols].sort_values(<span class="st">"solar_added_mw"</span>, ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>eps: 3.56 | min_samples: 20
+dbscan
+ 0    526
+-1     24
+Name: count, dtype: int64
+balancing_authority_code
+CISO    12
+MISO    12
+Name: count, dtype: int64
+                       NAME USPS balancing_authority_code  capacity_factor  pop_density  solar_mw  wind_mw  gas_mw  coal_mw  nuclear_mw  hydro_mw  other_mw  solar_added_mw
+12              Kern County   CA                     CISO             22.9        105.2     136.5   2759.0  5016.2     76.4         0.0     113.4     120.5          2205.0
+28         Riverside County   CA                     CISO             25.8        311.5      47.7    697.5  1893.1      0.0         0.0      49.6       5.2          1538.3
+10          Imperial County   CA                     CISO             24.5         42.2       0.0    265.4     0.0      0.0         0.0       0.0       0.0          1475.4
+30    San Bernardino County   CA                     CISO             24.6        103.2     430.2      7.2  3640.7    200.5         0.0     344.9      19.1          1269.5
+16       Los Angeles County   CA                     CISO             23.5       2449.1      21.9      0.0  5709.6      0.0         0.0     134.9     322.6          1162.4
+34   San Luis Obispo County   CA                     CISO             24.2         83.1     148.6      0.0  1057.6      0.0      2323.0       4.4       5.5           974.2
+7             Fresno County   CA                     CISO             22.1        158.9     108.7      0.0  1032.6      0.0         0.0    2458.5      71.8           735.2
+53             Clark County   NV                     CISO             23.7        250.9     152.0      0.0   536.0      0.0         0.0       0.0       0.0           413.7
+523        Manitowoc County   WI                     MISO             16.6        138.1       0.0      0.0    24.5      0.0      1286.0       0.0     148.8           250.0
+210             Linn County   IA                     MISO             17.6        321.3       0.0      2.5   188.3    320.7       679.5       0.0      44.8           204.5
+31         San Diego County   CA                     CISO             24.1        752.2       4.5     50.0  3323.6      0.0      2254.0      56.8      41.1            94.5
+322           Monroe County   MI                     MISO             17.0        282.0       0.0      0.0     0.0   3279.6      1217.0       0.0      77.5            20.0
+41            Solano County   CA                     CISO             22.7        512.3       5.0   1027.7   291.3      0.0         0.0      11.5       0.0            16.0
+365          Goodhue County   MN                     MISO             17.4         62.9      34.5      0.0   346.8      0.0      1186.2       0.0      28.4            15.4
+414           Wright County   MN                     MISO             17.4        214.6      61.4      0.0     2.4      0.0       685.0       0.0      45.6             7.0
+80           De Witt County   IL                     MISO             18.1         38.9       0.0      0.0     5.0      0.0      1138.3       0.0       9.5             5.0
+11              Inyo County   CA                     CISO             25.4          1.8       0.0      0.0     0.0      0.0         0.0      28.8     272.2             4.0
+268      St. Charles Parish   LA                     MISO             19.4        189.1       0.0      0.0  4111.7      0.0      1199.8       0.0      41.0             0.0
+32     San Francisco County   CA                     CISO             18.6      17686.2       4.5      0.0    19.3      0.0         0.0       0.0       2.1             0.0
+67              Pope County   AR                     MISO             17.6         78.2       0.0      0.0     0.0      0.0      1845.0       0.0       0.0             0.0
+340        Van Buren County   MI                     MISO             17.2        124.3       0.0      0.0     0.0      0.0       811.8       0.0       0.0             0.0
+274   West Feliciana Parish   LA                     MISO             18.9         37.8       0.0      0.0     0.0      0.0      1035.9       0.0      12.5             0.0
+417        Claiborne County   MS                     MISO             18.7         18.7       0.0      0.0     0.0      0.0      1440.0       0.0       0.0             0.0
+433         Callaway County   MO                     MISO             18.2         53.1       0.0      0.0     0.0      0.0      1235.8       0.0       0.0             0.0</code></pre>
+</div>
+</div>
+<p>With eps = 3.56 and min_samples = 20, DBSCAN places 526 counties in one cluster and flags 24 as noise, 12 from each grid. Since CAISO makes up only 10% of counties, CAISO counties are flagged at a much higher rate: 12 of 54, versus 12 of 496 for MISO.</p>
+<p>Every MISO outlier hosts a nuclear plant, with between 680 MW (Linn County, IA) and 1,845 MW (Pope County, AR) of nuclear capacity. A few combine nuclear with another large plant: Monroe County, MI also has 3,280 MW of coal, and St.&nbsp;Charles Parish, LA has 4,112 MW of gas. Nuclear capacity is rare across our counties, so even one plant pushes a county far from the dense MISO mass.</p>
+<p>The CAISO outliers are unusual for a wider mix of reasons. Several are the counties with California’s largest solar additions, led by Kern (2,205 MW added), Riverside (1,538 MW), Imperial (1,475 MW), and San Bernardino (1,270 MW). Others stand out for a single large plant type: nuclear in San Luis Obispo (2,323 MW) and San Diego (2,254 MW), and hydro in Fresno (2,459 MW). Two are extremes of population density: San Francisco at 17,686 people per square mile and Inyo at 1.8.</p>
+<p>This shows DBSCAN’s weakness with uneven density. MISO counties form one dense mass, while CAISO counties are spread thinly, so DBSCAN treats the extreme CAISO counties as noise rather than as their own cluster. Here, DBSCAN works better as an outlier detector than as a way to find county types.</p>
+<div id="cell-38" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>in_cluster <span class="op">=</span> model_table[model_table[<span class="st">"dbscan"</span>] <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>plt.scatter(in_cluster[<span class="st">"PC1"</span>], in_cluster[<span class="st">"PC2"</span>], color<span class="op">=</span><span class="st">"#bfbfbf"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"In a cluster"</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>plt.scatter(outliers[<span class="st">"PC1"</span>], outliers[<span class="st">"PC2"</span>], color<span class="op">=</span><span class="st">"#d62728"</span>, label<span class="op">=</span><span class="st">"Flagged as unusual (noise)"</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"DBSCAN on the first two principal components"</span>)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"PC1"</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"PC2"</span>)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-39" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"kmeans6"</span>], model_table[<span class="st">"dbscan"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dbscan   -1    0
+kmeans6         
+0         0   90
+1         0  223
+2         0   64
+3         9   34
+4        14    0
+5         1  115</code></pre>
+</div>
+</div>
+<p>Comparing DBSCAN with K-means (k = 6) shows the two methods agree on the most unusual counties. All 14 counties in the K-means nuclear cluster (cluster 4) were also flagged as noise by DBSCAN, making up 14 of DBSCAN’s 24 outliers. Since cluster 4 contains 12 MISO counties and DBSCAN flagged exactly 12 MISO counties, these are the same 12 nuclear counties. K-means treats them as a small cluster of their own, while DBSCAN treats them as outliers. Of the remaining 10 outliers, 9 fall in the California cluster and 1 in the gas cluster.</p>
+</section>
+</section>
+<section id="hierarchical-clustering-1" class="level2">
+<h2 class="anchored" data-anchor-id="hierarchical-clustering-1">Hierarchical clustering</h2>
+<p>We build the full tree with Ward linkage and show the last 30 merges, then cut it into the same number of clusters as K-means.</p>
+<div id="cell-42" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> linkage(X, method<span class="op">=</span><span class="st">"ward"</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>dendrogram(Z, truncate_mode<span class="op">=</span><span class="st">"lastp"</span>, p<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Hierarchical clustering (Ward linkage)"</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Cluster size (number of counties)"</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Merge distance"</span>)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The last six merges happen at distances of 21.9, 23.4, 30.5, 31.9, 33.2, and 37.2. The largest gap between consecutive merges is between 23.4 and 30.5 (7.1), so the dendrogram’s most natural cut is at five clusters. The gap supporting a two-cluster cut (33.2 to 37.2, a gap of 4.0) is the second largest. We cut at two clusters to compare directly with K-means, but the dendrogram suggests finer structure in the data, consistent with the k = 6 K-means results.</p>
+<div id="cell-44" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>hierarchical <span class="op">=</span> AgglomerativeClustering(n_clusters<span class="op">=</span>best_k, linkage<span class="op">=</span><span class="st">"ward"</span>)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>model_table[<span class="st">"hierarchical"</span>] <span class="op">=</span> hierarchical.fit_predict(X)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"hierarchical"</span>], model_table[<span class="st">"kmeans"</span>]))</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Adjusted Rand index vs. K-means:"</span>, <span class="bu">round</span>(adjusted_rand_score(model_table[<span class="st">"kmeans"</span>], model_table[<span class="st">"hierarchical"</span>]), <span class="dv">3</span>))</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.crosstab(model_table[<span class="st">"hierarchical"</span>], model_table[<span class="st">"balancing_authority_code"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>kmeans          0   1
+hierarchical         
+0              12  47
+1             487   4
+Adjusted Rand index vs. K-means: 0.809
+balancing_authority_code  CISO  MISO
+hierarchical                        
+0                           47    12
+1                            7   484</code></pre>
+</div>
+</div>
+<p>Hierarchical clustering largely agrees with K-means (ARI = 0.809). One hierarchical cluster holds 47 CAISO and 12 MISO counties; the other holds 484 MISO and 7 CAISO counties.</p>
+<p>The two methods disagree on 16 counties. Twelve are the MISO nuclear counties (cluster 4 at k = 6): hierarchical clustering groups them with the CAISO-type counties, while K-means keeps them with MISO. The other four go the opposite way, placed with the CAISO type by K-means but with MISO by hierarchical clustering: Colusa County, CA, and three MISO counties, Desha County, AR, St.&nbsp;Louis County, MN, and Chippewa County, WI. Most of the disagreement therefore comes from the nuclear counties, which are outliers rather than borderline cases.</p>
+</section>
+<section id="comparing-the-clustering-methods" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-the-clustering-methods">Comparing the clustering methods</h2>
+<div id="cell-47" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>kmeans_sil <span class="op">=</span> silhouette_score(X, model_table[<span class="st">"kmeans"</span>])</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>hierarchical_sil <span class="op">=</span> silhouette_score(X, model_table[<span class="st">"hierarchical"</span>])</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>not_noise <span class="op">=</span> model_table[<span class="st">"dbscan"</span>] <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>X_not_noise <span class="op">=</span> X[not_noise.values]</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>dbscan_labels <span class="op">=</span> model_table[<span class="st">"dbscan"</span>][not_noise]</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>n_dbscan <span class="op">=</span> model_table[<span class="st">"dbscan"</span>].<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> n_dbscan <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>    dbscan_sil <span class="op">=</span> silhouette_score(X_not_noise, dbscan_labels)</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>    dbscan_sil <span class="op">=</span> np.nan</span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"method"</span>: [<span class="st">"K-means"</span>, <span class="st">"Hierarchical (Ward)"</span>, <span class="st">"DBSCAN"</span>],</span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"clusters"</span>: [best_k, best_k, n_dbscan],</span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"noise counties"</span>: [<span class="dv">0</span>, <span class="dv">0</span>, <span class="bu">len</span>(outliers)],</span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"silhouette"</span>: [kmeans_sil, hierarchical_sil, dbscan_sil],</span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                method  clusters  noise counties  silhouette
+0              K-means         2               0       0.354
+1  Hierarchical (Ward)         2               0       0.384
+2               DBSCAN         1              24         NaN</code></pre>
+</div>
+</div>
+<p>The DBSCAN silhouette can’t be calculated, since it found only one cluster after removing noise.</p>
+<p>Hierarchical clustering gives the best-separated two-cluster solution (silhouette 0.384, versus 0.354 for K-means), and the two methods mostly agree. Both recover the CAISO/MISO split without seeing the grid label. K-means with k = 6 gives the most useful result for our question, since it separates MISO into interpretable county types with different solar adoption rates. DBSCAN didn’t find meaningful clusters here because of the uneven density between the grids, but it was useful for naming the most extreme counties.</p>
+</section>
+</section>
+<section id="summary-and-interpretation" class="level1">
+<h1>Summary and interpretation</h1>
+<p>The strongest structure in the data is the difference between the two grids. t-SNE, K-means, and hierarchical clustering all separate CAISO counties from MISO counties without being given the grid label, and PCA partly does. The separation is driven mainly by capacity factor, land area, and existing gas and hydro capacity. CAISO counties are sunnier, larger, and more likely to already host generation.</p>
+<p>Within MISO, the picture is different. The median capacity factor of MISO counties barely varies across clusters (17.1 to 17.9), so sunshine can’t explain which MISO counties added solar. What does vary is existing infrastructure: MISO counties in the nuclear, coal, and gas clusters added solar at higher rates (44% to 50%) than those in the empty rural and wind clusters (31% to 33%). This matches the EDA finding that capacity factor is strongly related to new solar in CAISO but weakly related in MISO. In short, MISO’s solar counties don’t look like CAISO’s: they are spread across all of MISO’s county types, stay well apart from the CAISO counties on the t-SNE map, and are distinguished by existing power plants rather than by sunshine.</p>
+<p>One possible explanation, which our data can’t test directly, is grid access. A county with a large power plant already has high-voltage transmission and a point where new generation can connect to the grid. Research on retiring coal plants finds that nearby wind and solar could feasibly replace their output<span class="citation" data-cites="vanatta2022coal"><sup><a href="#ref-vanatta2022coal" role="doc-biblioref">1</a></sup></span>, and that projects built near a retiring plant may be able to reuse its existing grid connection, avoiding some of the cost and delay of connecting a new site<span class="citation" data-cites="solomon2023coal"><sup><a href="#ref-solomon2023coal" role="doc-biblioref">2</a></sup></span>. If this is what’s happening in MISO, it would explain why new solar there follows existing plants rather than sunshine. Testing it would require data on transmission lines or interconnection queues, which this project doesn’t include.</p>
+<p>For the supervised models, this suggests that features describing existing generation may carry more predictive weight in MISO than sunshine does, and that a model trained only on CAISO may transfer poorly to MISO, because the two grids occupy different parts of the feature space.</p>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>California and the Midwest are very different places to build solar. California’s counties are sunnier and larger, and when we let the computer sort counties on its own, it split them into “California” and “Midwest” without being told which was which.</p>
+<p>The bigger lesson is about what drives solar in the Midwest. Sunshine there is about the same everywhere, so it doesn’t decide where solar goes. Instead, solar has been more likely to land in counties that already host a big power plant, whether nuclear, coal, or gas. Close to half of those counties added solar, compared with about a third of counties with nothing built or with only wind farms. One likely reason is that places with power plants already have the power lines needed to connect new solar to the grid, though our data can’t prove this.</p>
+<p>For anyone trying to predict where Midwest solar goes next, the lesson is to look past the sunshine maps and pay attention to where power plants already stand. California’s pattern of chasing the sun doesn’t carry over directly to the Midwest.</p>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-vanatta2022coal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Vanatta, M. <em>et al.</em> <a href="https://doi.org/10.1016/j.isci.2022.104817">The costs of replacing coal plant jobs with local instead of distant wind and solar jobs across the <span>United States</span></a>. <em>iScience</em> <strong>25</strong>, 104817 (2022).</div>
+</div>
+<div id="ref-solomon2023coal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Solomon, M., Gimon, E., O’Boyle, M., Paliwal, U. &amp; Phadke, A. <em>Coal cost crossover 3.0: Local renewables plus storage create new opportunities for customer savings and community reinvestment</em>. <a href="https://energyinnovation.org/wp-content/uploads/Coal-Cost-Crossover-3.0-2.pdf">https://energyinnovation.org/wp-content/uploads/Coal-Cost-Crossover-3.0-2.pdf</a> (2023).</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -505,185 +1360,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
 
 
