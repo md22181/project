@@ -1,7 +1,5 @@
 project:
   type: website
-  resources:
-    - audio
   render:
     - "*.qmd"
     - "*.ipynb"
