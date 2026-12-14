@@ -8,6 +8,8 @@ title: "Landing page"
 
 California's grid (CAISO) spent a decade building utility-scale solar at a rapid pace. MISO, the much larger grid that runs from Minnesota to Louisiana, is now in the middle of its own buildout. This project maps where utility-scale solar has been built in CAISO and MISO counties, asks whether MISO is following California's pattern, and looks at where solar is likely to keep growing.
 
+![Approximate service areas of the two grid regions in this project: CAISO (blue) and MISO (orange). Boundaries from the federal HIFLD Independent System Operators dataset [@hifld_iso_boundaries]; they may not reflect every recent change in each grid's footprint. Two areas are not shown: MISO also operates in the Canadian province of Manitoba [@ferc_miso], and our data includes one Nevada county (Clark County) whose power plants are assigned to CAISO, but the boundary dataset's CAISO area covers California only.](assets/grid-regions.png)
+
 ![New utility-scale solar by county: CAISO from 2013 to 2020 (left) and MISO from 2020 to 2026 (right). Circle size shows megawatts added.](assets/cell-5-output-1.png)
 
 ## Introduction

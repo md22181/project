@@ -7,3 +7,4 @@ caiso_load_forecast.csv
 
 /.quarto/
 **/*.quarto_ipynb
+.vscode/
